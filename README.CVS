@@ -1,0 +1,6 @@
+Run 
+
+  autoreconf --install --symlink
+
+to boostrap the source tree. Then follow the generic installation
+instructions.

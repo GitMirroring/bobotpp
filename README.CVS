@@ -1,6 +1,6 @@
 Run 
 
-  autoreconf --install --symlink
+  ./bootstrap
 
-to boostrap the source tree. Then follow the generic installation
-instructions.
+to boostrap the source tree. Then make sure to run configure with
+`--enable-maintainer-mode'

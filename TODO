@@ -15,14 +15,16 @@ Scripting:
    - return an iterator to the Hook
    - this would require a new SMOB to be created
    - Scheme could pass Hook objects around and do nifty things
+   - At least allow all hooks of a type with the same name field to be
+     deleted at once (also all hooks with the same name). Also allow
+     deleting based on the regexp
 * Finish adding commands to Scheme for sending messages
-   (e.g. bot:send-CTCP to send a CTCP message)
+  (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
 * Finish adding hooks/send hooks
 * Lock around Guile Operations
 
 Networking:
-+ Add functions to talk to DCC chatters
 * Add a networked interface to guile repl
    - Admins only
    - Telnet
@@ -41,4 +43,3 @@ Documentation:
 Other (post 2.2 release):
 * Remove gh_* when Guile 1.8 is released
 * Make it possible to use Scheme functions in the Parser itself
-* Complete rewrite ;-)

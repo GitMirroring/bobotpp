@@ -1,3 +1,7 @@
+2002-11-03  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Mask.C (match): Made Mask::match case insensitive
+
 2002-09-23  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/Interp.C (scm_apply_wrapper): turned off locking of

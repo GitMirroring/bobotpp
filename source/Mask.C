@@ -68,7 +68,7 @@ Mask::match(const char * m, const char * n)
     }
   }
 
-  if ((m[0] == n[0]) ||
+  if ((std::tolower (m[0]) == std::tolower (n[0])) ||
       (m[0] == '?') ||
       ((m[0] == '\\') && ((m[1] == '?' && n[0] == '?') ||
                           (m[1] == '*' && n[0] == '*'))))

@@ -1,5 +1,6 @@
 // ServerQueueItem.C  -*- C++ -*-
 // Copyright (c) 1998 Etienne BERNARD
+// Copyright (c) 2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -45,7 +46,7 @@ ServerQueueChannelModeItem::ServerQueueChannelModeItem(String c, String m, Strin
     channel(c), mode(m), parameters(p)
 {
   StringTokenizer st(p);
-  paramcount = st.countTokens();
+  paramcount = st.count_tokens();
 }
 
 bool

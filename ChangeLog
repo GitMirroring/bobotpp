@@ -1,4 +1,122 @@
+2005-01-12  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/UserList.C: Made to work with new Utils/StringTokenizer names
+
+	* source/UserCommands.C: Made to work with new
+	Utils/StringTokenizer names
+
+	* source/ShitList.C: Uses Utils.H now (Utils::trim_str & friends)
+
+2005-01-11  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/ShitList.C: Made to work with new StringTokenizer names
+
+	* source/ServerQueueItem.C: Made to work with new StringTokenizer names
+
+	* source/ServerQueue.C: Made to work with new Utils names
+
+	* source/ScriptCommands.C: Made work with new Utils names
+
+	* source/Person.C (getNick): Made work with new Utils names
+
+	* source/String.H: Added substr prototypes
+
+	* source/String.C (substr): Added substr as an alias of subString
+	(for compat with std::string before the transition)
+
+	* source/Parser.C: Made to work with new Utils/StringTokenizer names
+
+	* source/DCCParser.C: Made to work with new Utils names
+
+	* source/DCCChatConnection.C: Made to work new Utils names
+
+	* source/Commands.C: Made to work with new Utils names
+
+	* source/Channel.C: Made to work with new Utils names
+
+	* source/BotInterp.C: Made to work with new Utils
+
+	* source/Bot.C: Made to work with new Utils/StringTokenizer names
+
+	* source/String.C (operator=): Unremoved operator=(std::string)
+
+	* source/String.H: Unremoved operator=(std::string)
+
+	* source/BotConfig.C (read_config): Use Utils::trim_str
+
+	* source/String.C (trim): Fixed bug (p->s[i] == '\r', s/i/j/)
+
+	* source/Utils.C (trim_str): Implemented
+
+	* source/Utils.H: Added tim_str (replaces String::trim)
+
+	* source/BotConfig.C: Made everything work with new
+	StringTokenizer and Utils names
+
+	* source/Utils.H: Added to_lower
+	Added to_upper
+
+	* source/StringTokenizer.C (rest): uses std::isspace instead of
+	checking st[pos] against ' ' and '\t'
+
+	* source/StringTokenizer.H: Removed CamelCasing
+	Renamed hasMoreTokens to more_tokens_p
+
+	* source/StringTokenizer.C: Converted to use std::string
+
+	* source/StringTokenizer.H: Converted to use std::string
+
+	* source/String.C: Removed operator=(std::string)
+
+	* source/String.H: Removed operator=(std::string)
+
+	* source/Utils.C: Added copyright
+	Reformatted to match GNU coding standard more closely
+	Converted everything to use std::string
+	(get_nick): Renamed from getNick
+	(get_userhost): Renamed from getUserHost
+	(get_key): Renamed from getKey
+	(IP_p): Renamed from isIP
+	(make_wildcard): Renamed from makeWildcard
+	(channel_p): Renamed from isChannel
+	(wildcard_p): Renamed from isWildcard
+	(valid_channel_name_p): Renamed from isValidChannelName
+	(valid_nickname_p): Renamed from isValidNickName
+	(get_level): Renamed from getLevel
+	(str2time): Renamed from strToTime
+	(str2time): Fixed potential buffer overflow (num[512] => std::string)
+	(level2str): Renamed from levelToStr
+	(prot2str): Renamed from protToStr
+	(bool2str): Renamed from boolToStr
+	(long2str): Implemented
+	(scm2str): Renamed from scm2String
+	(str2scm): Renamed from string2SCM
+
+	* source/BotConfig.C: Reformatted to fit GNU coding style more closely
+
+	* source/Utils.H: Added long2str (long int -> std::string)
+
+	* source/String.H: Added 2003 copyright (the year I last modified
+	it in)
+
+	* source/String.C: Added 2002 copyright (the year I last modified
+	it in)
+
+	* source/Utils.H: Updated Copyright
+	s/String/std::string/g
+	Removed camel casing and is* = *_p
+	xToY = x2y
+
+	* source/BotConfig.C: Updated Copyright
+
+	* source/BotConfig.H: Updated copyright
+
 2005-01-08  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/BotConfig.C (set_option_value): Take care of the case
+	where key is not already in the db
+	(add_watcher): Implemented
+	(read_config): Removed ',' token parsing (not needed)
 
 	* configure.ac: Add AC_LANG([C++]) so we can check for C++ libs
 	AC_CHECK_LIB ccgnu2 (CommonC++2)

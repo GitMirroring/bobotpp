@@ -1,6 +1,6 @@
 // Commands.C  -*- C++ -*-
 // Copyright (c) 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -82,14 +82,14 @@ Commands::AddUser(Bot *bot, String who, String maskChannel, int level,
 
   String mask;
 
-  if (!Utils::isWildcard(who)) 
+  if (!Utils::wildcard_p(who)) 
     {
     mask = bot->getUserhost("", who);
     if (mask.length() == 0)
       return NotFound(who);
   }
   // Aha! This was before the brace...segfault gone
-  mask = Utils::makeWildcard(mask);
+  mask = Utils::make_wildcard(mask);
 
   if (bot->userList->isInUserList(mask, maskChannel))
     return AlreadyInUserlist(mask, maskChannel);
@@ -127,11 +127,11 @@ Commands::AddShit(Bot *bot, String mask, String maskChannel,
 
   String who = mask;
 
-  if (!Utils::isWildcard(mask)) {
+  if (!Utils::wildcard_p(mask)) {
     mask = bot->getUserhost("", who);
     if (mask.length() == 0)
       return NotFound(who);
-    mask = Utils::makeWildcard(mask);
+    mask = Utils::make_wildcard(mask);
     if (bot->shitList->getShit(mask, maskChannel))
       return AlreadyInShitlist(mask, maskChannel);
   }
@@ -160,7 +160,7 @@ Commands::Ban(Bot *bot, String channel, String who)
 
   String dest;
 
-  if (!Utils::isWildcard(who))
+  if (!Utils::wildcard_p(who))
     dest = bot->getUserhost(channel, who);
   else
     dest = who;
@@ -168,7 +168,7 @@ Commands::Ban(Bot *bot, String channel, String who)
   if (dest.length() == 0)
     return NotFound(who);
 
-  dest = Utils::makeWildcard(dest);
+  dest = Utils::make_wildcard(dest);
   Mask m(dest);
 
   for (std::list<UserListItem *>::iterator it = bot->userList->l.begin();
@@ -218,7 +218,7 @@ Commands::Deban(Bot *bot, String channel, String who)
 
   String dest;
 
-  if (!Utils::isWildcard(who))
+  if (!Utils::wildcard_p(who))
     dest = bot->getUserhost(channel, who);
   else
     dest = who;
@@ -226,7 +226,7 @@ Commands::Deban(Bot *bot, String channel, String who)
   if (dest.length() == 0)
     return UserNotFound(who, channel);
 
-  dest = Utils::makeWildcard(dest);
+  dest = Utils::make_wildcard(dest);
   Mask m(dest);
   
   for (std::vector<BanEntry *>::iterator it = c->channelBanlist.begin();
@@ -261,11 +261,11 @@ Commands::DelUser(Bot *bot, String who, String maskChannel)
 
   String dest;
 
-  if (!Utils::isWildcard(who)) {
+  if (!Utils::wildcard_p(who)) {
     dest = bot->getUserhost("", who);
     if (dest.length() == 0)
       return NotFound(who);
-    dest = Utils::makeWildcard(who);
+    dest = Utils::make_wildcard(who);
   }
 
   if (!bot->userList->isInUserList(dest, maskChannel))
@@ -285,11 +285,11 @@ Commands::DelShit(Bot *bot, String who, String maskChannel)
 
   String dest;
 
-  if (!Utils::isWildcard(who)) {
+  if (!Utils::wildcard_p(who)) {
     dest = bot->getUserhost("", who);
     if (dest.length() == 0)
       return NotFound(who);
-    dest = Utils::makeWildcard(who);
+    dest = Utils::make_wildcard(who);
   }
 
   if (!bot->shitList->getShit(dest, maskChannel))
@@ -313,7 +313,7 @@ Commands::Deop(Bot *bot, String channel, String who)
   if (!bot->iAmOp(channel))
     return NotChannelOp(channel);
 
-  if (!Utils::isWildcard(who)) {
+  if (!Utils::wildcard_p(who)) {
     User *u = c->getUser(who);
     if (!u)
       return UserNotFound(who, channel);
@@ -376,7 +376,7 @@ Commands::Join(Bot *bot, String channel, String key)
 {
   CHECK_CONNECTION;
 
-  if (!Utils::isValidChannelName(channel))
+  if (!Utils::valid_channel_name_p(channel))
     return InvalidChannel(channel);
 
   // We change the key only if we are not on the channel.
@@ -421,7 +421,7 @@ Commands::Kick(Bot *bot, String channel, String who, String reason)
   if (!bot->iAmOp(channel))
     return NotChannelOp(channel);
 
-  if (Utils::isWildcard(who)) {
+  if (Utils::wildcard_p(who)) {
     Mask m(who);
     for (std::map<String, User *, std::less<String> >::iterator it =
            c->channelMemory.begin();
@@ -496,7 +496,7 @@ Commands::Msg(Bot *bot, String who, String message)
   if (who == "")
     return EmptyAddressee;
 
-  if (Utils::isChannel(who))
+  if (Utils::channel_p(who))
     return NotToChannel;
 
   if (message == "")
@@ -529,7 +529,7 @@ Commands::Nick(Bot *bot, String nick)
 {
   CHECK_CONNECTION;
 
-  if (nick == "" || !Utils::isValidNickName(nick))
+  if (nick == "" || !Utils::valid_nickname_p(nick))
     return InvalidNick(nick);
   
   bot->wantedNickName = nick;
@@ -546,7 +546,7 @@ Commands::Notice(Bot *bot, String who, String message)
   if (who == "")
     return EmptyAddressee;
 
-  if (Utils::isChannel(who))
+  if (Utils::channel_p(who))
     return NotToChannel;
 
   if (message == "")
@@ -570,7 +570,7 @@ Commands::Op(Bot *bot, String channel, String who)
   if (!bot->iAmOp(channel))
     return NotChannelOp(channel);
 
-  if (Utils::isWildcard(who))
+  if (Utils::wildcard_p(who))
     return MassOpNotAllowed;
 
   User *u = c->getUser(who);
@@ -688,7 +688,7 @@ Commands::TBan(Bot *bot, String channel, String who, int seconds)
 
   String dest;
 
-  if (!Utils::isWildcard(who))
+  if (!Utils::wildcard_p(who))
     dest = bot->getUserhost(channel, who);
   else
     dest = who;
@@ -696,7 +696,7 @@ Commands::TBan(Bot *bot, String channel, String who, int seconds)
   if (dest.length() == 0)
     return UserNotFound(who, channel);
 
-  dest = Utils::makeWildcard(dest);
+  dest = Utils::make_wildcard(dest);
   Mask m(dest);
 
   for (std::list<UserListItem *>::iterator it = bot->userList->l.begin();

@@ -15,6 +15,9 @@ Version 2.1.5: Cleanups
   Friend of the bot
 - Implemented bot:ctcp-quote
 - The Bot Configuration section of the manual has been completed.
+- Fixed a potential (but unlikely) buffer overflow in Utils::strToTime
+  (if there were more than 512 digits in part of the string form of
+  the time the buffer would overflow)
 - Misc. Bugfixes
 
 Version 2.1.4: DCC Support Enhancements

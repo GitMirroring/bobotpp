@@ -1,5 +1,6 @@
 // Utils.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
+// Copyright (c) 2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -21,242 +22,302 @@
 
 #include <cctype>
 #include <cstdlib>
+#include <string>
+#include <sstream>
 
 #include "Utils.H"
 #include "StringTokenizer.H"
 
-String
-Utils::getNick(String nuh)
+std::string
+Utils::get_nick (std::string nuh)
 {
   StringTokenizer st(nuh);
-  return st.nextToken('!');
+  return st.next_token('!');
 }
 
-String
-Utils::getUserhost(String nuh)
+std::string
+Utils::get_userhost (std::string nuh)
 {
   StringTokenizer st(nuh);
-  st.nextToken('@');
+  st.next_token('@');
   return st.rest();
 }
 
-String
-Utils::getKey()
+std::string
+Utils::get_key()
 {
-  return String((long)rand());
+  return long2str (std::rand());
 }
 
 bool
-Utils::isIP(String host)
+Utils::IP_p (std::string host)
 {
   for (int i = 0; i < host.length(); i++)
-    if (!isdigit(host[i]) && host[i]!='.')
+    if (!std::isdigit (host[i]) && host[i] !='.')
       return false;
   return true;
 }
 
-String
-Utils::makeWildcard(String mask)
+std::string
+Utils::make_wildcard (std::string mask)
 {
-  StringTokenizer st(mask);
+  StringTokenizer st (mask);
 
-  st.nextToken('!', true);
-  String nick = "*";
+  st.next_token('!', true);
+  std::string nick = "*";
 
-  String user = st.nextToken('@', true);
+  std::string user = st.next_token('@', true);
   if (user[0] == '~' || user[0] == '^' ||
       user[0] == '+' || user[0] == '-' ||
       user[0] == '*')
-    user = user.subString(1);
+    user = user.substr (1);
   if (user.length() < 10)
-    user = String("*") + user;
+    user = std::string("*") + user;
 
-  String host = st.rest();
+  std::string host = st.rest();
   StringTokenizer st2(host);
-  if (!isWildcard(host)) {
-    if (isIP(host)) {
-      host = st2.nextToken('.') + ".";
-      host = host + st2.nextToken('.') + ".";
-      host = host + st2.nextToken('.') + ".*";
-    } else {
-      st2.nextToken('.', true);
-      if (st2.countTokens('.') > 1)
-        host = String("*.") + st2.rest();
+
+  if (!wildcard_p (host))
+    {
+      if (IP_p (host))
+	{
+	  host = st2.next_token('.') + ".";
+	  host = host + st2.next_token('.') + ".";
+	  host = host + st2.next_token('.') + ".*";
+	} 
+      else 
+	{
+	  st2.next_token('.', true);
+	  if (st2.count_tokens('.') > 1)
+	    host = std::string("*.") + st2.rest();
+	}
+    } 
+  else
+    {
+      if (host == "") host = "*";
     }
-  } else {
-    if (host == "") host = "*";
-  }
 
   std::cout << nick + "!" + user + "@" + host << std::endl;
-
+  
   return nick + "!" + user + "@" + host;
 }
 
 bool
-Utils::isChannel(String c)
+Utils::channel_p(std::string c)
 {
   return (c[0] == '#' || c[0] == '&');
 }
 
 bool
-Utils::isWildcard(String c)
+Utils::wildcard_p (std::string c)
 {
-  return (c.find('*') != -1);
+  return (c.find('*') != std::string::npos);
 }
 
 bool
-Utils::isValidChannelName(String c)
+Utils::valid_channel_name_p (std::string c)
 {
-  return isChannel(c) && c.find(',') == -1;
+  return channel_p (c) && c.find(',') == std::string::npos;
 }
 
-#define isvalid(c) (((c) >= 'A' && (c) <= '~') || isdigit(c) || (c) == '-')
+#define isvalid(c) (((c) >= 'A' && (c) <= '~') || std::isdigit(c) || (c) == '-')
 
 bool
-Utils::isValidNickName(String n)
+Utils::valid_nickname_p (std::string n)
 {
-  if (n[0] == '-' || isdigit(n[0]) || n.length() > 9)
+  // FIXME: make max nick length configurable
+  if (n[0] == '-' || std::isdigit(n[0]) || n.length() > 9)
     return false;
 
   for (int i = 0; i < n.length(); i++)
-    if (!isvalid(n[i]) || isspace(n[i]))
+    if (!isvalid(n[i]) || std::isspace (n[i]))
       return false;
 
   return true;
 }
 
 int
-Utils::getLevel(Bot * b, String nuh)
+Utils::get_level (Bot * b, std::string nuh)
 {
   return b->userList->getMaxLevel(nuh);
 }
 
 int
-Utils::getLevel(Bot * b, String nuh, String channel)
+Utils::get_level (Bot * b, std::string nuh, std::string channel)
 {
-  if (!isChannel(channel))
-    return getLevel(b, nuh);
+  if (!channel_p (channel))
+    return get_level(b, nuh);
 
-  if (Channel * c =  b->channelList->getChannel(channel)) {
-    User * u = c->getUser(getNick(nuh));
-    if (u)
-      return u->getLevel();
-  } else {
+  if (Channel * c =  b->channelList->getChannel(channel))
+    {
+      User * u = c->getUser(get_nick (nuh));
+      if (u)
+	return u->getLevel();
+    } 
+  else {
     return -1;
   }
 
   return b->userList->getLevel(nuh, channel);
 }
 
-String
-Utils::levelToStr(int l)
+std::string
+Utils::level2str(int l)
 {
-  switch (l) {
-  case User::USER: return "User";
-  case User::TRUSTED_USER: return "Trusted User";
-  case User::FRIEND: return "Friend";
-  case User::MASTER: return "Master";
-  }
+  switch (l)
+    {
+    case User::USER: return "User";
+    case User::TRUSTED_USER: return "Trusted User";
+    case User::FRIEND: return "Friend";
+    case User::MASTER: return "Master";
+    }
+
   return "None";
 }
 
-String
-Utils::protToStr(int p)
+std::string
+Utils::prot2str(int p)
 {
-  switch (p) {
-  case User::NO_BAN: return "No ban";
-  case User::NO_KICK: return "No kick";
-  case User::NO_DEOP: return "No deop";
-  }
+  switch (p)
+    {
+    case User::NO_BAN: return "No ban";
+    case User::NO_KICK: return "No kick";
+    case User::NO_DEOP: return "No deop";
+    }
+
   return "None";
 }
 
-String
-Utils::boolToStr(bool b)
+std::string
+Utils::bool2str(bool b)
 {
+  // FIXME: should these be lowercase?
   return b ? "True" : "False";
 }
 
-time_t
-Utils::strToTime(String str)
+std::string
+Utils::long2str (long l)
 {
-  char num[512];
-  int len = 0;
+  std::ostringstream temp;
+  temp << l;
+  
+  return temp.str ();
+}
+
+time_t
+Utils::str2time(std::string str)
+{
+  std::string num;
   time_t ans = 0;
-
-  num[0]='\0';
-
-  if (str.toLower() == "Inf")
+  
+  // Make sure that str is nominally valid before allocating a buffer
+  if (to_lower (str) == "inf")
     return -1;
-
-  if (!isdigit(str[0]))
+  
+  if (!std::isdigit (str[0]))
     return 0;
 
-  for (int i = 0; i < str.length(); i++) {
-    switch (str[i]) {
-    case 'y':
-    case 'Y':
-      num[len] = '\0';
-      len = 0;
-      ans += (atoi(num) * 31557600);
-      break;
-    case 'M':
-      num[len] = '\0';
-      len = 0;
-      ans += (atoi(num) * 2629800);
-      break;
-    case 'd':
-    case 'D':
-      num[len] = '\0';
-      len = 0;
-      ans += (atoi(num) * 86400);
-      break;
-    case 'h':
-    case 'H':
-      num[len] = '\0';
-      len = 0;
-      ans += (atoi(num) * 3600);
-      break;
-    case 'm':
-      num[len] = '\0';
-      len = 0;
-      ans += (atoi(num) * 60);
-      break;
-    case 's':
-    case 'S':
-      num[len] = '\0';
-      len = 0;
-      ans += atoi(num);
-    default:
-      if (isdigit(str[i])) {
-        num[len++] = str[i];
-        num[len] = '\0';
-      } else
-        return 0;
+  num.reserve (512); // reverse a buffer to speed things up
+  
+  for (int i = 0; i < str.length(); i++)
+    {
+      switch (str[i])
+	{
+	case 'y':
+	case 'Y':
+	  ans += (std::atoi (num.c_str ()) * 31557600);
+	  num.clear ();
+	  break;
+	case 'M':
+	  ans += (std::atoi (num.c_str ()) * 2629800);
+	  num.clear ();
+	  break;
+	case 'd':
+	case 'D':
+	  ans += (std::atoi (num.c_str ()) * 86400);
+	  num.clear ();
+	  break;
+	case 'h':
+	case 'H':
+	  ans += (std::atoi (num.c_str ()) * 3600);
+	  num.clear ();
+	  break;
+	case 'm':
+	  ans += (std::atoi (num.c_str ()) * 60);
+	  num.clear ();
+	  break;
+	case 's':
+	case 'S':
+	  ans += std::atoi (num.c_str ());
+	  num.clear ();
+	default:
+	  if (std::isdigit(str[i])) 
+	    num += str[i];
+	  else
+	    return 0;
+	}
     }
-  }
+  
+  if (!num.empty ())
+    ans += std::atoi (num.c_str ());
+  
+  return std::time (0) + ans;
+}
 
-  if (len)
-    ans += atoi(num);
+std::string
+Utils::to_lower (std::string s)
+{
+  std::string::iterator it;
 
-  return time(0) + ans;
+  for (it = s.begin (); it != s.end (); ++it)
+    *it = std::tolower (*it);
+
+  return s;
+}
+
+std::string
+Utils::to_upper (std::string s)
+{
+  std::string::iterator it;
+
+  for (it = s.begin (); it != s.end (); ++it)
+    *it = std::toupper (*it);
+
+  return s;
+}
+
+std::string
+Utils::trim_str (std::string s)
+{
+  int i = 0, j = s.length () - 1;
+
+  while (i < j && std::isspace (s[i]))
+    i++;
+  
+  while (j > 0 && std::isspace (s[j]))
+    j--;
+  
+  return s.substr (i, j);
 }
 
 #ifdef USESCRIPTS
-// Returns a String from an SCM argument
-String
-Utils::scm2String(SCM s)
+// Returns a std::string from an SCM argument
+std::string
+Utils::scm2str (SCM s)
 {
+  // FIXME: uses gh_, replace with scm_
   char *tmp = gh_scm2newstr(s, 0);
-  String temp(tmp);
+  std::string temp (tmp);
+
   free(tmp);
+
   return temp;
 }
 
-// Returns a SCM from an String argument
+// Returns a SCM from an std::string argument
 SCM
-Utils::string2SCM(String s)
+Utils::str2scm (std::string s)
 {
-  return gh_str02scm((char *)(const char *)s);
+  return gh_str02scm (s.c_str ());
 }
 #endif

@@ -1,6 +1,6 @@
 // ShitList.C  -*- C++ -*-
 // Copyright (c) 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -24,6 +24,7 @@
 
 #include "ShitList.H"
 #include "StringTokenizer.H"
+#include "Utils.H"
 
 ShitList::ShitList(String filename)
   : listFileName(filename)
@@ -55,11 +56,11 @@ ShitList::read()
 
   while (file >> temp, temp.length() != 0) {
     StringTokenizer st(temp);
-    String mask = st.nextToken(':');
-    String channelMask = st.nextToken(':');
-    String level = st.nextToken(':');
-    String expiration = st.nextToken(':');
-    String reason = st.rest().trim();
+    String mask = st.next_token(':');
+    String channelMask = st.next_token(':');
+    String level = st.next_token(':');
+    String expiration = st.next_token(':');
+    String reason = Utils::trim_str (st.rest());
     l.push_back (new ShitEntry(mask, channelMask, std::atoi(level), 
 			      std::atol(expiration), reason));
     line++;

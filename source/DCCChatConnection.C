@@ -1,6 +1,6 @@
 // DCCConnection.C  -*- C++ -*-
 // Copyright (c) 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -39,7 +39,7 @@ DCCChatConnection::connect()
 
   DCCPerson *from = new DCCPerson (this);
 
-  if (Utils::getLevel (bot, from->getAddress()) < User::FRIEND)
+  if (Utils::get_level (bot, from->getAddress()) < User::FRIEND)
     {
       from->sendNotice 
 	("\002You do not have permission to DCC CHAT the bot\002");
@@ -52,7 +52,7 @@ DCCChatConnection::connect()
   bot->botInterp->RunHooks (Hook::DCC_CHAT_BEGIN, 
 			    from->getAddress (),
 			    scm_list_n (Utils::
-					string2SCM (from->getAddress ()),
+					str2scm (from->getAddress ()),
 					SCM_UNDEFINED));
 #endif
 

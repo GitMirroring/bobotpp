@@ -1,6 +1,6 @@
 // Userlist.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -21,6 +21,7 @@
 
 #include "UserList.H"
 #include "StringTokenizer.H"
+#include "Utils.H"
 
 UserList::UserList(String filename)
   : listFilename(filename)
@@ -49,18 +50,18 @@ UserList::read()
 
   while (file >> temp, temp.length() != 0) {
     StringTokenizer st(temp);
-    if (st.countTokens(':') != 7) {
+    if (st.count_tokens(':') != 7) {
       std::cerr << "Error when reading userlist (" << listFilename <<
         ") line " << line << "...\n";
       return;
     }
-    String mask = st.nextToken(':');
-    String maskChannel = st.nextToken(':');
-    String level = st.nextToken(':');
-    String prot = st.nextToken(':');
-    String aop = st.nextToken(':');
-    String expiration = st.nextToken(':');
-    String password = st.rest().trim();
+    String mask = st.next_token(':');
+    String maskChannel = st.next_token(':');
+    String level = st.next_token(':');
+    String prot = st.next_token(':');
+    String aop = st.next_token(':');
+    String expiration = st.next_token(':');
+    String password = Utils::trim_str (st.rest());
     if (password == "*NONE*")
       password = "";
     l.push_back(new UserListItem(mask, maskChannel, atoi(level),

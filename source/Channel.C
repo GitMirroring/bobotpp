@@ -1,6 +1,6 @@
 // Channel.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -198,7 +198,7 @@ Channel::parseMode(Person *from, String mode)
 {
   char sign = '-';
   StringTokenizer st(mode);
-  String m = st.nextToken(), n;
+  String m = st.next_token(), n;
   User *u = 0;
   if (from)
     u = getUser(from->getNick());
@@ -275,11 +275,11 @@ Channel::parseMode(Person *from, String mode)
         else
           cnx->queue->sendChannelMode(channelName, "-l", "");
       }
-      channelLimit = (sign == '+' ? atoi(st.nextToken()) :
+      channelLimit = (sign == '+' ? std::atoi(st.next_token().c_str()) :
                       channelLimit = 0);
       break;
     case 'k':
-      channelKey = st.nextToken();
+      channelKey = st.next_token();
       if (keepModes.find('k') != -1 && doNotObey) {
         if (sign == '-' && wantedModes.find('k') != -1)
           cnx->queue->sendChannelMode(channelName, "+k", channelKey);
@@ -290,7 +290,7 @@ Channel::parseMode(Person *from, String mode)
                                                String(""));
       break;
     case 'o':
-      n = st.nextToken();
+      n = st.next_token();
       u = getUser(n);
       if (joined)
         sign == '+' ? countOp++ : countOp--;
@@ -324,12 +324,12 @@ Channel::parseMode(Person *from, String mode)
       }
       break;
     case 'v':
-      u = getUser(st.nextToken());
+      u = getUser(st.next_token());
       u->mode = (sign == '+' ? u->mode |= User::VOICE_MODE :
                  u->mode &= ~User::VOICE_MODE);
       break;
     case  'b':
-      String m = st.nextToken();
+      String m = st.next_token();
       sign == '+' ? addBan(m) : delBan(m);
       if (sign == '-') {
         ShitEntry * se =

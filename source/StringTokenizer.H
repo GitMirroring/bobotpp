@@ -1,5 +1,6 @@
 // StringTokenizer.H  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
+// Copyright (c) 2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -18,25 +19,26 @@
 #ifndef STRINGTOKENIZER_H
 #define STRINGTOKENIZER_H
 
-#include "String.H"
+#include <string>
 
-class StringTokenizer {
-  String st;
+class StringTokenizer
+{
+  std::string st;
   int pos;
 public:
-  StringTokenizer(String);
+  StringTokenizer(std::string);
   StringTokenizer(StringTokenizer &);
   
-  bool hasMoreTokens();
-  bool hasMoreTokens(char);
+  bool more_tokens_p ();
+  bool more_tokens_p (char);
   
-  int countTokens();
-  int countTokens(char);
+  int count_tokens();
+  int count_tokens(char);
   
-  String nextToken();
-  String nextToken(char, bool = false);
+  std::string next_token();
+  std::string next_token(char, bool = false);
   
-  String rest();
+  std::string rest();
 };
 
 #endif

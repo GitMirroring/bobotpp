@@ -1,6 +1,6 @@
 // ServerQueue.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -99,11 +99,11 @@ ServerQueue::sendCTCP(String to, String command,
 					MNICK + " " + to +
 					" " + message,
 					scm_listify (Utils::
-						  string2SCM (MNICK),
+						  str2scm (MNICK),
 						  Utils::
-						  string2SCM (to),
+						  str2scm (to),
 						  Utils::
-						  string2SCM (message),
+						  str2scm (message),
 						  SCM_UNDEFINED));
     }
   else
@@ -111,14 +111,14 @@ ServerQueue::sendCTCP(String to, String command,
 				   MNICK + " " + to + " " +
 				   command + " " + message,
 				   scm_listify (Utils::
-					      string2SCM (MNICK),
+					      str2scm (MNICK),
 					      Utils::
-					      string2SCM (to),
+					      str2scm (to),
 					      Utils::
-					      string2SCM
+					      str2scm
 					      (command),
 					      Utils::
-					      string2SCM (message),
+					      str2scm (message),
 						SCM_UNDEFINED));
 #endif
 
@@ -221,25 +221,25 @@ ServerQueue::sendPrivmsg(String dest, String message)
   // hook stuff
 #ifdef USESCRIPTS
   if (message[0] != '\001')
-    if (Utils::isChannel (dest))
+    if (Utils::channel_p (dest))
       Interp::bot->botInterp->RunHooks (Hook::SEND_PUBLIC,
 					Interp::bot->nickName + " " + dest +
 					" " + message,
 					scm_listify (Utils::
-						     string2SCM (Interp::bot->nickName),
+						     str2scm (Interp::bot->nickName),
 						     Utils::
-						     string2SCM (dest),
+						     str2scm (dest),
 						     Utils::
-						     string2SCM
+						     str2scm
 						     (message), SCM_UNDEFINED));
     else
       Interp::bot->botInterp->RunHooks (Hook::SEND_MESSAGE,
 					Interp::bot->nickName + " " +
 					message,
 					scm_listify (Utils::
-						     string2SCM (Interp::bot->nickName),
+						     str2scm (Interp::bot->nickName),
 						     Utils::
-						     string2SCM
+						     str2scm
 						     (message), SCM_UNDEFINED));
 #endif
 }

@@ -1,5 +1,6 @@
 // StringTokenizer.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
+// Copyright (c) 2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -16,13 +17,15 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307, USA.
 
 #include "StringTokenizer.H"
+#include <string>
+#include <cstring>
 
-StringTokenizer::StringTokenizer(String string)
-  : st(string), pos(0)
+StringTokenizer::StringTokenizer(std::string s)
+  : st(s), pos(0)
 { }
 
 bool
-StringTokenizer::hasMoreTokens()
+StringTokenizer::more_tokens_p ()
 {
   if (pos == st.length())
     return false;
@@ -35,7 +38,7 @@ StringTokenizer::hasMoreTokens()
 }
 
 bool
-StringTokenizer::hasMoreTokens(char c)
+StringTokenizer::more_tokens_p (char c)
 {
   if (pos == st.length())
     return false;
@@ -48,35 +51,37 @@ StringTokenizer::hasMoreTokens(char c)
 }
 
 int
-StringTokenizer::countTokens()
+StringTokenizer::count_tokens ()
 {
   int i = 0;
-  StringTokenizer s(st);
+  StringTokenizer s (st);
   
-  while (s.hasMoreTokens()) {
-    s.nextToken();
-    i++;
-  }
-
+  while (s.more_tokens_p ())
+    {
+      s.next_token ();
+      i++;
+    }
+  
   return i;
 }
 
 int
-StringTokenizer::countTokens(char c)
+StringTokenizer::count_tokens (char c)
 {
   int i = 0;
   StringTokenizer s(st);
   
-  while (s.hasMoreTokens(c)) {
-    s.nextToken(c);
-    i++;
-  }
-
+  while (s.more_tokens_p (c))
+    {
+      s.next_token (c);
+      i++;
+    }
+  
   return i;
 }
 
-String
-StringTokenizer::nextToken()
+std::string
+StringTokenizer::next_token()
 {
   int i = pos;
   
@@ -84,43 +89,46 @@ StringTokenizer::nextToken()
     i++;
   
   for (int j = i; j < st.length(); j++)
-    if (st[j] == ' ' || st[j] == '\t') {
-      pos = j + 1;
-      return st.subString(i, j - 1);
-    }
+    if (st[j] == ' ' || st[j] == '\t') 
+      {
+	pos = j + 1;
+	return st.substr (i, j - 1);
+      }
 
   pos = st.length();
-  return st.subString(i, st.length() - 1);
+  return st.substr (i, st.length() - 1);
 }
 
-String
-StringTokenizer::nextToken(char c, bool empty)
+std::string
+StringTokenizer::next_token (char c, bool empty)
 {
   int i = pos;
 
   while (i < st.length() && (st[i] == c))
     i++;
   for (int j = i; j < st.length(); j++)
-    if (st[j] == c) {
-      pos = j + 1;
-      return st.subString(i, j - 1);
-    }
+    if (st[j] == c)
+      {
+	pos = j + 1;
+	return st.substr (i, j - 1);
+      }
 
   if (empty)
     return "";
-
+  
   pos = st.length();
-  return st.subString(i, st.length() - 1);
+  return st.substr (i, st.length() - 1);
 }
 
-String
+std::string
 StringTokenizer::rest()
 {
   if (pos == st.length())
     return "";
 
-  while (pos < st.length() && (st[pos] == ' ' || st[pos] == '\t'))
+  // Skip whitespace
+  while (pos < st.length() && (std::isspace (st[pos])))
     pos++;
 
-  return st.subString(pos, st.length() - 1);
+  return st.substr (pos, st.length() - 1);
 }

@@ -1,6 +1,6 @@
 // Bot.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
-// Copyright (C) 2002,2003 Clinton Ebadi
+// Copyright (C) 2002,2003,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -109,15 +109,15 @@ Bot::Bot(String filename, bool debug_on)
     while (initFile >> temp, temp.length() != 0) {
       line++;
       StringTokenizer st(temp);
-      temp = temp.trim();
+      temp = Utils::trim_str (temp);
       if (temp[0]=='#') continue;
-      if (st.countTokens(' ') != 2) {
+      if (st.count_tokens (' ') != 2) {
         std::cerr << "Error when reading alias file (" << initFileName 
 		  << ") line " << line << "...\n";
         continue;
       }
-      alias = st.nextToken().toUpper();
-      command = st.nextToken().toUpper();
+      alias = Utils::to_upper (st.next_token());
+      command = Utils::to_upper (st.next_token());
 
       // Does the function already exist ?
       if (!userFunctions[alias])
@@ -209,8 +209,8 @@ Bot::readConfig()
     }
     
     StringTokenizer st(temp);
-    String command = st.nextToken('=').trim().toUpper();
-    String parameters = st.nextToken('=').trim();
+    String command = Utils::to_upper (Utils::trim_str (st.next_token('=')));
+    String parameters = Utils::trim_str (st.next_token('='));
 
     if (command == "NICK" || command == "NICKNAME")
       nickName = wantedNickName = parameters;
@@ -231,15 +231,15 @@ Bot::readConfig()
 		  << " I will use compatibility mode, but you're really"
 		  << " missing something.\n";
         StringTokenizer st2(parameters);
-        String name = st2.nextToken().toLower();
-        String key = st2.nextToken();
+        String name = Utils::to_lower (st2.next_token());
+        String key = st2.next_token();
         wantedChannels[name] = new wantedChannel("", "", key);
       } else {
         StringTokenizer st2(parameters);
-        String name = st2.nextToken(':').toLower();
-        String mode = st2.nextToken(':');
-        String keep = st2.nextToken(':');
-        String key = st2.nextToken(':');
+        String name = Utils::to_lower (st2.next_token(':'));
+        String mode = st2.next_token(':');
+        String keep = st2.next_token(':');
+        String key = st2.next_token(':');
         wantedChannels[name] = new wantedChannel(mode, keep, key);
       }
     }
@@ -271,11 +271,11 @@ Bot::readConfig()
         serverList->addServer(new Server(parameters));
       else {
         StringTokenizer st2(parameters);
-        String name = st2.nextToken();
-        int port = std::atoi(st2.nextToken());
+        String name = st2.next_token();
+        int port = std::atoi(st2.next_token().c_str());
         serverList->addServer(new Server(name,
                                          port,
-                                         st2.nextToken()));
+                                         st2.next_token()));
       }
     }
     else {
@@ -395,8 +395,9 @@ Bot::waitForInput()
       {
 	char s[6];
 	std::sprintf(s, "%2d:%2d", thisTime->tm_hour, thisTime->tm_min);
+	// FIXME: uses gh_list
 	botInterp->RunHooks(Hook::TIMER, String(s),
-			    gh_list(Utils::string2SCM(String(s)), 
+			    gh_list(Utils::str2scm (std::string (s)), 
 				    SCM_UNDEFINED));
       }
 #endif

@@ -1,5 +1,6 @@
 // String.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
+// Copyright (C) 2002,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -187,9 +188,21 @@ String::subString(int debut, int fin)
 }
 
 String
+String::substr (int s, int e)
+{
+  return subString (s, e);
+}
+
+String
 String::subString(int debut)
 {
   return subString(debut, len - 1);
+}
+
+String
+String::substr (int s)
+{
+  return subString (s);
 }
 
 String
@@ -232,7 +245,7 @@ String::trim()
   while (i < j && (p->s[i] == ' ' || p->s[i] == '\t' || p->s[i] == '\r'))
     i++;
   
-  while (j > 0 && (p->s[j] == ' ' || p->s[j] == '\t' || p->s[i] == '\r'))
+  while (j > 0 && (p->s[j] == ' ' || p->s[j] == '\t' || p->s[j] == '\r'))
     j--;
   
   return subString(i, j);

@@ -1,6 +1,6 @@
 // ScriptCommands.C  -*- C++ -*-
 // Copyright (c) 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -44,8 +44,8 @@ ScriptCommands::Action(SCM channel, SCM message)
 {
   VERIFY_STRING(channel);
   VERIFY_STRING(message);
-  Message m = Commands::Action(Interp::bot, Utils::scm2String(channel),
-                               Utils::scm2String(message));
+  Message m = Commands::Action(Interp::bot, Utils::scm2str(channel),
+                               Utils::scm2str(message));
   return scm_long2num(m.getCode());
 }
 
@@ -58,8 +58,8 @@ ScriptCommands::AddUser(SCM who, SCM maskChannel, SCM level,
   VERIFY_STRING (maskChannel);
   VERIFY_NUMBER (level);
 
-  String wwho = Utils::scm2String (who);
-  String mask = Utils::scm2String (maskChannel);
+  String wwho = Utils::scm2str (who);
+  String mask = Utils::scm2str (maskChannel);
   String passwd; 
   std::time_t eexpire;
 
@@ -68,14 +68,14 @@ ScriptCommands::AddUser(SCM who, SCM maskChannel, SCM level,
   else
     {
       VERIFY_STRING (password);
-      passwd = Utils::scm2String (password);
+      passwd = Utils::scm2str (password);
     }
   if (SCM_UNBNDP (expire))
     eexpire = -1;
   else
     {
       VERIFY_STRING (expire);
-      eexpire = Utils::strToTime (Utils::scm2String (expire));
+      eexpire = Utils::str2time (Utils::scm2str (expire));
       if (!eexpire) eexpire = -1;
     }
 
@@ -97,7 +97,7 @@ ScriptCommands::AddServer(SCM servername, SCM port)
   if (SCM_NUMBERP(port))
     p = scm_num2long(port, SCM_ARG1, "ScriptCommands::AddServer");
   Message m = Commands::AddServer(Interp::bot,
-                                  Utils::scm2String(servername),
+                                  Utils::scm2str(servername),
                                   p);
   return scm_long2num(m.getCode());
 }
@@ -110,8 +110,8 @@ ScriptCommands::AddShit(SCM mask, SCM maskChannel, SCM level,
   VERIFY_STRING (mask);
   VERIFY_STRING (maskChannel);
   VERIFY_NUMBER (level);
-  String mmask = Utils::scm2String (mask);
-  String mmaskChannel = Utils::scm2String (maskChannel);
+  String mmask = Utils::scm2str (mask);
+  String mmaskChannel = Utils::scm2str (maskChannel);
   int llevel = scm_num2int (level, SCM_ARG1, "ScriptCommands::AddShit");
   std::time_t expire;
   String rreason;
@@ -121,7 +121,7 @@ ScriptCommands::AddShit(SCM mask, SCM maskChannel, SCM level,
   else
     {
       VERIFY_STRING (expiration);
-      expire = Utils::strToTime (Utils::scm2String (expiration));
+      expire = Utils::str2time (Utils::scm2str (expiration));
       if (!expire) expire = -1;
     }
   if (SCM_UNBNDP (reason))
@@ -129,7 +129,7 @@ ScriptCommands::AddShit(SCM mask, SCM maskChannel, SCM level,
   else
     {
       VERIFY_STRING (reason);
-      rreason = Utils::scm2String (reason);
+      rreason = Utils::scm2str (reason);
     }
   Message m = Commands::AddShit (Interp::bot, mmask, mmaskChannel,
 				 llevel, expire, rreason);
@@ -142,8 +142,8 @@ ScriptCommands::Ban(SCM channel, SCM who)
 {
   VERIFY_STRING(channel);
   VERIFY_STRING(who);
-  Message m = Commands::Ban(Interp::bot, Utils::scm2String(channel),
-                            Utils::scm2String(who));
+  Message m = Commands::Ban(Interp::bot, Utils::scm2str(channel),
+                            Utils::scm2str(who));
   return scm_long2num(m.getCode());
 }
 
@@ -178,7 +178,7 @@ SCM
 ScriptCommands::Cycle(SCM channel)
 {
   VERIFY_STRING(channel);
-  Message m = Commands::Cycle(Interp::bot, Utils::scm2String(channel));
+  Message m = Commands::Cycle(Interp::bot, Utils::scm2str(channel));
   return scm_long2num(m.getCode());
 }
 
@@ -187,8 +187,8 @@ ScriptCommands::Deban(SCM channel, SCM who)
 {
   VERIFY_STRING(channel);
   VERIFY_STRING(who);
-  Message m = Commands::Deban(Interp::bot, Utils::scm2String(channel),
-                              Utils::scm2String(who));
+  Message m = Commands::Deban(Interp::bot, Utils::scm2str(channel),
+                              Utils::scm2str(who));
   return scm_long2num(m.getCode());
 }
 
@@ -207,8 +207,8 @@ ScriptCommands::DelUser(SCM who, SCM maskChannel)
 {
   VERIFY_STRING(who);
   VERIFY_STRING(maskChannel);
-  Message m = Commands::DelUser(Interp::bot, Utils::scm2String(who),
-                                Utils::scm2String(maskChannel));
+  Message m = Commands::DelUser(Interp::bot, Utils::scm2str(who),
+                                Utils::scm2str(maskChannel));
   return scm_long2num(m.getCode());
 }
 
@@ -217,8 +217,8 @@ ScriptCommands::DelShit(SCM who, SCM maskChannel)
 {
   VERIFY_STRING(who);
   VERIFY_STRING(maskChannel);
-  Message m = Commands::DelShit(Interp::bot, Utils::scm2String(who),
-                                Utils::scm2String(maskChannel));
+  Message m = Commands::DelShit(Interp::bot, Utils::scm2str(who),
+                                Utils::scm2str(maskChannel));
   return scm_long2num(m.getCode());
 }
 
@@ -227,8 +227,8 @@ ScriptCommands::Deop(SCM channel, SCM who)
 {
   VERIFY_STRING(channel);
   VERIFY_STRING(who);
-  Message m = Commands::Deop(Interp::bot, Utils::scm2String(channel),
-                             Utils::scm2String(who));
+  Message m = Commands::Deop(Interp::bot, Utils::scm2str(channel),
+                             Utils::scm2str(who));
   return scm_long2num(m.getCode());
 }
 
@@ -237,7 +237,7 @@ ScriptCommands::Die(SCM reason)
 {
   String r = "Leaving";
   if (SCM_STRINGP(reason))
-    r = Utils::scm2String(reason);
+    r = Utils::scm2str(reason);
   Message m = Commands::Die(Interp::bot, r);
   return scm_long2num(m.getCode());
 }
@@ -246,7 +246,7 @@ SCM
 ScriptCommands::Do(SCM command)
 {
   VERIFY_STRING(command);
-  Message m = Commands::Do(Interp::bot, Utils::scm2String(command));
+  Message m = Commands::Do(Interp::bot, Utils::scm2str(command));
   return scm_long2num(m.getCode());
 }
 
@@ -255,8 +255,8 @@ ScriptCommands::Invite(SCM channel, SCM who)
 {
   VERIFY_STRING(channel);
   VERIFY_STRING(who);
-  Message m = Commands::Invite(Interp::bot, Utils::scm2String(channel),
-                               Utils::scm2String(who));
+  Message m = Commands::Invite(Interp::bot, Utils::scm2str(channel),
+                               Utils::scm2str(who));
   return scm_long2num(m.getCode());
 }
 
@@ -266,8 +266,8 @@ ScriptCommands::Join(SCM channel, SCM key)
   VERIFY_STRING(channel);
   String k = "";
   if (SCM_STRINGP(key))
-    k = Utils::scm2String(key);
-  Message m = Commands::Join(Interp::bot, Utils::scm2String(channel),
+    k = Utils::scm2str(key);
+  Message m = Commands::Join(Interp::bot, Utils::scm2str(channel),
                              k);
   return scm_long2num(m.getCode());
 }
@@ -277,8 +277,8 @@ ScriptCommands::Keep(SCM channel, SCM modes)
 {
   VERIFY_STRING(channel);
   VERIFY_STRING(modes);
-  Message m = Commands::Keep(Interp::bot, Utils::scm2String(channel),
-                             Utils::scm2String(modes));
+  Message m = Commands::Keep(Interp::bot, Utils::scm2str(channel),
+                             Utils::scm2str(modes));
   return scm_long2num(m.getCode());
 }
 
@@ -290,10 +290,10 @@ ScriptCommands::Kick(SCM channel, SCM who, SCM reason)
 
   String r = "";
   if (SCM_STRINGP(reason))
-    r = Utils::scm2String(reason);
+    r = Utils::scm2str(reason);
 
-  Message m = Commands::Kick(Interp::bot, Utils::scm2String(channel),
-                             Utils::scm2String(who), r);
+  Message m = Commands::Kick(Interp::bot, Utils::scm2str(channel),
+                             Utils::scm2str(who), r);
   return scm_long2num(m.getCode());
 }
 
@@ -304,9 +304,9 @@ ScriptCommands::KickBan(SCM channel, SCM who, SCM reason)
   VERIFY_STRING(who);
   String r = "";
   if (SCM_STRINGP(reason))
-    r = Utils::scm2String(reason);
-  Message m = Commands::KickBan(Interp::bot, Utils::scm2String(channel),
-                                Utils::scm2String(who), r);
+    r = Utils::scm2str(reason);
+  Message m = Commands::KickBan(Interp::bot, Utils::scm2str(channel),
+                                Utils::scm2str(who), r);
   return scm_long2num(m.getCode());
 }
 
@@ -314,7 +314,7 @@ SCM
 ScriptCommands::Lock(SCM channel)
 {
   VERIFY_STRING(channel);
-  Message m = Commands::Lock(Interp::bot, Utils::scm2String(channel));
+  Message m = Commands::Lock(Interp::bot, Utils::scm2str(channel));
   return scm_long2num(m.getCode());
 }
 
@@ -329,8 +329,8 @@ ScriptCommands::Mode(SCM channel, SCM mode)
 {
   VERIFY_STRING(channel);
   VERIFY_STRING(mode);
-  Message m = Commands::Mode(Interp::bot, Utils::scm2String(channel),
-                             Utils::scm2String(mode));
+  Message m = Commands::Mode(Interp::bot, Utils::scm2str(channel),
+                             Utils::scm2str(mode));
   return scm_long2num(m.getCode());
 }
 
@@ -339,8 +339,8 @@ ScriptCommands::Msg(SCM nick, SCM message)
 {
   VERIFY_STRING(nick);
   VERIFY_STRING(message);
-  Message m = Commands::Msg(Interp::bot, Utils::scm2String(nick),
-                            Utils::scm2String(message));
+  Message m = Commands::Msg(Interp::bot, Utils::scm2str(nick),
+                            Utils::scm2str(message));
   return scm_long2num(m.getCode());
 
 }
@@ -356,7 +356,7 @@ SCM
 ScriptCommands::Nick(SCM nick)
 {
   VERIFY_STRING(nick);
-  Message m = Commands::Nick(Interp::bot, Utils::scm2String(nick));
+  Message m = Commands::Nick(Interp::bot, Utils::scm2str(nick));
   return scm_long2num(m.getCode());
 }
 
@@ -365,8 +365,8 @@ ScriptCommands::Op(SCM channel, SCM who)
 {
   VERIFY_STRING(channel);
   VERIFY_STRING(who);
-  Message m = Commands::Op(Interp::bot, Utils::scm2String(channel),
-                           Utils::scm2String(who));
+  Message m = Commands::Op(Interp::bot, Utils::scm2str(channel),
+                           Utils::scm2str(who));
   return scm_long2num(m.getCode());
 }
 
@@ -374,7 +374,7 @@ SCM
 ScriptCommands::Part(SCM channel)
 {
   VERIFY_STRING(channel);
-  Message m = Commands::Part(Interp::bot, Utils::scm2String(channel));
+  Message m = Commands::Part(Interp::bot, Utils::scm2str(channel));
   return scm_long2num(m.getCode());
 }
 
@@ -390,8 +390,8 @@ ScriptCommands::Say(SCM channel, SCM message)
 {
   VERIFY_STRING(channel);
   VERIFY_STRING(message);
-  Message m = Commands::Say(Interp::bot, Utils::scm2String(channel),
-                            Utils::scm2String(message));
+  Message m = Commands::Say(Interp::bot, Utils::scm2str(channel),
+                            Utils::scm2str(message));
   return scm_long2num(m.getCode());
 }
 
@@ -415,7 +415,7 @@ ScriptCommands::SetFloodRate(SCM rate)
 SCM
 ScriptCommands::SetVersion(SCM version)
 {
-  Message m = Commands::SetVersion(Interp::bot, Utils::scm2String(version));
+  Message m = Commands::SetVersion(Interp::bot, Utils::scm2str(version));
   return scm_long2num(m.getCode());
 }
 
@@ -425,8 +425,8 @@ ScriptCommands::TBan(SCM channel, SCM who, SCM seconds)
   VERIFY_STRING(channel);
   VERIFY_STRING(who);
   VERIFY_NUMBER(seconds);
-  Message m = Commands::TBan(Interp::bot, Utils::scm2String(channel),
-                             Utils::scm2String(who), gh_scm2long(seconds));
+  Message m = Commands::TBan(Interp::bot, Utils::scm2str(channel),
+                             Utils::scm2str(who), gh_scm2long(seconds));
   return scm_long2num(m.getCode());
 }
 
@@ -438,9 +438,9 @@ ScriptCommands::TKBan(SCM channel, SCM who, SCM seconds, SCM reason)
   VERIFY_NUMBER(seconds);
   String r = "";
   if (SCM_STRINGP(reason))
-    r = Utils::scm2String(reason);
-  Message m = Commands::TKBan(Interp::bot, Utils::scm2String(channel),
-                              Utils::scm2String(who),
+    r = Utils::scm2str(reason);
+  Message m = Commands::TKBan(Interp::bot, Utils::scm2str(channel),
+                              Utils::scm2str(who),
                               gh_scm2long(seconds), r);
   return scm_long2num(m.getCode());
 }
@@ -450,8 +450,8 @@ ScriptCommands::Topic(SCM channel, SCM topic)
 {
   VERIFY_STRING(channel);
   VERIFY_STRING(topic);
-  Message m = Commands::Topic(Interp::bot, Utils::scm2String(channel),
-                              Utils::scm2String(topic));
+  Message m = Commands::Topic(Interp::bot, Utils::scm2str(channel),
+                              Utils::scm2str(topic));
   return scm_long2num(m.getCode());
 }
 
@@ -459,14 +459,14 @@ SCM
 ScriptCommands::Unlock(SCM channel)
 {
   VERIFY_STRING(channel);
-  Message m = Commands::Unlock(Interp::bot, Utils::scm2String(channel));
+  Message m = Commands::Unlock(Interp::bot, Utils::scm2str(channel));
   return scm_long2num(m.getCode());
 }
 
 SCM
 ScriptCommands::getNickname(void)
 {
-  return Utils::string2SCM(Interp::bot->nickName);
+  return Utils::str2scm(Interp::bot->nickName);
 }
 
 SCM
@@ -476,9 +476,9 @@ ScriptCommands::getServer(void)
   int serverNumber = Interp::bot->serverList->currentNumber;
 
   return gh_list(scm_long2num(serverNumber),
-                 Utils::string2SCM(serv->getHostName()),
+                 Utils::str2scm(serv->getHostName()),
                  scm_long2num(serv->getPort()),
-                 Utils::string2SCM(serv->getPassword()),
+                 Utils::str2scm(serv->getPassword()),
                  SCM_UNDEFINED);
 }
 
@@ -494,9 +494,9 @@ ScriptCommands::getServerList(void)
     s = (*it);
     res = gh_append2(res,
                      gh_list(gh_list(scm_long2num(i++),
-                                     Utils::string2SCM(s->getHostName()),
+                                     Utils::str2scm(s->getHostName()),
                                      scm_long2num(s->getPort()),
-                                     Utils::string2SCM(s->getPassword()),
+                                     Utils::str2scm(s->getPassword()),
                                      SCM_UNDEFINED), SCM_UNDEFINED));
   }
   return res;
@@ -538,7 +538,7 @@ ScriptCommands::addCommand(SCM scm_commandName, SCM scm_function,
     return SCM_BOOL_F;
 
   // We check that the command does not exist
-  String commandName = Utils::scm2String(scm_commandName).toUpper();
+  String commandName = Utils::to_upper (Utils::scm2str(scm_commandName));
   if (Interp::bot->userFunctions[commandName])
     return SCM_BOOL_F;
 
@@ -583,7 +583,7 @@ ScriptCommands::delCommand(SCM scm_commandName)
     return SCM_BOOL_F;
 
   // We check that the command does exist
-  String commandName = Utils::scm2String(scm_commandName).toUpper();
+  String commandName = Utils::to_upper (Utils::scm2str(scm_commandName));
   if (!Interp::bot->userFunctions[commandName])
     return SCM_BOOL_F;
 
@@ -606,7 +606,7 @@ ScriptCommands::AddHook(SCM type, SCM regex, SCM function, SCM pri, SCM fall,
   if (!SCM_UNBNDP (fall))
     fallt = SCM_NFALSEP (fall);
   if (!SCM_UNBNDP (name))
-    rname = Utils::scm2String (name);
+    rname = Utils::scm2str (name);
   return SCM_BOOL (Interp::bot->botInterp->AddHook(gh_scm2long(type),
 						   regex, function,
 						   priority, fallt, rname));
@@ -629,8 +629,8 @@ ScriptCommands::sendDCCChatMessage (SCM to, SCM message)
 {
 
   return SCM_BOOL (Interp::bot->dccConnections->sendMessage 
-		   (Utils::scm2String (to),
-		    Utils::scm2String (message)));
+		   (Utils::scm2str (to),
+		    Utils::scm2str (message)));
 }
 
 // Message sending
@@ -645,8 +645,8 @@ ScriptCommands::sendCTCP(SCM to, SCM command , SCM message)
   VERIFY_STRING(command);
   VERIFY_STRING(message);
 
-  IQUEUE->sendCTCP (Utils::scm2String (to), Utils::scm2String (command),
-		   Utils::scm2String (message));
+  IQUEUE->sendCTCP (Utils::scm2str (to), Utils::scm2str (command),
+		   Utils::scm2str (message));
   return SCM_UNSPECIFIED;
 }
 #endif

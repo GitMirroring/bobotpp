@@ -1,5 +1,5 @@
 // BotConfig.H  -*- C++ -*-
-// Copyright (C) 2004 Clinton Ebadi
+// Copyright (C) 2004,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -19,6 +19,9 @@
   Config Database:
   map<key,pair<list<string>,list<watcher>>
   void watcher (key, options, appended?)
+
+  NOTE: The key is always UPPERCASE internally. Keys are converted
+  automagically to uppercase by the anything that 
 
 */
 
@@ -45,9 +48,9 @@ private:
   std::string config_filename;
 
 public:
-  BotConfig (std::string);
+  BotConfig (std::string); // sets config_filename but DOES NOT read config!
 
-  bool read_config (); // true if read successfully
+  bool read_config (); // true if read successfully. This also clears the option_db.
   bool write_config (); // true if written succesfully
 
   // Getters

@@ -1,0 +1,62 @@
+2002-07-01  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo: Started docs (just a skeleton right now)
+
+	* source/ScriptCommands.C (AddHook): Now takes pri and fall opt
+	args to set a hooks priority and whether or not it will
+	fallthrough. These args are optional.
+
+	* source/Interp.C (Startup): addhook now takes 3 req and 2 opt args
+
+	* source/BotInterp.C (AddHook): Now uses priority and fallthrough
+	(RunHooks): exec fallthrough hooks first.
+
+	* source/BotInterp.H: Changed Hooks to have priority
+	Added fhooksMap to BotInterp (fallthrough)
+
+	* source/UserCommands.C (AddShit): Converted to use Commands
+
+2002-06-21  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Commands.C (AddUser): Fixed a one-off (function call was
+	before a brace instead of after one) that caused a segfault when
+	the user mask was a wildcard
+
+2002-06-20  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* all files: Updated address of the FSF
+
+	* source/UserCommands.C (AddUser): Uses Commands now instead of
+	manipulating the bot directly
+
+2002-06-18  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/ScriptCommands.C (AddShit): Filled in function.
+
+	* source/Interp.C (Startup): Bind bot-adduser to
+	ScriptCommands::AddUser instead of Action
+	(Startup): Bind bot-addshit to ScriptCommands::AddShit
+
+	* source/ScriptCommands.C (AddUser): Filled in function
+
+	* source/ServerList.C (delServer): Changed (n - 1) to n...n-1
+	would have caused problems if you used more than one server
+
+	* source/Parser.H: Changed const char* to String in userFunctionStruct
+
+	* source/String.H: Added std::string compatibility members
+
+	* configure.ac: You can now disable Crypt and scripting
+
+	* source/*: Added #include "config.h" where needed
+
+	* configure.ac: Added AM_CONFIG_HEADER
+
+	* config.h.in: added file
+
+	* source/Queue.C: Didn't notice iostream.h here! Fixed
+
+
+Copyright 2002 Clinton Ebadi
+Copying and distribution of this file, with or without modification, are
+permitted provided the copyright notice and this notice are preserved.

@@ -1,0 +1,18 @@
+THIS IS BOBOT++ VERSION 2.1 (this file is also -*- text -*-)
+
+This is the unstable tree. 2.0 is what you want to use if you don't
+want your scripts to break every other day.
+
+The binary is now named bobotpp because of automake's choking on ++ in
+rule names. Make install isn't really needed because bobotpp reads
+it's config from the current dir. 2.1 will change this too.
+
+2.1 is not guaranteed to compile anywhere.
+
+Please read the doc in the "doc" directory.
+
+This program is distributed under the terms of the GNU General Public
+License version 2 or later. See the COPYING file for details.
+
+NEW as of version 1.30: The syntax for the "channel =" option of bot.conf.
+See the examples for new syntax.

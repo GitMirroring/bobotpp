@@ -320,10 +320,10 @@ Bot::waitForInput()
   FD_SET(sock, &rd);
 #endif
 
-  DCC_MAP* dccmap = dccConnections->MAP ();
+  DCC_MAP* dccmap = &dccConnections->dcc_map;
   for (DCC_MAP::iterator it = dccmap->begin ();
        it != dccmap->end(); ++it) {
-    int s = it->second->DCC()->getFileDescriptor();
+    int s = it->second->dcc->getFileDescriptor();
 #ifdef _HPUX_SOURCE
     rd |= s;
 #else

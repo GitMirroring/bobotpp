@@ -406,12 +406,12 @@ UserCommands::DCCList(ServerConnection *cnx, Person *from,
   from->sendNotice("\002Hostname                         Last used\002");
 
   for (DCC_MAP::iterator it =
-         cnx->bot->dccConnections->MAP()->begin ();
-	 it != cnx->bot->dccConnections->MAP()->end();
+         cnx->bot->dccConnections->dcc_map.begin ();
+	 it != cnx->bot->dccConnections->dcc_map.end();
        ++it) {
-    from->sendNotice(String(it->second->DCC()->nuh).pad(32) + " " +
+    from->sendNotice(String(it->second->dcc->nuh).pad(32) + " " +
                      String((long)(current_time -
-                                   it->second->DCC()->lastSpoken)));
+                                   it->second->dcc->lastSpoken)));
   }
 
   from->sendNotice("\002End of dcclist.\002");

@@ -21,6 +21,7 @@
 #include "String.H"
 #include "Person.H"
 #include "DCCConnection.H"
+#include "UserCommands.H"
 
 class DCCPerson : public Person {
   DCCConnection *dcc;
@@ -35,9 +36,14 @@ public:
 
   void keepAlive();
   bool handleInput ();
-  const DCCConnection* DCC () const { return dcc; };
 
   void sendNotice(String);
+
+  friend class Bot;
+  friend class DCCManager;
+  friend void
+  UserCommands::DCCList (ServerConnection *, Person *,
+			 String, String);
 };
 
 #endif

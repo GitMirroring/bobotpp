@@ -49,7 +49,7 @@ DCCManager::checkStale ()
   for (it = dcc_map.begin (),it2 = dcc_map.end ();
        it != it2; ++it)
     {
-      temp_cnx = it->second->DCC ();
+      temp_cnx = it->second->dcc;
       if (temp_cnx->autoRemove && std::time (0) >= 
 	  (std::time_t)(temp_cnx->lastSpoken + Bot::DCC_DELAY))
 	{
@@ -75,15 +75,14 @@ DCCManager::checkInput (fd_set rd)
       it2 = it;
       ++it;
 #ifdef _HPUX_SOURCE
-      if (rd & it2->second->DCC()->getFileDescriptor())
+      if (rd & it2->second->dcc->getFileDescriptor())
 #else
-	if (FD_ISSET(it2->second->DCC()->getFileDescriptor(), &rd))
+	if (FD_ISSET(it2->second->dcc->getFileDescriptor(), &rd))
 #endif
 	  {
 	    if (it2->second->handleInput()) 
 	      {
-		// I am an evil, evil person
-		delete const_cast<DCCConnection*> (it2->second->DCC());
+		delete it2->second->dcc;
 		delete it2->second;
 		dcc_map.erase(it2);
 	      }
@@ -99,8 +98,7 @@ DCCManager::~DCCManager ()
 
   for (; it != it2; ++it)
     {
-      // I am an evil, evil person
-      delete const_cast<DCCConnection*> (it->second->DCC());
+      delete it->second->dcc;
       delete it->second;
     }
 }

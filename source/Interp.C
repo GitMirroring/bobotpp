@@ -39,8 +39,17 @@ typedef SCM (*SCMFunc)();
 SCM
 scm_apply_wrapper(void *data)
 {
+#ifdef MULTITHREAD
+  //  pthread_mutex_lock (&Interp::mutex);
+#endif
+
   wrapper_data * wd = static_cast<wrapper_data *> (data);
   scm_apply(wd->func, wd->args, SCM_EOL);
+
+#ifdef MULTITHREAD
+  //  pthread_mutex_unlock (&Interp::mutex);
+#endif
+
   return SCM_BOOL_T;
 }
 

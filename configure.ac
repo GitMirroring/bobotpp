@@ -2,7 +2,7 @@ dnl Process this file with autoconf to produce a configure script.
 AC_PRERQ(2.50)
 dnl AC_INIT(source/Makefile.in)
 AC_INIT([Bobot++], [2.1.1CVS], [clinton@unknownlamer.org])
-AM_INIT_AUTOMAKE([Bobot++], [2.1.1CVS])
+AM_INIT_AUTOMAKE
 AM_CONFIG_HEADER(config.h)
 
 dnl Options
@@ -33,7 +33,7 @@ AC_ARG_ENABLE(scripting,
   AC_DEFINE(MULTITHREAD,1)
 ])
 
-dnl I don't think this works at all!
+dnl Removed this from the source tree
 dnl AC_ARG_ENABLE(telnetserver,
 dnl [  --enable-telnetserver   Use the Telnet server],
 dnl [
@@ -74,7 +74,7 @@ AC_TYPE_SIGNAL
 AC_CHECK_FUNCS(select socket strtoul)
 
 
-dnl PREFIX
+dnl PREFIX (I know, I know. Not very nice but...)
 if test "x$prefix" == "xNONE"
 then
   AC_DEFINE_UNQUOTED(PREFIX, "$ac_default_prefix")
@@ -83,7 +83,6 @@ else
 fi
 
 dnl Generates the makefiles
-dnl AC_OUTPUT(source/bobot-scheme.scm)
 AC_OUTPUT(source/Makefile)
 AC_OUTPUT(scripts/Makefile)
 AC_OUTPUT(Makefile)

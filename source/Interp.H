@@ -53,6 +53,8 @@ public:
   static void Execute(Bot *, String);
   static void LoadScript(Bot *, String);
   static SCM ErrorHandler(void *, SCM, SCM);
+
+  friend SCM scm_apply_wrapper (void*);
 };
 
 #endif

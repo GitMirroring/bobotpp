@@ -22,6 +22,7 @@
 #include <list>
 #include "DCCPerson.H"
 #include "DCCConnection.H"
+#include "UserCommands.H"
 #include "String.H"
 
 typedef std::map<String, DCCPerson*, std::less<String> > DCC_MAP;
@@ -40,8 +41,12 @@ public:
 #else
   void checkInput (fd_set);
 #endif
-  DCC_MAP* MAP () { return &dcc_map; };
   ~DCCManager ();
+
+  friend class Bot;
+  friend void
+  UserCommands::DCCList (ServerConnection *, Person *,
+			 String, String);
 };
 
 #endif

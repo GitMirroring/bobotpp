@@ -2,26 +2,27 @@
 
 General:
 * Make String operator >> act like all other >>'s, and add getline?
-* finish ISO C++-ification (remove deprecated uses of static, casts)
 * Finish converting UserCommands to use Commands
 * Audit code and see what data in classes should be made private and
    have getters/setters added (e.g. logFileName in Bot--if this is
    changed the log file doesn't change after the Bot is started).
+* Replace large select-loop in Bot::waitForInput with multithreaded
+   CC++ sockets (this will require locking around everything Guile
+   related).
 
 Scripting:
 * Add commands to delete a hook
    - return an iterator to the Hook
    - this would require a new SMOB to be created
    - Scheme could pass Hook objects around and do nifty things
-* Add Scheme utils function to convert "normal" dates into time since
-   1970.
 * Finish adding commands to Scheme for sending messages
    (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
 * Finish adding hooks/send hooks
+* Lock around Guile Operations
 
 Networking:
-* Add functions to talk to DCC chatters
++ Add functions to talk to DCC chatters
 * Add a networked interface to guile repl
    - Admins only
    - Telnet
@@ -29,7 +30,9 @@ Networking:
    - Bot master can add new telnet users
    - MUST HAVE PASSWORD
 * Make connecting to irc.oftc.net work...I wonder if their ircd is
-   broken
+   broken (it appears to be so because AthenaIRC on Mac OS X [the IRC
+   client I use at school] cannot connect to oftc either, giving the
+   error 'some command didn't have enough arguments')
 * DCC FILE support (this can be done as a script)
 
 Documentation:

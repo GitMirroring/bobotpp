@@ -1,0 +1,2 @@
+(load "scripts/uptime")
+(load "scripts/boulet")

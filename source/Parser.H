@@ -35,11 +35,41 @@
 #include <map>
 #include <string>
 
-// struct userFunctionsStruct {
-//   //  String name;
-//   void (*function)(ServerConnection *, Person *, String, String);
-//   int minLevel;
-//   bool needsChannelName;
+typedef void (*fptr)(ServerConnection *, Person *, String);
+
+// fptr is a parser function which may either be Scheme or C. fptr
+// used to be what funptr is now, but I decided to make the bot even
+// more extensible and it is now a function-like object that can be
+// used just like it was a function pointer.
+
+// This will take a lot of work to make it actually work...lots of
+// SMOBs have to be written :(
+
+// class fptr
+// {
+// private:
+//   typedef void (*funptr)(ServerConnection *, Person *, String);
+//   union
+//   {
+//     funptr Cfunc;
+// #ifdef USESCRIPTS
+//     SCM Sfunc;
+// #endif
+//   };
+//   bool C;
+
+// public:
+//   ftpr () { Cfunc = 0; Sfunc = 0; C = true; };
+//   operator= (funptr f) { Cfunc = f; C = true; };
+//   operator= (SCM f) { Sfunc = f; C = false; };
+
+//   operator ()(ServerConnection * s, Person * p, String str)
+//   {
+//     if (C)
+//       Cfunc (s, p, str);
+//     else {} 
+//       // ... SCM not supported for now
+//   }
 // };
 
 class userFunction {
@@ -123,7 +153,6 @@ public:
   static void sendNotice(Person *, String);
 private:
   
-  typedef void (*fptr)(ServerConnection *, Person *, String);
   static std::map<std::string, fptr, std::less<std::string> > functions;
   
 };

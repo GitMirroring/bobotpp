@@ -136,8 +136,6 @@ Bot::Bot(String filename, bool debug_on)
 
 Bot::~Bot()
 {
-  // TODO: is it ok to delete iterators!?!
-
   Person *p;
   while (spyList.size() != 0) {
     p = (*spyList.begin()).second;
@@ -524,7 +522,7 @@ Bot::connect(int serverNumber)
 void
 Bot::addDCC(Person * from, unsigned long address, int port)
 {
-  DCCConnection * d = new DCCConnection(this, from->getAddress(),
+  DCCConnection * d = new DCCConnection(this, from->getAddress (),
                                         address, port);
 
   if (!d->connect())
@@ -532,14 +530,15 @@ Bot::addDCC(Person * from, unsigned long address, int port)
       logLine ("DCC Connection failed from " + from->getAddress ());
       return;
     }
-  logLine ("DCC Connection worked!");
+  logLine ("DCC CHAT accepted from" + from->getAddress ());
   dccConnections.push_back(d);
 }
 
 void
 Bot::rehash()
 {
-  for (std::map<String, Channel *, std::less<String> >::iterator it = channelList->begin();
+  for (std::map<String, Channel *, std::less<String> >::iterator it = 
+	 channelList->begin();
        it != channelList->end(); ++it)
     serverConnection->queue->sendWho((*it).first);
 }

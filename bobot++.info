@@ -159,14 +159,16 @@ twenty (20). `min-level' is one of the *Note Scheme User Levels::. A
 user must be at least a `min-level' user to use the new command. None
 of the arguments are guaranteed to be passed; if they aren't they are
 set to the empty string `""'. An example of a new command would be:
-(define (hello channel name)   (if (string=? name "")}@*     (bot:say
-channel "Hello world!")      (bot:say channel (string-append "Hello "
-name "!")))
 
-   (bot:addcommand "hello" hello #t 2 0)
+     (define (hello channel name)
+       (if (string=? name "")
+         (bot:say channel "Hello world!")
+         (bot:say channel (string-append "Hello " name "!")))
+     
+     (bot:addcommand "hello" hello #t 2 0)
 
-   This will display ``Hello World!'' if called as !hello and ``Hello
-World `USER''' if called as !hello USER.
+   This will display "Hello World!" if called as `!hello' and "Hello
+World `USER'" if called as `!hello USER'.
 
 
 File: bobot++.info,  Node: Hooks,  Next: Scheme User Levels,  Prev: Adding New Commands,  Up: Scripting
@@ -204,11 +206,11 @@ is prototyped as `(bot:addhook type regex function pri fall name)'.
 *Note Hook Types::). `regex' is a standard regular expression. If
 `regex' is matched, `function' will be called. `function' will take a
 different number of args depending on the hook type. `pri' specifies
-the priority of the hook---higher priority hooks are executed first.
+the priority of the hook--higher priority hooks are executed first.
 This argument is optional and defaults to `0'. `fall' is `#t' if the
 hook is a fallthrough hook and `#f' is the hook is not a fallthrough
 hook. This arg is also optional and default to `#t'. `name' is the
-optional name of the hook that defaults to ``DEFAULT''. If you set the
+optional name of the hook that defaults to "DEFAULT". If you set the
 name then you can have more than one hook that matches the same regexp,
 as long as they have the same name. E.g. in a log script you could have
 the regexps for the log function all be `".*"' and set their names to
@@ -226,22 +228,31 @@ general format of a hook is:
    * `hooks/name' (this is the Scheme variable name of the hook)
         - Description of the hook
 
-        - # of args
-             - `arg1': desc
+        - ARG1 ARG2 ... ARGN
+             - ARG1: desc
 
-             - `arg2': desc
+             - ARG2: desc
 
              - ...
 
-             - `argN': desc
+             - ARGN: desc
 
    That said, here is the list of available hooks: FIXME: write docs
 
    * `hooks/action'
-        - Description of the hook
+        - This hook is triggered when someone performs an action.
 
-        - # of args
-             - `arg1': desc
+        - FROM, TO, ACTION
+             - FROM: this is the address of the person that performed
+               the action in the form `USER ! NICK @ HOST' (without the
+               spaces).
+
+             - TO: This is the target of the action, which is either a
+               channel or the Bot's nick.
+
+             - ACTION: This is the text of the action. E.g. if someone
+               did `* foobar does baz', then ACTION would be the string
+               `"does baz"'.
 
    * `hooks/nickname'
         - Description of the hook
@@ -396,19 +407,19 @@ use the lower level functions.
 
 File: bobot++.info,  Node: High Level Message Functions,  Next: Low Level Message Functions,  Prev: Sending Messages,  Up: Sending Messages
 
-``High Level'' Message Functions
---------------------------------
+"High Level" Message Functions
+------------------------------
 
    ...
 
 
 File: bobot++.info,  Node: Low Level Message Functions,  Prev: High Level Message Functions,  Up: Sending Messages
 
-``Low Level'' Message Functions
--------------------------------
+"Low Level" Message Functions
+-----------------------------
 
-   The ``Low Level'' messaging functions allow you to do things like
-send CTCP messages. You probably want to read rfc 2812 and the CTCP spec
+   The "Low Level" messaging functions allow you to do things like send
+CTCP messages. You probably want to read rfc 2812 and the CTCP spec
 before using these. If you have no idea what these do, read rfc 2812
 (IRC Client Protocol) and CTCP spec. These functions all return
 `*unspecified*' always, so don't use the return value for anything.
@@ -431,32 +442,6 @@ might want to know.
    If you want to execute code when the bot exits, just do `add-hook!
 bot:exit-hook THUNK' where THUNK is an argumentless procedure (a
 thunk). When the bot exits your thunk will be called.
-
-   Since a bot calls hooks on things it says, you have to be careful
-about hooks that output text that might match itself. E.g. if you have
-a hook that matches `"foo"' and the hook displays `"foo to the
-whatsit?"', then the hook will call itself over and over until the
-stack overflows! To protect against this I wrote the macro
-`not-from-me'. You call it like this: `(not-from-me from (stmts if not
-from bot) (stmts if from bot))'. E.g.
-
-     (bot:addhook hooks/public "foo"
-                  (lambda (f t p)
-                    (not-from-me f ((bot:say t "foo to the what!")))))
-
-   This say ``foo to the what!'' to the channel that ``foo'' was said in
-and do nothing otherwise. You can optionally specify an action to be
-executed if the message is from the bot:
-
-     (bot:addhook hooks/public "foo"
-                  (lambda (f t p)
-                    (not-from-me f ((bot:say t "foo to the what!"))
-                                   ((bot:say t "moof")))))
-
-   That will do the same thing as the first example, but the bot will
-say ``moof'' if it said ``foo'' before. That probably isn't a very nice
-thing to do, but it works as an example. You can have as many staments
-as you want in the clauses.
 
 
 File: bobot++.info,  Node: Concept Index,  Next: Function Index,  Prev: Scripting,  Up: Top
@@ -487,6 +472,7 @@ Variable Index
 
 * Menu:
 
+* exit-hook:                             Misc Scripting Stuff.
 * hooks/action:                          Hook Types.
 * hooks/ctcp:                            Hook Types.
 * hooks/ctcp-reply:                      Hook Types.
@@ -524,16 +510,16 @@ Node: Using the Bot2499
 Node: User Levels2673
 Node: Scripting3677
 Node: Adding New Commands4585
-Node: Hooks5828
-Node: Creating a Hook6766
-Node: Hook Types7908
-Node: Scheme User Levels10381
-Node: Sending Messages11510
-Node: High Level Message Functions12107
-Node: Low Level Message Functions12325
-Node: Misc Scripting Stuff13084
-Node: Concept Index14710
-Node: Function Index14892
-Node: Variable Index15153
+Node: Hooks5852
+Node: Creating a Hook6790
+Node: Hook Types7929
+Node: Scheme User Levels10869
+Node: Sending Messages11998
+Node: High Level Message Functions12595
+Node: Low Level Message Functions12809
+Node: Misc Scripting Stuff13562
+Node: Concept Index13981
+Node: Function Index14163
+Node: Variable Index14424
 
 End Tag Table

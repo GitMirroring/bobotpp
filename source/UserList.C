@@ -80,7 +80,8 @@ UserList::save()
   if (!file)
     return;
 
-  ++it; // We skip the bot's entry
+  // FIXME: fix bug (see BUGS) and inc once
+  ++it; ++it; // We skip the bot's entry
   for ( ; it != l.end(); ++it)
     if ((*it)->isStillValid()) {
       file << (*it)->mask.getMask() << ":"

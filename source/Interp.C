@@ -85,6 +85,10 @@ Interp::Startup()
   scm_c_define ("hooks/raw", scm_long2num(Hook::RAW));
   scm_c_define ("hooks/timer", scm_long2num(Hook::TIMER));
   scm_c_define ("hooks/topic", scm_long2num(Hook::TOPIC));
+  scm_c_define ("hooks/send/public", scm_long2num (Hook::SEND_PUBLIC));
+  scm_c_define ("hooks/send/message", scm_long2num (Hook::SEND_MESSAGE));
+  scm_c_define ("hooks/send/action", scm_long2num (Hook::SEND_ACTION));
+  scm_c_define ("hooks/send/ctcp", scm_long2num (Hook::SEND_CTCP));
 
 
   // procedures

@@ -23,6 +23,7 @@
 
 #include "Connection.H"
 #include "Bot.H"
+#include "DCCPerson.H"
 
 class DCCPerson;
 class UserCommands;

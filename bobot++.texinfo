@@ -167,14 +167,16 @@ will take and must be within zero (0) and twenty
 at least a @code{min-level} user to use the new command. None of the
 arguments are guaranteed to be passed; if they aren't they are set to
 the empty string @code{""}. An example of a new command would be:
-@verb{|
+
+@example
 (define (hello channel name)
-  (if (string=? name "")}@*
+  (if (string=? name "")
     (bot:say channel "Hello world!")
     (bot:say channel (string-append "Hello " name "!")))
 
 (bot:addcommand "hello" hello #t 2 0)
-|}
+@end example
+
 This will display ``Hello World!'' if called as @kbd{!hello} and
 ``Hello World @code{USER}'' if called as @kbd{!hello @var{USER}}. 
 
@@ -183,17 +185,18 @@ This will display ``Hello World!'' if called as @kbd{!hello} and
 
 @cindex Background on Hooks
 Hooks are a powerful feature of Bobot++. Hooks are a hybrid of ircII
-hooks and tiny fugue (a MUD bot) hooks. The basic idea of a hook if
-that you match a text against regular expression and call a function
-if text in a message matches that regex. The different types of hooks
-provided by Bobot++ correspond to the different classes of messages
-that Bobot++ can recieve. A Hook also has several properties,
-including its priority and whether or not it is a fallthrough
-hook. Higher priority hooks are executed before lower priority hooks
-and fallthrough hooks are executed before non-fallthrough hooks of the
-same priority. A fallthrough hook can match and processing of hooks
-will continue; as soon as the first non-fallthrough hooks matches
-processing of hooks stops.
+and tiny fugue (a MUD bot) hooks with a little bit of extra stuff
+added in. The basic idea of a hook if that you match a text against
+regular expression and call a function if text in a message matches
+that regex. The different types of hooks provided by Bobot++
+correspond to the different classes of messages that Bobot++ can
+recieve. A Hook also has several properties, including its priority
+and whether or not it is a fallthrough hook. Higher priority hooks are
+executed before lower priority hooks and fallthrough hooks are
+executed before non-fallthrough hooks of the same priority. A
+fallthrough hook can match and processing of hooks will continue; as
+soon as the first non-fallthrough hooks matches processing of hooks
+stops.
 
 @menu
 * Creating a Hook::             
@@ -236,16 +239,16 @@ format of a hook is:
 @item
 Description of the hook
 @item
-# of args
+@var{arg1} @var{arg2} ... @var{argn}
 @itemize @minus
 @item
-@code{arg1}: desc
+@var{arg1}: desc
 @item
-@code{arg2}: desc
+@var{arg2}: desc
 @item
 ...
 @item
-@code{argN}: desc
+@var{argN}: desc
 @end itemize
 @end itemize
 @end itemize
@@ -260,12 +263,21 @@ FIXME: write docs
 @code{hooks/action}
 @itemize @minus
 @item
-Description of the hook
+This hook is triggered when someone performs an action.
 @item
-# of args
+@var{from}, @var{to}, @var{action}
 @itemize @minus
 @item
-@code{arg1}: desc
+@var{from}: this is the address of the person that performed the
+action in the form @samp{@var{user} ! @var{nick} @@ @var{host}}
+(without the spaces). 
+@item
+@var{to}: This is the target of the action, which is either a channel
+or the Bot's nick.
+@item
+@var{action}: This is the text of the action. E.g. if someone did
+@samp{* foobar does baz}, then @var{action} would be the string
+@code{"does baz"}.
 @end itemize
 @end itemize
 
@@ -595,40 +607,41 @@ command. Make sure to @code{bot:ctcp-quote} the message!
 These are a few useful things that I thought people writing scripts
 might want to know.
 
+@vindex exit-hook
 If you want to execute code when the bot exits, just do
 @code{add-hook! bot:exit-hook @var{thunk}} where @var{thunk} is an
 argumentless procedure (a thunk). When the bot exits your thunk will
 be called.
 
-Since a bot calls hooks on things it says, you have to be careful
-about hooks that output text that might match itself. E.g. if you have
-a hook that matches @code{"foo"} and the hook displays @code{"foo to
-the whatsit?"}, then the hook will call itself over and over until the
-stack overflows! To protect against this I wrote the macro
-@code{not-from-me}. You call it like this: @code{(not-from-me from
-(stmts if not from bot) (stmts if from bot))}. E.g. 
+@c Since a bot calls hooks on things it says, you have to be careful
+@c about hooks that output text that might match itself. E.g. if you have
+@c a hook that matches @code{"foo"} and the hook displays @code{"foo to
+@c the whatsit?"}, then the hook will call itself over and over until the
+@c stack overflows! To protect against this I wrote the macro
+@c @code{not-from-me}. You call it like this: @code{(not-from-me from
+@c (stmts if not from bot) (stmts if from bot))}. E.g. 
 
-@example
-(bot:addhook hooks/public "foo"
-             (lambda (f t p)
-               (not-from-me f ((bot:say t "foo to the what!")))))
-@end example
+@c @example
+@c (bot:addhook hooks/public "foo"
+@c              (lambda (f t p)
+@c                (not-from-me f ((bot:say t "foo to the what!")))))
+@c @end example
 
-This say ``foo to the what!'' to the channel that ``foo'' was said in
-and do nothing otherwise. You can optionally specify an action to be
-executed if the message is from the bot:
+@c This say ``foo to the what!'' to the channel that ``foo'' was said in
+@c and do nothing otherwise. You can optionally specify an action to be
+@c executed if the message is from the bot:
 
-@example
-(bot:addhook hooks/public "foo"
-             (lambda (f t p)
-               (not-from-me f ((bot:say t "foo to the what!"))
-                              ((bot:say t "moof")))))
-@end example
+@c @example
+@c (bot:addhook hooks/public "foo"
+@c              (lambda (f t p)
+@c                (not-from-me f ((bot:say t "foo to the what!"))
+@c                               ((bot:say t "moof")))))
+@c @end example
 
-That will do the same thing as the first example, but the bot will
-say ``moof'' if it said ``foo'' before. That probably isn't a very
-nice thing to do, but it works as an example. You can have as many
-staments as you want in the clauses.
+@c That will do the same thing as the first example, but the bot will
+@c say ``moof'' if it said ``foo'' before. That probably isn't a very
+@c nice thing to do, but it works as an example. You can have as many
+@c staments as you want in the clauses.
 
 @node Concept Index, Function Index, Scripting, Top
 @unnumbered Concept Index

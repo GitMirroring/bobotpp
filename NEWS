@@ -11,21 +11,19 @@ IMPORTANT NOTES:
 =====================================================================
 
 Version 2.1.1: foom
-- Hooks are now executed when the bot sends a privmsg. This now makes
-  log scripts able to log what the bot said. This probably has other
-  uses too and shouldn't have any real impact on performance (since it
-  has to execute hooks on all incoming messages anyway, and there are
-  probably a lot more incoming than outgoing).
 - You can now "name" a hook using an extra arg to bot:addhook. This
   name can be used to have multiple hooks of the same type with the
   same regexp. The default name is "DEFAULT" so don't use that as the
   name for your hooks.
-- There is a new macro for scripts--"not-from-me". This allows you to
-  protect your hooks from calling themselves because they trigger
-  themselves.  See the manual for more about what it does 
-  (Scripting->Misc Scripting Stuff).
 - Logging now works again (oops, I didn't realize I broke it until I
   started to work on DCC).
+- DCC CHAT now "works." You can connect to the bot and talk to to it,
+  but it doesn't do anything useful.
+- New hooks: hooks/send/... where ... is one of action, ctcp, public,
+  or message. These are triggered when the bot does an
+  ACTION, sends a CTCP (_not_ a ctcp-reply), sends a PRIVMSG to a
+  channel, or sends a PRIVMSG to another user, respectively. There
+  will be more send hooks added later.
 
 Version 2.1.0: Zug Zug
 - Hooks can now be fallthrough or non fallthrough. You can set a hooks

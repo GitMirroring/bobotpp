@@ -20,22 +20,19 @@ Scripting:
 * Finish adding commands to Scheme for sending messages
    (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
+* Make it possible to use Scheme functions in the Parser itself
 
 Networking:
+* Add hooks for DCC CHAT?
 * Add a networked interface to guile repl
    - Admins only
-   - SSH? Telnet? DCC-Chat?
-   - Access to repl will require user to authenticate
-   - Allow server to be disabled at run because of security...
-* Fix DCC support
-   - Note that Socket will have a buffer overflow problem with DCC
-     because it uses a buffer of 512 characters, and a DCC line is not
-     limited to 512 chars like an IRC line is. The question is: should
-     I rewrite readLine to be more general (allocate buffer on the
-     fly) or rename readLine to ircReadLine and add a more general
-     readLine? I think I could use a static std::string and have it
-     grow as needed, with a default size of 512.
-* Make connecting to irc.oftc.net work...I wonder if their ircd is b0rked
+   - Telnet
+   - Store authorized users and passwords in bot.telnet file
+   - Bot master can add new telnet users
+   - MUST HAVE PASSWORD
+* Make connecting to irc.oftc.net work...I wonder if their ircd is
+   broken
+* DCC FILE support
 
 Documentation:
 * Work on Texinfo manual (especially scripting section)

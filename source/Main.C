@@ -71,20 +71,14 @@ void print_version ()
 }
 void print_short_help (const char *name)
 {
-  std::cerr << "Usage: " << name << " [--help] [--version] [--no-background]\n\t"
+  std::cerr << "Usage: " 
+	    << name 
+	    << " [--help] [--version] [--no-background]\n\t"
 	    << "[--config-file file] [--config-dir dir] [--debug]\n\t"
 	    << "[--config dir-under-configpath]\n\t"
 	    << "[--sys-config dir-in-sysconfdir]\n\t"
 	    << "[--user-config dir-userdir] [--debug]\n"
 	    << "\n--help shows long help.\n";
-  /*    " -b        Do not run in background.\n"
-    " -f file   Use file as config file.\n"
-    " -d dir    Use dir as current dir.\n"
-    " -c config Use config as config\n"
-    " -s config Use config as config (only search sysdir)\n"
-    " -u config Use config as config (only search userdir)\n"
-    " -D        Debug mode (input/output printing and no background mode.\n";
-  */
 }
 
 void print_long_help (const char *name)

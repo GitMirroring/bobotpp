@@ -1,3 +1,23 @@
+2002-08-05  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Parser.C (parseCTCP): Removed call to htonl and fixed
+	DCC! Ack, sockets take their arguments in network byte order so
+	there is no need to convert to host...now DCC _sort of_ works.
+
+2002-08-04  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/UserList.C (save): Increment iterator twice to get around
+	bug (see BUGS #2)
+
+	* source/ServerQueue.C: Now sends SEND_* hooks instead of
+	triggered general hooks.
+
+	* source/Interp.C (Startup): New scheme side defines: hooks/send/*
+	(* = the new SEND_ hooks, but lowercase).
+
+	* source/BotInterp.H: New hook types (SEND_..., ... = ACTION,
+	CTCP, PUBLIC, MESSAGE). These are triggered on send messages.
+
 2002-08-01  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/Bot.C (set_log_file): Oops! Fixed logging. Now the bot

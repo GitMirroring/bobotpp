@@ -189,10 +189,10 @@ provided by Bobot++ correspond to the different classes of messages
 that Bobot++ can recieve. A Hook also has several properties,
 including its priority and whether or not it is a fallthrough
 hook. Higher priority hooks are executed before lower priority hooks
-and fallthrough hooks are executed before non-fallthrough hooks. A
-fallthrough hook can match and processing of hooks will continue; as
-soon as the first non-fallthrough hooks matches processing of hooks
-stops. 
+and fallthrough hooks are executed before non-fallthrough hooks of the
+same priority. A fallthrough hook can match and processing of hooks
+will continue; as soon as the first non-fallthrough hooks matches
+processing of hooks stops.
 
 @menu
 * Creating a Hook::             

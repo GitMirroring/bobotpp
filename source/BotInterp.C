@@ -61,6 +61,14 @@ BotInterp::ScriptLog(SCM throw_args)
   scm_flush(logPort);
 }
 
+namespace
+{
+  bool hptr_lt (const Hook* h, const Hook* h1)
+    // Hook Pointer less than
+    // Used to sort the Hooks list
+  { return *h < *h1; }
+}
+
 bool
 BotInterp::AddHook(int hooktype, SCM regex, SCM function, int pri, bool fall) {
   if (scm_string_p(regex) == SCM_BOOL_F)
@@ -74,6 +82,7 @@ BotInterp::AddHook(int hooktype, SCM regex, SCM function, int pri, bool fall) {
   // First, we check if an hook doesn't exist yet
   std::list<Hook *>::iterator it = hooksMap[hooktype].begin();
   std::list<Hook *>::iterator it2 = hooksMap[hooktype].end();
+
   for ( ; it != it2; ++it)
     // It exists, we replace it.
     if ((*it)->regex_str == rx) {
@@ -82,13 +91,13 @@ BotInterp::AddHook(int hooktype, SCM regex, SCM function, int pri, bool fall) {
       (*it)->function = function;
       (*it)->priority = pri;
       (*it)->fallthru = fall;
-      hooksMap[hooktype].sort ();
+      hooksMap[hooktype].sort (hptr_lt);
       return true;
     }
   // It does not exist, we create it
   hooksMap[hooktype].push_back (new Hook(hooktype, rx, r, 
 					 function, pri, fall));
-  hooksMap[hooktype].sort ();
+  hooksMap[hooktype].sort (hptr_lt);
   return true;
 }
 

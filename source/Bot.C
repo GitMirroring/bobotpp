@@ -82,14 +82,10 @@ Bot::Bot(String filename, bool debug_on)
 
   init_user_functions ();
 
-#if HAVE_IOSBASE
-  logFile.open(logs_dir + logFileName, std::ios_base::out | 
-	       std::ios_base::ate | std::ios_base::app);
-#else
- logFile.open(logs_dir + logFileName, ios::out | ios::ate 
-	      | ios::app);
-#endif
-  logLine("Starting log.");
+  set_log_dir (logs_dir);
+  set_log_file (logFileName);
+
+
   channelList = new ChannelList();
   serverList = new ServerList();
   readConfig();
@@ -249,7 +245,15 @@ Bot::readConfig()
       }
     }
     else if (command == "LOGFILE")
-	logFileName = parameters;
+      {
+	if (parameters[0] == '/')
+	  {
+	    set_log_dir ("/");
+	    set_log_file (parameters.subString (1));
+	  }
+	else
+	  set_log_file (parameters);
+      }
 #ifdef USESCRIPTS
     else if (command == "SCRIPTLOGFILE")
       scriptLogFileName = parameters;
@@ -668,4 +672,25 @@ Bot::destroy_user_functions ()
 	    erase_userf);
   userFunctions.erase (userFunctions.begin (),
   		       userFunctions.end ());
+}
+
+void
+Bot::set_log_file (String name)
+{
+  logFileName = name;
+#if HAVE_IOSBASE
+  logFile.open(logs_dir + logFileName, std::ios_base::out | 
+	       std::ios_base::ate | std::ios_base::app);
+#else
+  logFile.open(logs_dir + logFileName, ios::out | ios::ate 
+	      | ios::app);
+#endif
+
+  logLine("Starting log.");
+}
+
+void
+Bot::set_log_dir (String dir)
+{
+  logs_dir = dir;
 }

@@ -137,6 +137,9 @@ public:
 
   void reconnect();
 
+  // getters and setters
+  void set_log_dir (String);
+  void set_log_file (String);
 
   friend class Parser;
   friend class DCCParser;

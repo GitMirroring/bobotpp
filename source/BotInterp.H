@@ -46,15 +46,16 @@ struct Hook {
 
   bool operator< (const Hook &h) const
   {
-    if (fallthru && h.fallthru)
-      return priority < h.priority;
-    // fallthru-thru is > non-fallthru thru ALWAYS
+    if (priority < h.priority)
+      return true;
+    else if (priority > h.priority)
+      return false;
+    else if (fallthru && h.fallthru)
+      return false;
     else if (fallthru && !h.fallthru)
       return false;
     else if (!fallthru && h.fallthru)
       return true;
-    else
-      return priority < h.priority;
   }
 
   enum {

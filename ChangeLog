@@ -1,3 +1,20 @@
+2002-07-23  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/BotInterp.H (Hook<): Changed behavior of Hook's <. If a
+	hook is greater than or less than the other hook, only the
+	priority is considered. However, if both hooks have the same
+	priority, then the fallthru-ness is considered, with fallthru
+	hooks being greater than non-fallthru hooks.
+	
+	* source/BotInterp.C (hptr_lt): Added this static function to be
+	used to sort the hooks list (now hooks should be sorted using
+	Hook's operator < instead of using pointer comparision, meaning
+	the new hook system will work correctly)
+
+	* scripts/bobot-utils.scm: Make bot:log use for-each instead of
+	map because we don't need the result of the displays (this would
+	just be a list of #<undefined> values and is a waste of memory).
+
 2002-07-13  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/Bot.C (Bot): userFunctions is now a map for efficiency

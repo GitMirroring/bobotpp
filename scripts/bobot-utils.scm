@@ -6,7 +6,7 @@
 
 ;;; Why the GPL? Technically anything that uses Bobot++'s functions
 ;;; must be GPLed, so all of your scripts have to be GPLed anyway
-;;; because you are really linking with Bobot++, a GPLed program!
+;;; because you are really linking with Bobot++, a GPLed program.
 
 ;;; Bot load (loads a file from %bot:loadpath)
 
@@ -53,7 +53,7 @@
 ;;; arg is a thunk it will be executed and it's output will be
 ;;; written to the log
 (define (bot:log . messages)
-  (map 
+  (for-each
    (lambda (x)
      (if (thunk? x)
        (display (x) (bot-logport))

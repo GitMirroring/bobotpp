@@ -1,7 +1,18 @@
--*- text -*-
-As of version 1.98 unknown_lamer is the new maintainer.
-Also as of version 1.98, you must have Guile 1.5.6+ or 1.6.x in order
-to compile scripting support.
+======================================================================
+====== This is a -*- text -*- file and ===============================
+====== User Visible Changes In Bobot++ ===============================
+======================================================================
+
+IMPORTANT NOTE:
++====================================================================+
+| As of version 1.98 unknown_lamer is the new maintainer.            |
+| Also as of version 1.98, you must have Guile 1.5.6+ or 1.6.x in    |
+| order to compile scripting support.                                |
++====================================================================+
+
+=====================================================================
+====== The News =====================================================
+=====================================================================
 
 Version 2.1.0: Zug Zug
 - Hooks can now be fallthrough or non fallthrough. You can set a hooks

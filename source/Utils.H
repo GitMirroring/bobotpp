@@ -32,41 +32,40 @@
 #include <libguile.h>
 #endif
 
-class Utils {
-public:
-  static std::string get_nick (std::string);
-  static std::string get_userhost (std::string);
-  static std::string get_key();
-
-  static int get_level (Bot *, std::string);
-  static int get_level (Bot *, std::string, std::string);
-
-  static std::string make_wildcard (std::string);
-
+namespace Utils {
+  std::string get_nick (std::string);
+  std::string get_userhost (std::string);
+  std::string get_key();
+  
+  int get_level (Bot *, std::string);
+  int get_level (Bot *, std::string, std::string);
+  
+  std::string make_wildcard (std::string);
+  
   // predicates
-  static bool channel_p (std::string);
-  static bool wildcard_p (std::string);
-  static bool valid_channel_name_p (std::string);
-  static bool valid_nickname_p (std::string);
-  static bool IP_p (std::string);
-
-  static std::string level2str (int);
-  static std::string prot2str (int);
-  static std::string bool2str (bool);
-  static std::string long2str (long);
-
-  static std::time_t str2time(std::string);
-
+  bool channel_p (std::string);
+  bool wildcard_p (std::string);
+  bool valid_channel_name_p (std::string);
+  bool valid_nickname_p (std::string);
+  bool IP_p (std::string);
+  
+  std::string level2str (int);
+  std::string prot2str (int);
+  std::string bool2str (bool);
+  std::string long2str (long);
+  
+  std::time_t str2time(std::string);
+  
   // string case conversion
-  static std::string to_lower (std::string);
-  static std::string to_upper (std::string);
-
-  static std::string trim_str (std::string);
+  std::string to_lower (std::string);
+  std::string to_upper (std::string);
+  
+  std::string trim_str (std::string);
 
 #ifdef USESCRIPTS
-  static std::string scm2str (SCM);
-  static SCM str2scm (std::string);
+  std::string scm2str (SCM);
+  SCM str2scm (std::string);
 #endif
-};
+}
 
 #endif

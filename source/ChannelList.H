@@ -25,7 +25,6 @@
 #include "ServerConnection.H"
 #include "Channel.H"
 
-class Utils;
 class UserCommands;
 
 class ChannelList {
@@ -47,7 +46,6 @@ public:
   std::map<String, Channel *, std::less<String> >::iterator end()
     { return channel_list.end(); }
 
-  friend class Utils;
   friend class UserCommands;
 };
 

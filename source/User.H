@@ -22,7 +22,6 @@
 #include "UserListItem.H"
 
 class Bot;
-class Utils;
 class Parser;
 class Channel;
 class Commands;
@@ -68,7 +67,6 @@ public:
   bool getAop();
 
   friend class Bot;
-  friend class Utils;
   friend class Parser;
   friend class Channel;
   friend class Commands;

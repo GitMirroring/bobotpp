@@ -26,7 +26,6 @@
 #include "Mask.H"
 
 class User;
-class Utils;
 class UserList;
 class Commands;
 class UserCommands;
@@ -70,10 +69,9 @@ public:
   bool isStillValid()
     { return expirationDate == -1 || std::time(NULL) <= expirationDate; }
 
-  friend class User;
-  friend class Utils;
   friend class Parser;
   friend class Channel;
+  friend class User;
   friend class UserList;
   friend class Commands;
   friend class UserCommands;

@@ -61,14 +61,6 @@ BotConfig::read_config ()
       StringTokenizer params (Utils::trim_str (st.next_token('=')));
 
       set_option_value (command, params.rest (), true);
-      std::cerr << "done.\n";
-
-      for (t_options_db::const_iterator cit = options_db.begin (); 
-	   cit != options_db.end ();
-	   ++cit)
-	std::cerr << "options_db[" << command << "] = " << options_db[command].first.front ()
-		  << std::endl;
-    
     }
   return true;
 }

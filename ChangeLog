@@ -1,3 +1,30 @@
+2005-01-06  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/BotConfig.C (set_option_value): Fuck you STL
+	(push_back_): Reimplemented so that it doesn't need std::bind1st
+	because the STL is being stupid
+
+2004-12-26  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/BotConfig.C (read_config): Implemented properly
+	(get_option_values): Implemented properly
+	(set_config_file): Fixed
+
+2004-07-10  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo (Built-In Commands): Added empty stubs to the
+	list of commands
+
+2004-06-22  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/BotConfig.C: New file (implementation of configuration database)
+
+	* source/BotConfig.H: New File (semi-generic configuration database)
+
+2004-06-17  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo (Starting the Bot): New section
+
 2004-06-14  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* bobot++.texinfo (Protection): Added Section

@@ -1,4 +1,4 @@
-This is bobot++.info, produced by makeinfo version 4.6 from
+This is bobot++.info, produced by makeinfo version 4.7 from
 bobot++.texinfo.
 
    This file documents Bobot++ by Clinton Ebadi and Etienne Bernard
@@ -57,9 +57,11 @@ bot.conf
 
 Using Bobot++
 
+* Starting the Bot::
 * User Levels::
 * Protection::
 * Automatic Op::
+* Built-In Commands::
 
 Scripting
 
@@ -82,16 +84,16 @@ Sending Messages
 
 File: bobot++.info,  Node: Introduction,  Next: Configuration,  Prev: Top,  Up: Top
 
-Introduction
-************
+1 Introduction
+**************
 
 This manual feels abused and neglected because it has almost no content.
 
 
 File: bobot++.info,  Node: Configuration,  Next: Using the Bot,  Prev: Introduction,  Up: Top
 
-Configuration
-*************
+2 Configuration
+***************
 
 Bobot++ is easy to configure. See the `examples' directory for an
 example configuration.
@@ -104,8 +106,8 @@ example configuration.
 
 File: bobot++.info,  Node: Configuration Files,  Next: Configuration File Placement,  Prev: Configuration,  Up: Configuration
 
-Configuration Files
-===================
+2.1 Configuration Files
+=======================
 
 * Menu:
 
@@ -115,8 +117,8 @@ Configuration Files
 
 File: bobot++.info,  Node: bot.conf,  Next: bot.users,  Prev: Configuration Files,  Up: Configuration Files
 
-bot.conf
---------
+2.1.1 bot.conf
+--------------
 
 * Menu:
 
@@ -163,8 +165,8 @@ configuration variables are listed below in the format "VARIABLE
 
 File: bobot++.info,  Node: server syntax,  Next: channel syntax,  Prev: bot.conf,  Up: bot.conf
 
-server syntax
-.............
+2.1.1.1 server syntax
+.....................
 
 SERVER = SERVER_NAME [PORT [PASSWORD]]
 
@@ -182,8 +184,8 @@ to multiple servers at a time in a usable manner).
 
 File: bobot++.info,  Node: channel syntax,  Prev: server syntax,  Up: bot.conf
 
-channel syntax
-..............
+2.1.1.2 channel syntax
+......................
 
 CHANNEL = NAME:INITIAL_MODES:MODES_TO_KEEP:CHANNEL_KEY
 
@@ -209,8 +211,8 @@ attempt to maintain any modes.
 
 File: bobot++.info,  Node: bot.users,  Prev: bot.conf,  Up: Configuration Files
 
-bot.users
----------
+2.1.2 bot.users
+---------------
 
 `bot.users' is the default file name of the userlist. It may be changed
 in `bot.conf'. The file contains lines with the format:
@@ -237,8 +239,8 @@ in `bot.conf'. The file contains lines with the format:
 
 File: bobot++.info,  Node: Configuration File Placement,  Prev: Configuration Files,  Up: Configuration
 
-Configuration File Placement
-============================
+2.2 Configuration File Placement
+================================
 
 Bobot++ will look in `/etc/bobotpp/default/' for its default config if
 none is specified on the command line. Put the configuration files you
@@ -249,22 +251,64 @@ you want to have your own personal configuration, put it in
 
 File: bobot++.info,  Node: Using the Bot,  Next: Scripting,  Prev: Configuration,  Up: Top
 
-Using Bobot++
-*************
+3 Using Bobot++
+***************
 
 FIXME: stuff here...
 
 * Menu:
 
+* Starting the Bot::
 * User Levels::
 * Protection::
 * Automatic Op::
+* Built-In Commands::
 
 
-File: bobot++.info,  Node: User Levels,  Next: Protection,  Prev: Using the Bot,  Up: Using the Bot
+File: bobot++.info,  Node: Starting the Bot,  Next: User Levels,  Prev: Using the Bot,  Up: Using the Bot
 
-User Levels
-===========
+3.1 Starting the Bot
+====================
+
+The bot is usually installed with the binary name `bobotpp'. It accepts
+the following command line arguments:
+
+   * `[--help][-h]' - Shows detailed help and exits
+
+   * `[--version][-v]' - Shows version information and exits
+
+   * `[--no-background][-b]' - Run bobot++ in the foreground
+
+   * `[--config-file file][-f]' - Use file instead of `bot.conf'
+
+   * `[--config-dir dir][-d]' - Use dir as dir to load config file from
+
+   * `[--config dir][-c]' - Search your config path (defaults to
+     `$HOME/.bobotpp/config/' and then `/etc/bobotpp/') for dir and
+     then loads your config data using dir
+
+   * `[--sys-config dir][-s]' - Looks for config in `/etc/bobotpp/dir'.
+     Note that the user dir is still searched first
+
+   * `[--user-config dir][-u]' - Looks for config in
+     `$HOME/.bobotpp/config/dir/'. Note that the system dir is still
+     searched after this if dir is not found.
+
+   * `[--debug][-D]' Makes Bobot++ print debugging info and run in the
+     foreground
+
+
+   The default configuration is read from
+`$HOME/.bobotpp/config/default/' and then `/etc/bobotpp/default/' if
+the user config is not found.
+
+   The bot defaults to running in the background as a daemon.
+
+
+File: bobot++.info,  Node: User Levels,  Next: Protection,  Prev: Starting the Bot,  Up: Using the Bot
+
+3.2 User Levels
+===============
 
 There are several user levels available in Bobot++ to provide gradated
 access to commands. `!adduser' and `bot.users' use the numeric code;
@@ -298,8 +342,8 @@ available to `bot:user-none'.
 
 File: bobot++.info,  Node: Protection,  Next: Automatic Op,  Prev: User Levels,  Up: Using the Bot
 
-Protection
-==========
+3.3 Protection
+==============
 
 A user added via Scheme, the `bot.users' file, or `!adduser' may be
 protected from being deoped, kicked, or banned. There are currently no
@@ -317,26 +361,106 @@ symbolic levels in Scheme; just use the numeric code.
 
 
 
-File: bobot++.info,  Node: Automatic Op,  Prev: Protection,  Up: Using the Bot
+File: bobot++.info,  Node: Automatic Op,  Next: Built-In Commands,  Prev: Protection,  Up: Using the Bot
 
-Automatic Op
-============
+3.4 Automatic Op
+================
 
 A user may be automatically given operator status upon entering a
 channel. Set the AOP field to "0" to disable auto-op or "1" to enable
 auto-op.
 
 
+File: bobot++.info,  Node: Built-In Commands,  Prev: Automatic Op,  Up: Using the Bot
+
+3.5 Built-In Commands
+=====================
+
+Bobot++ has many built-in commands that make it useful without
+scripting support. The reference leaves off the command char; remember
+to use whatever you defined the command char to be in `bot.conf'. If a
+command needs the channel name then you must specify the channel as the
+first argument to the command when private messaging the bot a command.
+
+COMMAND            NEEDS CHANNEL      MIN LEVEL TO USE   DESCRIPTION
+`action' `do'      Yes                USER                Causes the bot
+                                                         to perform the
+                                                         action `do' in
+                                                         the current
+                                                         channel.
+`adduser'                                                
+`addserver'                                              
+`addshit'                                                
+`alias'                                                  
+`ban'                                                    
+`banlist'                                                
+`channels'                                               
+`cycle'                                                  
+`dcclist'                                                
+`deban'                                                  
+`delserver'                                              
+`deluser'                                                
+`delshit'                                                
+`deop'                                                   
+`die'                                                    
+`do'                                                     
+`execute'                                                *Only available
+                                                         if scripting
+                                                         support is
+                                                         enabled*
+`help'                                                   
+`ident'                                                  
+`invite'                                                 
+`join'                                                   
+`keep'                                                   
+`kick'                                                   
+`kickban'                                                
+`load'                                                   
+`loadscript'                                             *Only available
+                                                         if scripting
+                                                         support is
+                                                         enabled*
+`lock'                                                   
+`mode'                                                   
+`msg'                                                    
+`names'                                                  
+`nextserver'                                             
+`nick'                                                   
+`nslookup'                                               
+`op'                                                     
+`part'                                                   
+`password'                                               
+`reconnect'                                              
+`rspymessage'                                            
+`save'                                                   
+`say'                                                    
+`server'                                                 
+`serverlist'                                             
+`setfloodrate'                                           
+`setversion'                                             
+`shitlist'                                               
+`spylist'                                                
+`spymessage'                                             
+`stats'                                                  
+`tban'                                                   
+`tkban'                                                  
+`topic'                                                  
+`unlock'                                                 
+`userlist'                                               
+`who'                                                    
+`whois'                                                  
+
+
 File: bobot++.info,  Node: Scripting,  Next: Concept Index,  Prev: Using the Bot,  Up: Top
 
-Scripting
-*********
+4 Scripting
+***********
 
 Bobot++'s most powerful feature is its scripting system. You write
 scripts using Guile Scheme. This manual does not cover how to use Guile
 or how to learn Scheme. *Note Guile Reference Manual: (guile)Top, for
 the Guile reference manual and
-<http://www.ccs.neu.edu/home/dorai/t-y-scheme/t-y-scheme.html> for a
+`http://www.ccs.neu.edu/home/dorai/t-y-scheme/t-y-scheme.html' for a
 good tutorial on Scheme.
 
    Note that in previous versions the scripting commands where in the
@@ -357,8 +481,8 @@ to convert your code to use the new functions.
 
 File: bobot++.info,  Node: Adding New Commands,  Next: Hooks,  Prev: Scripting,  Up: Scripting
 
-Adding New Commands
-===================
+4.1 Adding New Commands
+=======================
 
 Adding a new command is simple. To register a new command use
 `bot:addcommand'. The prototype for `bot:addcommand' is
@@ -377,7 +501,7 @@ set to the empty string `""'. An example of a new command would be:
        (if (string=? name "")
          (bot:say channel "Hello world!")
          (bot:say channel (string-append "Hello " name "!")))
-     
+
      (bot:addcommand "hello" hello #t 2 0)
 
    This will display "Hello World!" if called as `!hello' and "Hello
@@ -386,8 +510,8 @@ World `USER'" if called as `!hello USER'.
 
 File: bobot++.info,  Node: Hooks,  Next: Scheme User Levels,  Prev: Adding New Commands,  Up: Scripting
 
-Hooks
-=====
+4.2 Hooks
+=========
 
 Hooks are a powerful feature of Bobot++. Hooks are a hybrid of ircII
 and tiny fugue (a MUD bot) hooks with a little bit of extra stuff added
@@ -410,8 +534,8 @@ non-fallthrough hooks matches processing of hooks stops.
 
 File: bobot++.info,  Node: Creating a Hook,  Next: Hook Types,  Prev: Hooks,  Up: Hooks
 
-Creating a Hook
----------------
+4.2.1 Creating a Hook
+---------------------
 
 To add a new hook you use the function `bot:addhook'. `bot:addhook' is
 prototyped as `(bot:addhook type regex function pri fall name)'. `type'
@@ -432,8 +556,8 @@ regexps for the log function all be `".*"' and set their names to
 
 File: bobot++.info,  Node: Hook Types,  Prev: Creating a Hook,  Up: Hooks
 
-Hook Types
-----------
+4.2.2 Hook Types
+----------------
 
 Here is a list of the various hooks are notes on each one. The general
 format of a hook is:
@@ -596,8 +720,8 @@ format of a hook is:
 
 File: bobot++.info,  Node: Scheme User Levels,  Next: Sending Messages,  Prev: Hooks,  Up: Scripting
 
-Scheme User Levels
-==================
+4.3 Scheme User Levels
+======================
 
 There are five levels that a user may be when interfacing with a bot:
 NONE, USER, TRUSTED_USER, FRIEND, MASTER. The Scheme variables for the
@@ -619,8 +743,8 @@ can use new commands you add.
 
 File: bobot++.info,  Node: Sending Messages,  Next: Misc Scripting Stuff,  Prev: Scheme User Levels,  Up: Scripting
 
-Sending Messages
-================
+4.4 Sending Messages
+====================
 
 There are several types of messages you can send with Bobot++ from
 scripts. There is the simple, but rather limited, `bot:say',
@@ -637,16 +761,16 @@ use the lower level functions (in progress).
 
 File: bobot++.info,  Node: High Level Message Functions,  Next: Low Level Message Functions,  Prev: Sending Messages,  Up: Sending Messages
 
-"High Level" Message Functions
-------------------------------
+4.4.1 "High Level" Message Functions
+------------------------------------
 
 ...
 
 
 File: bobot++.info,  Node: Low Level Message Functions,  Prev: High Level Message Functions,  Up: Sending Messages
 
-"Low Level" Message Functions
------------------------------
+4.4.2 "Low Level" Message Functions
+-----------------------------------
 
 The "Low Level" messaging functions allow you to do things like send
 CTCP messages. You probably want to read rfc 2812 and the CTCP spec
@@ -663,8 +787,8 @@ before using these. If you have no idea what these do, read rfc 2812
 
 File: bobot++.info,  Node: Misc Scripting Stuff,  Prev: Sending Messages,  Up: Scripting
 
-Misc. Scripting Stuff
-=====================
+4.5 Misc. Scripting Stuff
+=========================
 
 These are a few useful things that I thought people writing scripts
 might want to know.
@@ -679,9 +803,10 @@ File: bobot++.info,  Node: Concept Index,  Next: Function Index,  Prev: Scriptin
 Concept Index
 *************
 
+ [index ]
 * Menu:
 
-* Background on Hooks:                   Hooks.
+* Background on Hooks:                   Hooks.                 (line 6)
 
 
 File: bobot++.info,  Node: Function Index,  Next: Variable Index,  Prev: Concept Index,  Up: Top
@@ -689,10 +814,11 @@ File: bobot++.info,  Node: Function Index,  Next: Variable Index,  Prev: Concept
 Function Index
 **************
 
+ [index ]
 * Menu:
 
-* addcommand:                            Adding New Commands.
-* addhook:                               Creating a Hook.
+* addcommand:                            Adding New Commands.   (line 6)
+* addhook:                               Creating a Hook.       (line 6)
 
 
 File: bobot++.info,  Node: Variable Index,  Prev: Function Index,  Up: Top
@@ -700,64 +826,68 @@ File: bobot++.info,  Node: Variable Index,  Prev: Function Index,  Up: Top
 Variable Index
 **************
 
+ [index ]
 * Menu:
 
 * exit-hook:                             Misc Scripting Stuff.
-* hooks/action:                          Hook Types.
-* hooks/ctcp:                            Hook Types.
-* hooks/ctcp-reply:                      Hook Types.
-* hooks/dcc/begin:                       Hook Types.
-* hooks/dcc/message:                     Hook Types.
-* hooks/disconnect:                      Hook Types.
-* hooks/flood:                           Hook Types.
-* hooks/invite:                          Hook Types.
-* hooks/join:                            Hook Types.
-* hooks/kick:                            Hook Types.
-* hooks/message:                         Hook Types.
-* hooks/mode:                            Hook Types.
-* hooks/nickname:                        Hook Types.
-* hooks/notice:                          Hook Types.
-* hooks/part:                            Hook Types.
-* hooks/public:                          Hook Types.
-* hooks/public-notice:                   Hook Types.
-* hooks/raw:                             Hook Types.
-* hooks/signoff:                         Hook Types.
-* hooks/timer:                           Hook Types.
-* hooks/topic:                           Hook Types.
-* user-friend:                           Scheme User Levels.
-* user-master:                           Scheme User Levels.
-* user-none:                             Scheme User Levels.
-* user-trusted:                          Scheme User Levels.
-* user-user:                             Scheme User Levels.
+                                                              (line   9)
+* hooks/action:                          Hook Types.          (line  23)
+* hooks/ctcp:                            Hook Types.          (line  50)
+* hooks/ctcp-reply:                      Hook Types.          (line  56)
+* hooks/dcc/begin:                       Hook Types.          (line 146)
+* hooks/dcc/message:                     Hook Types.          (line 154)
+* hooks/disconnect:                      Hook Types.          (line  62)
+* hooks/flood:                           Hook Types.          (line  68)
+* hooks/invite:                          Hook Types.          (line  74)
+* hooks/join:                            Hook Types.          (line  80)
+* hooks/kick:                            Hook Types.          (line  86)
+* hooks/message:                         Hook Types.          (line 104)
+* hooks/mode:                            Hook Types.          (line  98)
+* hooks/nickname:                        Hook Types.          (line  38)
+* hooks/notice:                          Hook Types.          (line 110)
+* hooks/part:                            Hook Types.          (line  92)
+* hooks/public:                          Hook Types.          (line 116)
+* hooks/public-notice:                   Hook Types.          (line 122)
+* hooks/raw:                             Hook Types.          (line 128)
+* hooks/signoff:                         Hook Types.          (line  44)
+* hooks/timer:                           Hook Types.          (line 134)
+* hooks/topic:                           Hook Types.          (line 140)
+* user-friend:                           Scheme User Levels.  (line   6)
+* user-master:                           Scheme User Levels.  (line   6)
+* user-none:                             Scheme User Levels.  (line   6)
+* user-trusted:                          Scheme User Levels.  (line   6)
+* user-user:                             Scheme User Levels.  (line   6)
 
 
 
 Tag Table:
 Node: Top522
-Node: Introduction1768
-Node: Configuration1956
-Node: Configuration Files2239
-Node: bot.conf2446
-Node: server syntax3872
-Node: channel syntax4720
-Node: bot.users5547
-Node: Configuration File Placement6438
-Node: Using the Bot6908
-Node: User Levels7111
-Node: Protection8556
-Node: Automatic Op9157
-Node: Scripting9412
-Node: Adding New Commands10373
-Node: Hooks11637
-Node: Creating a Hook12608
-Node: Hook Types13744
-Node: Scheme User Levels17215
-Node: Sending Messages18341
-Node: High Level Message Functions18949
-Node: Low Level Message Functions19160
-Node: Misc Scripting Stuff19910
-Node: Concept Index20326
-Node: Function Index20508
-Node: Variable Index20769
+Node: Introduction1811
+Node: Configuration2003
+Node: Configuration Files2290
+Node: bot.conf2505
+Node: server syntax3943
+Node: channel syntax4807
+Node: bot.users5650
+Node: Configuration File Placement6553
+Node: Using the Bot7031
+Node: Starting the Bot7281
+Node: User Levels8625
+Node: Protection10081
+Node: Automatic Op10690
+Node: Built-In Commands10979
+Node: Scripting15513
+Node: Adding New Commands16478
+Node: Hooks17745
+Node: Creating a Hook18724
+Node: Hook Types19872
+Node: Scheme User Levels23355
+Node: Sending Messages24489
+Node: High Level Message Functions25105
+Node: Low Level Message Functions25328
+Node: Misc Scripting Stuff26090
+Node: Concept Index26514
+Node: Function Index26733
+Node: Variable Index27032
 
 End Tag Table

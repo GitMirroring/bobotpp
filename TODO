@@ -4,18 +4,22 @@ Done:
 * Abstract DCC support so that DCC FILE may be easily implemented
 
 2.2:
+* Utils::isValidNickName should have a configurable max nick length
+   (now that most networks allow for longer than nine character
+   nicks). This is dependant upon the new configuration system
 * Finish adding commands to Scheme for sending messages
   (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
 * Finish adding hooks/send hooks
 * Write Texinfo manual
 * Configuration Database
-* Improve the help syst
+* Improve the help system
 * DCC FILE support (sending and recieving)
 * XDCC file server script (requires DCC FILE support)
 * bot:protection/[none|no-ban|no-kick|no-deop] constants
 * bot:aop/[no|yes] constants
 * Extend AOP to support +v (0 = no op, 1 = +o, 2 = +v)
+* Add DCC_CHAT_END hook for Scheme
 
 2.4/3.0 (2.4 iff backwards compatibility is maintained, 3.0 otherwise):
 General:
@@ -60,3 +64,5 @@ Definitely 3.0:
    for the current irc server connection, each with its own select
    loop. There may also be a thread for the network repls if I
    implement those.
+* New config values in config db should be added before old values
+   (this is faster but breaks the way server lists work in 2.x)

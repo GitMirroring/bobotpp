@@ -15,6 +15,7 @@ Version 2.1.5: Cleanups
   Friend of the bot
 - Implemented bot:ctcp-quote
 - The Bot Configuration section of the manual has been completed.
+- Misc. Bugfixes
 
 Version 2.1.4: DCC Support Enhancements
 - Internal Change: DCCConnection is now an abstract class

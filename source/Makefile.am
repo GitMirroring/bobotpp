@@ -2,6 +2,7 @@ bin_PROGRAMS = bobotpp
 
 bobotpp_SOURCES = BanEntry.C \
 	Bot.C \
+	BotConfig.C \
 	BotInterp.C \
 	Channel.C \
 	ChannelList.C \
@@ -37,6 +38,7 @@ bobotpp_SOURCES = BanEntry.C \
 	Utils.C \
 	BanEntry.H \
 	Bot.H \
+	BotConfig.H \
 	BotInterp.H \
 	Channel.H \
 	ChannelList.H \

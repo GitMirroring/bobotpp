@@ -92,11 +92,11 @@ StringTokenizer::next_token()
     if (st[j] == ' ' || st[j] == '\t') 
       {
 	pos = j + 1;
-	return st.substr (i, j - 1);
+	return st.substr (i, j - i);
       }
 
   pos = st.length();
-  return st.substr (i, st.length() - 1);
+  return st.substr (i, st.length() - i);
 }
 
 std::string
@@ -110,14 +110,14 @@ StringTokenizer::next_token (char c, bool empty)
     if (st[j] == c)
       {
 	pos = j + 1;
-	return st.substr (i, j - 1);
+	return st.substr (i, j - i);
       }
 
   if (empty)
     return "";
   
   pos = st.length();
-  return st.substr (i, st.length() - 1);
+  return st.substr (i, st.length() - i);
 }
 
 std::string
@@ -130,5 +130,5 @@ StringTokenizer::rest()
   while (pos < st.length() && (std::isspace (st[pos])))
     pos++;
 
-  return st.substr (pos, st.length() - 1);
+  return st.substr (pos, st.length() - pos);
 }

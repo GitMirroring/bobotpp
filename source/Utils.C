@@ -280,7 +280,7 @@ Utils::to_upper (std::string s)
 {
   std::string::iterator it;
 
-  for (it = s.begin (); it != s.end (); ++it)
+  for (it = s.begin (); it != s.end (); it++)
     *it = std::toupper (*it);
 
   return s;
@@ -289,7 +289,7 @@ Utils::to_upper (std::string s)
 std::string
 Utils::trim_str (std::string s)
 {
-  int i = 0, j = s.length ();
+  int i = 0, j = s.length () - 1;
 
   while (i < j && std::isspace (s[i]))
     i++;
@@ -297,7 +297,7 @@ Utils::trim_str (std::string s)
   while (j > 0 && std::isspace (s[j]))
     j--;
   
-  return s.substr (i, j);
+  return s.substr (i, j - i + 1);
 }
 
 #ifdef USESCRIPTS

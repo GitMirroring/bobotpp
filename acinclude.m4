@@ -68,7 +68,7 @@ EOF
 
   if test "$have_iosbase" = "yes"; then
     HAVE_IOSBASE="-DHAVE_IOSBASE"
-    AC_DEFINE(HAVE_IOSBASE,1)
+    AC_DEFINE(HAVE_IOSBASE,1, [std::ios_base])
   else
     AC_DEFINE(HAVE_IOSBASE,0)
   fi
@@ -104,7 +104,7 @@ EOF
 
   if test "$have_stl_clear" = "yes"; then
     HAVE_STL_CLEAR="-DHAVE_STL_CLEAR"
-    AC_DEFINE(HAVE_STL_CLEAR,1)
+    AC_DEFINE(HAVE_STL_CLEAR,1, [STL Objects have a clear method])
   fi
 ])
 ## Autoconf macros for working with Guile.

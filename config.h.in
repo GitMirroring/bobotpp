@@ -1,8 +1,0 @@
-#undef HAVE_STL_CLEAR
-#undef HAVE_IOSBASE
-#undef PACKAGE
-#undef VERSION
-#undef USESCRIPTS
-#undef MULTITHREAD
-#undef NOCRYPT
-#undef PREFIX

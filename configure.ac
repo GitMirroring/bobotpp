@@ -10,7 +10,7 @@ AC_ARG_ENABLE(crypt,
 [AC_HELP_STRING(--disable-crypt, Do not use the crypt function)],
 [
   if test $enableval = "no"; then
-    AC_DEFINE(NOCRYPT,1)
+    AC_DEFINE(NOCRYPT,1, [No crypt support])
   fi
 ])
 
@@ -22,8 +22,8 @@ AC_ARG_ENABLE(scripting,
   else 
     GUILE_PROGS
     GUILE_FLAGS
-    AC_DEFINE(USESCRIPTS,1)
-    AC_DEFINE(MULTITHREAD,1)
+    AC_DEFINE(USESCRIPTS,1,[Do we have Guile script support?])
+    AC_DEFINE(MULTITHREAD,1,[Is the bot Multithreaded?])
   fi
 ],
 [
@@ -77,9 +77,9 @@ AC_CHECK_FUNCS(select socket strtoul)
 dnl PREFIX (I know, I know. Not very nice but...)
 if test "x$prefix" == "xNONE"
 then
-  AC_DEFINE_UNQUOTED(PREFIX, "$ac_default_prefix")
+  AC_DEFINE_UNQUOTED(PREFIX, "$ac_default_prefix". [Install prefix])
 else
-  AC_DEFINE_UNQUOTED(PREFIX, "$prefix")
+  AC_DEFINE_UNQUOTED(PREFIX, "$prefix", [Install Prefix])
 fi
 
 dnl Generates the makefiles

@@ -3,6 +3,30 @@ As of version 1.98 unknown_lamer is the new maintainer.
 Also as of version 1.98, you must have Guile 1.5.6+ or 1.6.x in order
 to compile scripting support.
 
+Version 2.1.0: Hook!
+- Hooks can now be fallthrough or non fallthrough. You can set a hooks
+  priority and whether or not it falls through (i.e. continues hook
+  matching after it has been executed) using two optional args to
+  (bot-addhook). The new args are pri (integer priority) and fallthru
+  (#t or #f) and are at the end. Higher priority hooks are executed
+  before lower priority hooks, and fallthrough hooks are executed
+  before non-fallthrough hooks. 
+- The default config is read from ~/.bobotpp/config/default/ or
+  /etc/bobotpp/default/ if the user config is not found. Put your
+  default config is either dir. You may also specify a specific config
+  under these dirs using the --config or -c arg to bobotpp (see
+  bobotpp --help for the full list of commands you may use and how to
+  use them).
+- Scripts are now stored in ~/.bobotpp/scripts/ or
+  PREFIX/bobotpp/scripts (where PREFIX is /usr/local unless you
+  changed it with the --prefix arg to configure). The new function
+  bot-load will take a filename and load it from these dirs, returning
+  #t if the file was loaded and #f if it wasn't. You can modify the
+  search list by appending to %bot-loadpath.
+- bobot-utils.scm is now autoloaded, so you don't need to
+  load it if you want to use its functions.
+
+
 Version 2.0: Stable release / CVS merges
 - Merged stuff from Etienne Bernard's dev tree that he was working on
   before I took over (not much)

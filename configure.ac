@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 AC_PRERQ(2.50)
 AC_INIT(source/Makefile.in)
-AM_INIT_AUTOMAKE([Bobot++], [2.1.0])
+AM_INIT_AUTOMAKE([Bobot++], [2.1.0CVS])
 AM_CONFIG_HEADER(config.h)
 
 dnl Options
@@ -72,6 +72,15 @@ AC_STRUCT_TM
 dnl Checks for library functions.
 AC_TYPE_SIGNAL
 AC_CHECK_FUNCS(select socket strtoul)
+
+
+dnl PREFIX
+if test "x$prefix" == "xNONE"
+then
+  AC_DEFINE_UNQUOTED(PREFIX, "$ac_default_prefix")
+else
+  AC_DEFINE_UNQUOTED(PREFIX, "$prefix")
+fi
 
 dnl Generates the makefiles
 dnl AC_OUTPUT(source/bobot-scheme.scm)

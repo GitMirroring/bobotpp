@@ -24,8 +24,9 @@ General:
    adds the Bot* first arg as Interp::bot. This would eliminate a lot
    of the type checking. OTOH, I'll have to look in to this more when
    I get back.
-* Use getopt long
-* User config dir
+* Audit code and see what data in classes should be made private and
+   have getters/setters added (e.g. logFileName in Bot--if this is
+   changed the log file doesn't change after the Bot is started).
 
 Networking:
 * Add a networked interface to guile repl

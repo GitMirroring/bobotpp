@@ -1486,7 +1486,7 @@ fi
 
 # Define the identity of the package.
 PACKAGE=Bobot++
-VERSION=2.1.0
+VERSION=2.1.0CVS
 
 cat >>confdefs.h <<_ACEOF
 #define PACKAGE "$PACKAGE"
@@ -4424,6 +4424,20 @@ _ACEOF
 fi
 done
 
+
+
+if test "x$prefix" == "xNONE"
+then
+  cat >>confdefs.h <<_ACEOF
+#define PREFIX "$ac_default_prefix"
+_ACEOF
+
+else
+  cat >>confdefs.h <<_ACEOF
+#define PREFIX "$prefix"
+_ACEOF
+
+fi
 
 ac_config_files="$ac_config_files source/Makefile"
 cat >confcache <<\_ACEOF

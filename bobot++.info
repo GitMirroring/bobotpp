@@ -23,19 +23,101 @@ File: bobot++.info,  Node: Top,  Next: Introduction,  Prev: (dir),  Up: (dir)
 * Menu:
 
 * Introduction::
+* Configuration::
+* Scripting::
+* Concept Index::
+* Function Index::
+* Variable Index::
 
 
-File: bobot++.info,  Node: Introduction,  Prev: Top,  Up: Top
+File: bobot++.info,  Node: Introduction,  Next: Configuration,  Prev: Top,  Up: Top
 
 Introduction
 ************
 
-   This manual contains nothing. Stay tuned.
+   This manual feels abused and neglected because it has almost no
+content.
 
+
+File: bobot++.info,  Node: Configuration,  Next: Scripting,  Prev: Introduction,  Up: Top
+
+Configuration
+*************
+
+   Bobot++ is easy to configure. The configuration file format may be
+changing in the 2.1 series, so it is not documented for now. See the
+`examples' directory for an example configuration.
+
+* Menu:
+
+* Configuration File Syntax::
+* Configure File Placement::
+
+
+File: bobot++.info,  Node: Configuration File Syntax,  Next: Configure File Placement,  Prev: Configuration,  Up: Configuration
+
+Configuration File Syntax
+=========================
+
+   Not here yet.
+
+
+File: bobot++.info,  Node: Configure File Placement,  Prev: Configuration File Syntax,  Up: Configuration
+
+Configuration File Placement
+============================
+
+   Bobot++ will look in `/etc/bobotpp/default/' for its default config
+if none is specified on the command line. Put the configuration files
+you want to be loaded by default in this directory. If you are not root
+or you want to have your own personal configration, put it in
+`~/.bobotpp/config/default/'.
+
+
+File: bobot++.info,  Node: Scripting,  Next: Concept Index,  Prev: Configuration,  Up: Top
+
+Scripting
+*********
+
+   Bobot++'s most powerful feature is its scripting system. You write
+scripts using Guile Scheme. This manual does not cover how to use Guile
+or how to learn Scheme. *Note Guile Reference Manual: (guile)Top, for
+the Guile reference manual and
+<http://www.ccs.neu.edu/home/dorai/t-y-scheme/t-y-scheme.html> for a
+good tutorial on Scheme.
+
+
+File: bobot++.info,  Node: Concept Index,  Next: Function Index,  Prev: Scripting,  Up: Top
+
+Concept Index
+*************
+
+* Menu:
+
+File: bobot++.info,  Node: Function Index,  Next: Variable Index,  Prev: Concept Index,  Up: Top
+
+Function Index
+**************
+
+* Menu:
+
+File: bobot++.info,  Node: Variable Index,  Prev: Function Index,  Up: Top
+
+Variable Index
+**************
+
+* Menu:
 
 
 Tag Table:
 Node: Top517
-Node: Introduction817
+Node: Introduction905
+Node: Configuration1096
+Node: Configuration File Syntax1478
+Node: Configure File Placement1680
+Node: Scripting2154
+Node: Concept Index2607
+Node: Function Index2739
+Node: Variable Index2878
 
 End Tag Table

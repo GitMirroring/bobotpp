@@ -79,20 +79,21 @@ changing in the 2.1 series, so it is not documented for now. See the
 Not here yet.
 
 @node Configure File Placement,  , Configuration File Syntax, Configuration
-@section Configure File Placement
+@section Configuration File Placement
 
 Bobot++ will look in @file{/etc/bobotpp/default/} for its default
 config if none is specified on the command line. Put the configuration
-files you want to be loaded by default in this directory. FIXME: add
-bobot++ config in user home dir. 
+files you want to be loaded by default in this directory. If you are
+not root or you want to have your own personal configration, put it in
+@file{~/.bobotpp/config/default/}. 
 
 @node Scripting, Concept Index, Configuration, Top
 @chapter Scripting
 
 Bobot++'s most powerful feature is its scripting system. You write
 scripts using Guile Scheme. This manual does not cover how to use
-Guile or how to learn Scheme. @xref{Top, Guile Reference Manual,
-guile}, for the Guile reference manual and
+Guile or how to learn Scheme. @xref{Top, , Guile Reference Manual,
+guile, The Guile Reference Manual}, for the Guile reference manual and
 @url{http://www.ccs.neu.edu/home/dorai/t-y-scheme/t-y-scheme.html} for
 a good tutorial on Scheme. 
 

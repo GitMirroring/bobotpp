@@ -5,3 +5,4 @@
 #undef USESCRIPTS
 #undef MULTITHREAD
 #undef NOCRYPT
+#undef PREFIX

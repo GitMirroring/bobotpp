@@ -1,5 +1,31 @@
 2002-07-08  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/BotInterp.C (RunHooks): Changed iterators to
+	reverse_iterators because the hooks list is sorted in ascending
+	order--higher priority and fallthrough hooks appear _after_ the
+	lower priority and non-fallthrough hooks.
+
+	* source/Main.C (print_long_help): Added function
+	(print_short_help): Renamed from printUsage
+	(namespace): Most stuff in here is now defined in an anonymouse
+	namespace so it doesn't have external linkage
+	(real_main): Uses getopt_long instead of getopt. Added several
+	command line arguments (bobotpp --help for a full list).
+
+	* scripts/bobot-utils.scm (bot-load): Function moved from
+	bobot-scheme.scm
+	
+	* source/Interp.C (Startup): Autoloads
+	PREFIX/bobotpp/scripts/bobot-utils.scm now
+	(Startup): New Scheme variable: bot-sys-scripts-dir (system
+	scripts dir)
+
+	* source/bobot-scheme.scm.in: Removed
+
+	* source/Makefile.am: Removed bobot-scheme.scm compiliation
+
+	* configure.ac (PREFIX): configure.ac defined prefix now
+
 	* source/Main.C (real_main): Default configuration is now read
 	from /etc/bobotpp/default
 	* source/bobot-scheme.scm.in: Added file. This defines the

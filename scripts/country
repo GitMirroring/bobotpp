@@ -245,4 +245,4 @@
         (bot:say channel (string-append ext " is " (cadr t)))
         (bot:say channel (string-append "I don't know which country stands for " ext)))))
 
-(bot:addcommand "country" get-country #t 2 1)
+(bot:addcommand "country" get-country #t 2 bot:user-none)

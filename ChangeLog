@@ -1,3 +1,8 @@
+2002-11-04  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* scripts/bobot-utils.scm: Added bot: to regex functions (yes,
+	this breaks existing scripts, this is the unstable tree after all)
+
 2002-11-03  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/Mask.C (match): Made Mask::match case insensitive

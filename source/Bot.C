@@ -119,11 +119,11 @@ Bot::Bot(String filename, bool debug_on)
       if (!userFunctions[alias])
 	{
 	  if (userFunction *u = userFunctions[command])
-	    userFunctions[alias] = 
-	      new
-	      userFunction(u->function,
-			   u->minLevel,
-			   u->needsChannelName);
+ 	    userFunctions[alias] = 
+ 	      new
+ 	      userFunction(u->function,
+ 			   u->minLevel,
+ 			   u->needsChannelName);
 	}
     }
   }
@@ -371,8 +371,8 @@ Bot::waitForInput()
     dccConnections->checkInput (rd);
   }
 
-  if (currentTime < std::time(NULL)) { // Actions that we do each second
-    currentTime = std::time(NULL);
+  if (currentTime < std::time(0)) { // Actions that we do each second
+    currentTime = std::time(0);
     for (std::map<String, unsigned int, std::less<String> >::iterator
            it = ignoredUserhosts.begin();
          it != ignoredUserhosts.end(); ++it)
@@ -391,9 +391,10 @@ Bot::waitForInput()
     tm *thisTime = localtime(&currentTime);
     if (thisTime->tm_sec == 0) {
       char s[6];
-      sprintf(s, "%2d:%2d", thisTime->tm_hour, thisTime->tm_min);
+      std::sprintf(s, "%2d:%2d", thisTime->tm_hour, thisTime->tm_min);
       botInterp->RunHooks(Hook::TIMER, String(s),
-                          gh_list(Utils::string2SCM(String(s)), SCM_UNDEFINED));
+                          gh_list(Utils::string2SCM(String(s)), 
+				  SCM_UNDEFINED));
     }
 #endif
 

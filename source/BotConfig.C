@@ -56,14 +56,11 @@ BotConfig::read_config ()
 	  continue;
 	}
       
-      // This is broken because overwrites existing values
       StringTokenizer st (current_line);
       std::string command = Utils::to_upper (Utils::trim_str(st.next_token('=')));
       StringTokenizer params (Utils::trim_str (st.next_token('=')));
 
-      options_db[command] = t_option_values (t_value_list (), 
-					     t_watcher_list ());
-      options_db[command].first.push_back (params.rest ());
+      set_option_value (command, params.rest (), true);
     
     }
   return true;
@@ -130,6 +127,7 @@ BotConfig::set_option_value (std::string key, t_value_list values,
 				  bool append)
 {
   t_options_db::iterator cf_iter = options_db.find (key);
+  key = Utils::to_upper (key); // keys are case insensitive
 
   if (cf_iter != options_db.end ())
     {
@@ -149,6 +147,15 @@ BotConfig::set_option_value (std::string key, t_value_list values,
   std::for_each (cf_iter->second.second.begin (),
 		 cf_iter->second.second.end (),
 		 run_fun_ (key, values, append));
+}
+
+void
+BotConfig::set_option_value (std::string key, t_value value, bool append)
+{
+  t_value_list value_list = t_value_list ();
+  value_list.push_front (value);
+
+  set_option_value (key, value_list, append);
 }
 
 bool

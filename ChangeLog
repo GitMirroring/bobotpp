@@ -1,5 +1,14 @@
 2005-01-12  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/BotConfig.C (read_config): Made to use set_option_value
+	instead of manipulating options_db directly
+
+	* source/BotConfig.H (class BotConfig): Add set_option_value that
+	takes a t_value instead of t_value_list (most uss of
+	set_option_value will be to add a single value so this is very useful)
+
+	* source/BotConfig.C (set_option_value): Implemented
+
 	* source/UserList.C: Made to work with new Utils/StringTokenizer names
 
 	* source/UserCommands.C: Made to work with new

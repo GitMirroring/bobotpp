@@ -61,7 +61,8 @@ public:
   // Setters
   void set_option_value (std::string key, t_value_list values, 
 			 bool append);
-  
+  // Convinience proc
+  void set_option_value (std::string key, t_value value, bool append);
 
   std::string set_config_file (std::string new_filename); // returns
 							  // old

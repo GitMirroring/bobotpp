@@ -83,7 +83,7 @@ public:
   static SCM sendDCCChatMessage (SCM, SCM);
 
   // Message sending
-  static SCM sendCTCP(SCM, SCM, SCM);
+ static SCM sendCTCP(SCM, SCM, SCM);
   /*
   SCM sendCTCPReply(SCM, SCM, SCM);
   SCM sendChannelMode(SCM);

@@ -37,18 +37,27 @@ DCCChatConnection::connect()
   if (!socket.connect())
     return false;
 
+  DCCPerson *from = new DCCPerson (this);
+
+  if (Utils::getLevel (bot, from->getAddress()) < User::FRIEND)
+    {
+      from->sendNotice 
+	("\002You do not have permission to DCC CHAT the bot\002");
+      delete from;
+      return false;
+    }
+
 #ifdef USESCRIPTS
   // run hooks/dcc/chat-begin
-  DCCPerson *tmp = new DCCPerson (this);
   bot->botInterp->RunHooks (Hook::DCC_CHAT_BEGIN, 
-			    tmp->getAddress (),
+			    from->getAddress (),
 			    scm_list_n (Utils::
-					string2SCM (tmp->getAddress ()),
+					string2SCM (from->getAddress ()),
 					SCM_UNDEFINED));
-  delete tmp;
 #endif
 
 
+  delete from;
   return true;
 }
 

@@ -1,14 +1,21 @@
+Done:
+* DCC CHAT min user level
+* Lots of hooks related stuff that I never wrote down
+* Abstract DCC support so that DCC FILE may be easily implemented
+
 2.2:
 * Finish adding commands to Scheme for sending messages
   (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
 * Finish adding hooks/send hooks
 * Write Texinfo manual
-* DCC CHAT min user level
 * Configuration Database
 * Improve the help syst
 * DCC FILE support (sending and recieving)
 * XDCC file server script (requires DCC FILE support)
+* bot:protection/[none|no-ban|no-kick|no-deop] constants
+* bot:aop/[no|yes] constants
+* Extend AOP to support +v (0 = no op, 1 = +o, 2 = +v)
 
 2.4/3.0 (2.4 iff backwards compatibility is maintained, 3.0 otherwise):
 General:

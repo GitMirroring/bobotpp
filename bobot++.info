@@ -48,6 +48,7 @@ Configuration
 Configuration Files
 
 * bot.conf::
+* bot.users::
 
 bot.conf
 
@@ -57,6 +58,8 @@ bot.conf
 Using Bobot++
 
 * User Levels::
+* Protection::
+* Automatic Op::
 
 Scripting
 
@@ -90,9 +93,8 @@ File: bobot++.info,  Node: Configuration,  Next: Using the Bot,  Prev: Introduct
 Configuration
 *************
 
-Bobot++ is easy to configure. The configuration file format may be
-changing in the 2.1 series, so it is not documented for now. See the
-`examples' directory for an example configuration.
+Bobot++ is easy to configure. See the `examples' directory for an
+example configuration.
 
 * Menu:
 
@@ -108,14 +110,20 @@ Configuration Files
 * Menu:
 
 * bot.conf::
+* bot.users::
 
 
-File: bobot++.info,  Node: bot.conf,  Prev: Configuration Files,  Up: Configuration Files
+File: bobot++.info,  Node: bot.conf,  Next: bot.users,  Prev: Configuration Files,  Up: Configuration Files
 
 bot.conf
 --------
 
-`bot.conf' contains key value pairs separated by `='.
+* Menu:
+
+* server syntax::
+* channel syntax::
+
+   `bot.conf' contains key value pairs separated by `='.
 
    `<key> = <value>'
 
@@ -151,11 +159,6 @@ configuration variables are listed below in the format "VARIABLE
    * CHANNEL <None>: This specifies a channel the bot will join when it
      starts up. This also has a special syntax.
 
-
-* Menu:
-
-* server syntax::
-* channel syntax::
 
 
 File: bobot++.info,  Node: server syntax,  Next: channel syntax,  Prev: bot.conf,  Up: bot.conf
@@ -204,6 +207,34 @@ maintain the modes `nt'.
 attempt to maintain any modes.
 
 
+File: bobot++.info,  Node: bot.users,  Prev: bot.conf,  Up: Configuration Files
+
+bot.users
+---------
+
+`bot.users' is the default file name of the userlist. It may be changed
+in `bot.conf'. The file contains lines with the format:
+
+   `MASK:CHANNEL:LEVEL:PROTECTION:AUTO-OP'
+
+   * MASK is the host mask (e.g. `*!*username
+     .domain.com') of the user
+
+   * CHANNEL is a channel mask of the channels that the user has
+     priviliges to use the bot in (e.g. `*' for all channels, `#*' for
+     all non-local channel, `#foo*' for all channels starting with
+     "foo," `#bar' for channel "#bar" only, etc.)
+
+   * LEVEL is the user level of the user (*Note User Levels::).
+
+   * PROTECTION is the protection level of the user (*Note
+     Protection::).
+
+   * AUTO-OP is set to control whether a user is automatically given
+     operator priviliges on channel entry (*Note Automatic Op::).
+
+
+
 File: bobot++.info,  Node: Configuration File Placement,  Prev: Configuration Files,  Up: Configuration
 
 Configuration File Placement
@@ -226,26 +257,74 @@ FIXME: stuff here...
 * Menu:
 
 * User Levels::
+* Protection::
+* Automatic Op::
 
 
-File: bobot++.info,  Node: User Levels,  Prev: Using the Bot,  Up: Using the Bot
+File: bobot++.info,  Node: User Levels,  Next: Protection,  Prev: Using the Bot,  Up: Using the Bot
 
 User Levels
 ===========
 
-There are five levels that a user may be when interfacing with a bot:
-NONE, USER, TRUSTED_USER, FRIEND, MASTER. All users default to NONE
-unless they are changed by a script, the `!adduser' command or the
-`bot.users' file. NONE is for everyone--very few commands (e.g. help)
-are available to the users and almost everyone should be this level. A
-USER can execute many of the bot commands, but can't use masks on kicks
-and bans. A TRUSTED user can everything a USER can do, but can also use
-masks on kicks and bans. A FRIEND can do everything except for stopping
-the bot (be careful who you give this to!). The MASTER level is for the
-bot's owner (probably you) and can do _everything_ to the bot. Be
-_very_ careful if you give MASTER level access to anyone else. You
-cannot use this symbolic levels with the `!adduser' command. See
-(FIXME: ref) for the numbers you must use with `!adduser'.
+There are several user levels available in Bobot++ to provide gradated
+access to commands. `!adduser' and `bot.users' use the numeric code;
+Scheme uses the textual name for the level. By default (if no catch-all
+setting is found in *Note bot.users::.) a user is not even a
+`bot:user-none' and cannot execute *any* commands, even commands
+available to `bot:user-none'.
+
+  0. `bot:user-none' - No *built-in* commands may be executed _by
+     default_ (commands may be added from Scheme that can be executed
+     by users of level none and the level required to execute a command
+     may be changed from Scheme).
+
+  1. `bot:user-user' - Will be able to execute most commands but not
+     all and cannot use masks on kicks and bans.
+
+  2. `bot:user-trusted' - For built-ins with a default configuration
+     this user has access to the same set of commands as an `user' but
+     may use masks on kicks and bans. Scheme commands may be added
+     which require a user to be of this level.
+
+  3. `bot:user-friend' - In the default configuration a user who is a
+     friend will be able to do everything short of stopping the bot.
+     Again, there may be user added commands that require a higher user
+     level.
+
+  4. `bot:user-master' - This is the highest user level and has access
+     to every feature of the bot.
+
+
+
+File: bobot++.info,  Node: Protection,  Next: Automatic Op,  Prev: User Levels,  Up: Using the Bot
+
+Protection
+==========
+
+A user added via Scheme, the `bot.users' file, or `!adduser' may be
+protected from being deoped, kicked, or banned. There are currently no
+symbolic levels in Scheme; just use the numeric code.
+
+  0. No protection
+
+  1. No ban. If a user is banned the bot will unban him..
+
+  2. No kick. The user may still be kicked but the bot will kickban the
+     user who kicked the protected user.
+
+  3. No deop. The bot will ensure that the user always maintains
+     operator status.
+
+
+
+File: bobot++.info,  Node: Automatic Op,  Prev: Protection,  Up: Using the Bot
+
+Automatic Op
+============
+
+A user may be automatically given operator status upon entering a
+channel. Set the AOP field to "0" to disable auto-op or "1" to enable
+auto-op.
 
 
 File: bobot++.info,  Node: Scripting,  Next: Concept Index,  Prev: Using the Bot,  Up: Top
@@ -263,8 +342,9 @@ good tutorial on Scheme.
    Note that in previous versions the scripting commands where in the
 form `bot-FUNCTION'. They are now in the form `bot:FUNCTION'. The old
 names are still available, but are deprecated and will be removed in
-Bobot++ 2.4. The command `perl -pi -e ``s/bot-/bot:/g'' YOUR-FILES'
-should be enough to convert your code to use the new functions.
+Bobot++ 3.0. New commands are only available with the `bot:' prefix.
+The command `perl -pi -e ``s/bot-/bot:/g'' YOUR-FILES' should be enough
+to convert your code to use the new functions.
 
 * Menu:
 
@@ -654,27 +734,30 @@ Variable Index
 
 Tag Table:
 Node: Top522
-Node: Introduction1722
-Node: Configuration1910
-Node: Configuration Files2291
-Node: bot.conf2484
-Node: server syntax3889
-Node: channel syntax4737
-Node: Configuration File Placement5564
-Node: Using the Bot6034
-Node: User Levels6205
-Node: Scripting7206
-Node: Adding New Commands8111
-Node: Hooks9375
-Node: Creating a Hook10346
-Node: Hook Types11482
-Node: Scheme User Levels14953
-Node: Sending Messages16079
-Node: High Level Message Functions16687
-Node: Low Level Message Functions16898
-Node: Misc Scripting Stuff17648
-Node: Concept Index18064
-Node: Function Index18246
-Node: Variable Index18507
+Node: Introduction1768
+Node: Configuration1956
+Node: Configuration Files2239
+Node: bot.conf2446
+Node: server syntax3872
+Node: channel syntax4720
+Node: bot.users5547
+Node: Configuration File Placement6438
+Node: Using the Bot6908
+Node: User Levels7111
+Node: Protection8556
+Node: Automatic Op9157
+Node: Scripting9412
+Node: Adding New Commands10373
+Node: Hooks11637
+Node: Creating a Hook12608
+Node: Hook Types13744
+Node: Scheme User Levels17215
+Node: Sending Messages18341
+Node: High Level Message Functions18949
+Node: Low Level Message Functions19160
+Node: Misc Scripting Stuff19910
+Node: Concept Index20326
+Node: Function Index20508
+Node: Variable Index20769
 
 End Tag Table

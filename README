@@ -3,7 +3,7 @@ THIS IS BOBOT++ VERSION 2.1 (this file is also -*- text -*-)
 This is the unstable tree. 2.0 is what you want to use if you don't
 want your scripts to break every other day. Then again, I'm not
 updated this every day and so far the code is mostly backwards
-compatible. The biggest change is that all bot-* functions are not
+compatible. The biggest change is that all bot-* functions are now
 bot:*. A simple 'perl -pi -e s/bot-/bot:/g SCRIPT1 SCRIPT2 .. SCRIPTN'
 should be enough to update your scripts. The bot-* functions are
 defined as aliases for the bot:* functions in bobot-utils.scm, which

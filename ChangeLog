@@ -1,4 +1,16 @@
+2004-06-14  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo (Protection): Added Section
+	(User Levels): Rewrote section to be useful
+	(bot.users): Added section
+
 2004-06-12  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/DCCChatConnection.C (connect): Checks to make sure the
+	person initiating a DCC CHAT with the bot is at least a FRIEND of
+	the bot.
+
+	* README: Fixed a typo
 
 	* scripts/bobot-utils.scm (ctcp-quote): Implemented ctcp-quote
 	(bot:ctcp-quote): Renamed ctcp-quote to bot:ctcp-quite (whoops)

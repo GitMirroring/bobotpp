@@ -10,7 +10,10 @@ IMPORTANT NOTES:
 ====== The News =====================================================
 =====================================================================
 
-Version 2.1.5: Manual Stuff
+Version 2.1.5: Cleanups
+- A DCC CHAT with the bot may now only be initiated if the user is a
+  Friend of the bot
+- Implemented bot:ctcp-quote
 - The Bot Configuration section of the manual has been completed.
 
 Version 2.1.4: DCC Support Enhancements

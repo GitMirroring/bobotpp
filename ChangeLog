@@ -1,3 +1,55 @@
+2005-02-28  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Utils.C (to_upper): Applied patch from Jos Hulzink
+	<josh@stack.nl>
+	(trim_str): Appled patch from Jos Hulzink <josh@stack.nl> (fixes
+	counters and substr call)
+
+	* source/StringTokenizer.C (next_token): Applied patch from Jos
+	Hulzink <josh@stack.nl> (fixes substr call)
+	(rest): Applied patch from Jos Hulzink <josh@stack.nl> (fixes
+	substr call)
+
+2005-02-27  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Bot.H (COPYRIGHT_STRING): Remove Michael Wilson because
+	he is a lazy bum and never submitted the String replacing patch
+
+	* source/String.C: remove
+	* source/String.H: remove
+
+2005-01-23  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* configure.ac: Remove CC++ test
+	Changed version to 2.1.6CVS (2.1.5 released)
+
+	* bobot++.texinfo: Updated copyright
+
+2005-01-16  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* TODO (General): Added TODO items
+	(2.2): Moved a few items here from 2.4
+
+	* README (NOTE): Mention boost requirement
+
+2005-01-13  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* ChangeLog Updated copryight
+
+	* source/User.H: Removed forward declaration of Utils
+
+	* source/Bot.H: Removed forward declaration of Utils
+
+	* source/ChannelList.H: Removed forward declaration of Utils
+
+	* source/UserListItem.H: Removed forward declaration of Utils
+
+	* source/Utils.H: Removed class Utils, replaced with a namspace
+	(it only contained static methods)
+
+	* source/Bot.H (COPYRIGHT_STRING): Added 2005 and Michael Wilson
+	(he is replacing String)
+
 2005-01-12  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/BotConfig.C (set_option_value): Put watcher calling
@@ -622,6 +674,6 @@
 	* source/Queue.C: Didn't notice iostream.h here! Fixed
 
 
-Copyright 2002,2003,2004 Clinton Ebadi
+Copyright 2002,2003,2004,2005 Clinton Ebadi
 Copying and distribution of this file, with or without modification, are
 permitted provided the copyright notice and this notice are preserved.

@@ -4,7 +4,7 @@ bobot++.texinfo.
    This file documents Bobot++ by Clinton Ebadi and Etienne Bernard
 (original author, no longer works on program).
 
-   Copyright 2002,2004 Clinton Ebadi
+   Copyright 2002,2004,2005 Clinton Ebadi
 
    Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.1 or
@@ -861,33 +861,33 @@ Variable Index
 
 
 Tag Table:
-Node: Top522
-Node: Introduction1811
-Node: Configuration2003
-Node: Configuration Files2290
-Node: bot.conf2505
-Node: server syntax3943
-Node: channel syntax4807
-Node: bot.users5650
-Node: Configuration File Placement6553
-Node: Using the Bot7031
-Node: Starting the Bot7281
-Node: User Levels8625
-Node: Protection10081
-Node: Automatic Op10690
-Node: Built-In Commands10979
-Node: Scripting15513
-Node: Adding New Commands16478
-Node: Hooks17745
-Node: Creating a Hook18724
-Node: Hook Types19872
-Node: Scheme User Levels23355
-Node: Sending Messages24489
-Node: High Level Message Functions25105
-Node: Low Level Message Functions25328
-Node: Misc Scripting Stuff26090
-Node: Concept Index26514
-Node: Function Index26733
-Node: Variable Index27032
+Node: Top527
+Node: Introduction1816
+Node: Configuration2008
+Node: Configuration Files2295
+Node: bot.conf2510
+Node: server syntax3948
+Node: channel syntax4812
+Node: bot.users5655
+Node: Configuration File Placement6558
+Node: Using the Bot7036
+Node: Starting the Bot7286
+Node: User Levels8630
+Node: Protection10086
+Node: Automatic Op10695
+Node: Built-In Commands10984
+Node: Scripting15518
+Node: Adding New Commands16483
+Node: Hooks17750
+Node: Creating a Hook18729
+Node: Hook Types19877
+Node: Scheme User Levels23360
+Node: Sending Messages24494
+Node: High Level Message Functions25110
+Node: Low Level Message Functions25333
+Node: Misc Scripting Stuff26095
+Node: Concept Index26519
+Node: Function Index26738
+Node: Variable Index27037
 
 End Tag Table

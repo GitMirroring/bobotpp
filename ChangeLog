@@ -1,5 +1,11 @@
 2005-02-28  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/Parser.C (parseLine): use map<>::find and an iterator to
+	find the IRC command instead of map<>::operator[] to avoid a
+	potential segfault
+
+	* source/Bot.C (waitForInput): Removed commented out code
+
 	* source/Socket.C (readLine): return String (buf.c_str ()) instead
 	of String (buf) so that only the buffer up to the first null is returned
 	(readLine): Added a comment explaining the usage of buf

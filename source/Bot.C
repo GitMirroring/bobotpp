@@ -247,13 +247,16 @@ Bot::readConfig()
     }
     else if (command == "LOGFILE")
       {
-	if (parameters[0] == '/')
+	if (parameters != logFileName)
 	  {
-	    set_log_dir ("/");
-	    set_log_file (parameters.subString (1));
+	    if (parameters[0] == '/')
+	      {
+		set_log_dir ("/");
+		set_log_file (parameters.subString (1));
+	      }
+	    else
+	      set_log_file (parameters);
 	  }
-	else
-	  set_log_file (parameters);
       }
 #ifdef USESCRIPTS
     else if (command == "SCRIPTLOGFILE")
@@ -525,8 +528,11 @@ Bot::addDCC(Person * from, unsigned long address, int port)
                                         address, port);
 
   if (!d->connect())
-    return;
-
+    {
+      logLine ("DCC Connection failed from " + from->getAddress ());
+      return;
+    }
+  logLine ("DCC Connection worked!");
   dccConnections.push_back(d);
 }
 
@@ -679,6 +685,8 @@ void
 Bot::set_log_file (String name)
 {
   logFileName = name;
+  logFile.close ();
+  logFile.clear ();
 #if HAVE_IOSBASE
   logFile.open(logs_dir + logFileName, std::ios_base::out | 
 	       std::ios_base::ate | std::ios_base::app);

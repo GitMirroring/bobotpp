@@ -74,7 +74,7 @@ public:
   static SCM random(SCM);
   static SCM addCommand(SCM, SCM, SCM, SCM, SCM);
   static SCM delCommand(SCM);
-  static SCM AddHook(SCM, SCM, SCM, SCM, SCM);
+  static SCM AddHook(SCM, SCM, SCM, SCM, SCM, SCM);
   static SCM AddTimer(SCM, SCM);
   static SCM DelTimer(SCM);
 

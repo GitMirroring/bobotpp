@@ -89,7 +89,6 @@ public:
 #ifdef USESCRIPTS
   BotInterp * botInterp;
 #endif
-  //  std::list<class userFunction *> userFunctions;
   std::map<std::string, class userFunction*, 
 	   std::less<std::string> > userFunctions;
   std::map<String, wantedChannel *, std::less<String> > wantedChannels;

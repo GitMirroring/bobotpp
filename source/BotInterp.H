@@ -37,12 +37,13 @@ struct Hook {
   bool fallthru;
 
   String regex_str;
+  String name;
   SCM regex;
   SCM function;
 
-  Hook(int t, String rs, SCM r, SCM f, int p, bool ft)
+  Hook(int t, String rs, SCM r, SCM f, int p, bool ft, String n="DEFAULT")
     : type(t), priority (p), fallthru (ft), regex_str(rs), 
-      regex(r), function(f)  { }
+      name (n), regex(r), function(f)  { }
 
   bool operator< (const Hook &h) const
   {
@@ -90,7 +91,7 @@ public:
   void Execute(String);
   void LoadScript(String);
 
-  bool AddHook(int, SCM, SCM, int, bool);
+  bool AddHook(int, SCM, SCM, int, bool, String);
   bool RunHooks(int, String, SCM);
 
   SCM AddTimer(int, SCM);

@@ -22,6 +22,7 @@
 
 //#include <limits>
 #include "ServerQueue.H"
+#include "Utils.H"
 
 ServerQueue::ServerQueue(Socket * s, bool d)
   : Queue(s,d), penalty(0)
@@ -84,12 +85,35 @@ ServerQueue::flush()
   return true;
 }
 
+#define MNICK (Interp::bot->nickName + "!" + Interp::bot->userHost)
 void
 ServerQueue::sendCTCP(String to, String command,
                       String message)
 {
   sendPrivmsg(to, String("\001") + command + " " + message + "\001");
+  // hook stuff (only get action for now)
+
+  // I don't think it is useful to generate messages for other types
+  // of CTCP stuff.
+  puts (command);
+#ifdef USESCRIPTS
+  if (command == "ACTION")
+    {
+      Interp::bot->botInterp->RunHooks (Hook::ACTION,
+					MNICK+ " " + to +
+					" " + message,
+					scm_listify (Utils::
+						  string2SCM (MNICK),
+						  Utils::
+						  string2SCM (to),
+						  Utils::
+						  string2SCM (message),
+						  SCM_UNDEFINED));
+    }
+#endif
+
 }
+#undef MNICK
 
 void
 ServerQueue::sendCTCPReply(String to, String command,
@@ -184,6 +208,30 @@ ServerQueue::sendPrivmsg(String dest, String message)
 {
   addLine(String("PRIVMSG ") + dest + " :" + message,
           PRIVMSG_PRIORITY, PRIVMSG_PENALTY, ServerQueueItem::PRIVMSG);
+  // hook stuff
+#ifdef USESCRIPTS
+  if (message[0] != '\001')
+    if (Utils::isChannel (dest))
+      Interp::bot->botInterp->RunHooks (Hook::PUBLIC,
+					Interp::bot->nickName + " " + dest +
+					" " + message,
+					scm_listify (Utils::
+						     string2SCM (Interp::bot->nickName),
+						     Utils::
+						     string2SCM (dest),
+						     Utils::
+						     string2SCM
+						     (message), SCM_UNDEFINED));
+    else
+      Interp::bot->botInterp->RunHooks (Hook::MESSAGE,
+					Interp::bot->nickName + " " +
+					message,
+					scm_listify (Utils::
+						     string2SCM (Interp::bot->nickName),
+						     Utils::
+						     string2SCM
+						     (message), SCM_UNDEFINED));
+#endif
 }
 
 void

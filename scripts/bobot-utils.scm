@@ -8,6 +8,8 @@
 ;;; must be GPLed, so all of your scripts have to be GPLed anyway
 ;;; because you are really linking with Bobot++, a GPLed program.
 
+(use-modules (ice-9 syncase))
+
 ;;; Bot load (loads a file from %bot:loadpath)
 
 (define %bot:loadpath (list
@@ -60,6 +62,19 @@
        (display x (bot-logport))))
    messages )
   (bot:flushport))
+
+;;; executes body if not from the bot
+(define-syntax not-from-me
+  (syntax-rules ()
+    ((_ from (not-body1 ...)
+	(from-body1 ...))
+     (cond ((not (string=? from (bot:getnickname)))
+	    not-body1 ...)
+	   (else from-body1 ...)))
+    ((_ from (not-body1 ...))
+     (cond ((not (string=? from (bot:getnickname)))
+	    not-body1 ...)))))
+
 
 ;;; Message sending utils
 

@@ -199,15 +199,20 @@ Creating a Hook
 ---------------
 
    To add a new hook you use the function `bot:addhook'. `bot:addhook'
-is prototyped as `(bot:addhook type regex function pri fall)'. `type'
-specifies the type of hook (the types of hooks are listed in *Note Hook
-Types::). `regex' is a standard regular expression. If `regex' is
-matched, `function' will be called. `function' will take a different
-number of args depending on the hook type. `pri' specifies the priority
-of the hook---higher priority hooks are executed first. This argument is
-optional and defaults to `0'. `fall' is `#t' if the hook is a
-fallthrough hook and `#f' is the hook is not a fallthrough hook. This
-arg is also optional and default to `#t'.
+is prototyped as `(bot:addhook type regex function pri fall name)'.
+`type' specifies the type of hook (the types of hooks are listed in
+*Note Hook Types::). `regex' is a standard regular expression. If
+`regex' is matched, `function' will be called. `function' will take a
+different number of args depending on the hook type. `pri' specifies
+the priority of the hook---higher priority hooks are executed first.
+This argument is optional and defaults to `0'. `fall' is `#t' if the
+hook is a fallthrough hook and `#f' is the hook is not a fallthrough
+hook. This arg is also optional and default to `#t'. `name' is the
+optional name of the hook that defaults to ``DEFAULT''. If you set the
+name then you can have more than one hook that matches the same regexp,
+as long as they have the same name. E.g. in a log script you could have
+the regexps for the log function all be `".*"' and set their names to
+`"log"' to avoid a conflict with other hooks.
 
 
 File: bobot++.info,  Node: Hook Types,  Prev: Creating a Hook,  Up: Hooks
@@ -427,6 +432,32 @@ might want to know.
 bot:exit-hook THUNK' where THUNK is an argumentless procedure (a
 thunk). When the bot exits your thunk will be called.
 
+   Since a bot calls hooks on things it says, you have to be careful
+about hooks that output text that might match itself. E.g. if you have
+a hook that matches `"foo"' and the hook displays `"foo to the
+whatsit?"', then the hook will call itself over and over until the
+stack overflows! To protect against this I wrote the macro
+`not-from-me'. You call it like this: `(not-from-me from (stmts if not
+from bot) (stmts if from bot))'. E.g.
+
+     (bot:addhook hooks/public "foo"
+                  (lambda (f t p)
+                    (not-from-me f ((bot:say t "foo to the what!")))))
+
+   This say ``foo to the what!'' to the channel that ``foo'' was said in
+and do nothing otherwise. You can optionally specify an action to be
+executed if the message is from the bot:
+
+     (bot:addhook hooks/public "foo"
+                  (lambda (f t p)
+                    (not-from-me f ((bot:say t "foo to the what!"))
+                                   ((bot:say t "moof")))))
+
+   That will do the same thing as the first example, but the bot will
+say ``moof'' if it said ``foo'' before. That probably isn't a very nice
+thing to do, but it works as an example. You can have as many staments
+as you want in the clauses.
+
 
 File: bobot++.info,  Node: Concept Index,  Next: Function Index,  Prev: Scripting,  Up: Top
 
@@ -495,14 +526,14 @@ Node: Scripting3677
 Node: Adding New Commands4585
 Node: Hooks5828
 Node: Creating a Hook6766
-Node: Hook Types7558
-Node: Scheme User Levels10031
-Node: Sending Messages11160
-Node: High Level Message Functions11757
-Node: Low Level Message Functions11975
-Node: Misc Scripting Stuff12734
-Node: Concept Index13153
-Node: Function Index13335
-Node: Variable Index13596
+Node: Hook Types7908
+Node: Scheme User Levels10381
+Node: Sending Messages11510
+Node: High Level Message Functions12107
+Node: Low Level Message Functions12325
+Node: Misc Scripting Stuff13084
+Node: Concept Index14710
+Node: Function Index14892
+Node: Variable Index15153
 
 End Tag Table

@@ -17,6 +17,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307, USA.
 
 #include "Socket.H"
+#include <string>
 
 #include <sys/types.h>
 #include <sys/socket.h>
@@ -190,7 +191,11 @@ Socket::connect()
   addr.sin_addr.s_addr = htonl(remoteAddress);
   addr.sin_port = htons(remotePort);
   if (::connect(fd->fd, (struct sockaddr *)&addr, sizeof(addr)) < 0)
-    return false;
+    {
+      // I'd rather log this to the log file
+      std::cerr << strerror (errno) << std::endl;
+      return false;
+    }
   
   return true;
 }
@@ -243,10 +248,11 @@ Socket::write(String s, bool m)
 String
 Socket::readLine()
 {
-  static char buf[512];
+  static std::string buf (512, ' ');
   int pos = 0, nb;
   char r;
-  
+  std::size_t length = buf.length ();
+
   do 
     {
       nb = ::read(fd->fd, &r, 1);
@@ -260,7 +266,14 @@ Socket::readLine()
       }
       
       if (nb != -1)
-	buf[pos++] = r;
+	if (pos < length)
+	  buf[pos++] = r;
+	else
+	  {
+	    buf.resize (length * 2);
+	    length = buf.length ();
+	    buf[pos++] = r;
+	  }
     } while (r != '\n');
   
 if (pos > 1 && buf[pos-2] == '\r')

@@ -1,3 +1,28 @@
+2002-08-01  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Bot.C (set_log_file): Oops! Fixed logging. Now the bot
+	logs again.
+
+	* source/Socket.C (readLine): Now uses a static std::string that
+	starts out with 512 chars. This will never need to be resized for
+	usualy IRC messages, but might be for DCC messages
+
+2002-07-31  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* scripts/bobot-utils.scm (not-from-me): New syntax.
+
+	* source/ScriptCommands.C (AddHook): Now takes another optional
+	arg--name that will name the hook (see the hooks section in the
+	manual for what this does).
+
+	* source/BotInterp.H: Added name field to Hook
+
+2002-07-29  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/ServerQueue.C (sendPrivmsg): Now calls hooks on own
+	PRIVMSGes because the IRC server doesn't echo them back to the
+	bot. This could be useful for something (e.g. log script).
+
 2002-07-27  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/Interp.C (Shutdown): Runs bot:exit-hook hooks

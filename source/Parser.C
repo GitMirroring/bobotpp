@@ -852,13 +852,15 @@ Parser::parseCTCP (ServerConnection * cnx,
       command = st2.nextToken ().toUpper ();
       if (command == "CHAT")
 	{
-	  // FIXME: Re-activate and debug DCC
+	  // FIXME: debug DCC
 	  st2.nextToken ();
 	  unsigned long address =
 	    ntohl (strtoul ((const char *) st2.nextToken (), 0, 0));
 	  int port = atoi ((const char *) st2.nextToken ());
 	  if (port >= 1024 && Utils::getLevel (cnx->bot, from->getAddress ()))
 	    cnx->bot->addDCC (from, address, port);
+	  else
+	    cnx->bot->logLine ("DCC Chat Failed in Parser");
 	}
     }
 #ifdef USESCRIPTS

@@ -555,18 +555,22 @@ ScriptCommands::delCommand(SCM scm_commandName)
 }
 
 SCM
-ScriptCommands::AddHook(SCM type, SCM regex, SCM function, SCM pri, SCM fall)
+ScriptCommands::AddHook(SCM type, SCM regex, SCM function, SCM pri, SCM fall,
+			SCM name)
 {
   int priority = 0;
   bool fallt = true; // does this hook fall through?
+  String rname = "DEFAULT";
 
   if (!SCM_UNBNDP (pri))
     priority = scm_num2int (pri, SCM_ARG1, "ScriptCommands::AddHook");
   if (!SCM_UNBNDP (fall))
     fallt = SCM_NFALSEP (fall);
+  if (!SCM_UNBNDP (name))
+    rname = Utils::scm2String (name);
   return SCM_BOOL (Interp::bot->botInterp->AddHook(gh_scm2long(type),
 						   regex, function,
-						   priority, fallt));
+						   priority, fallt, rname));
 }
 
 SCM

@@ -62,8 +62,7 @@ Commands::Action(Bot *bot, String channel, String message)
   if (message.length() == 0)
     return InvalidParameters;
 
-  QUEUE->sendPrivmsg(channel, String("\001ACTION ") +
-                     message + "\001");
+  QUEUE->sendCTCP (channel, "ACTION", message);
 
   return Ok;
 }

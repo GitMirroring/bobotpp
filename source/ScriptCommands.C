@@ -25,6 +25,7 @@
 #include "Utils.H"
 #include "Server.H"
 #include "ServerList.H"
+#include "ServerQueue.H"
 #include "ScriptCommands.H"
 #include "Interp.H"
 #include <libguile.h>
@@ -423,9 +424,6 @@ ScriptCommands::Unlock(SCM channel)
   return scm_long2num(m.getCode());
 }
 
-
-
-
 SCM
 ScriptCommands::getNickname(void)
 {
@@ -502,17 +500,13 @@ ScriptCommands::addCommand(SCM scm_commandName, SCM scm_function,
 
   // We check that the command does not exist
   String commandName = Utils::scm2String(scm_commandName).toUpper();
-  std::list<class userFunction *>::iterator it =
-    Interp::bot->userFunctions.begin();
-  for ( ; it != Interp::bot->userFunctions.end(); ++it) {
-    if ((*it)->name == commandName)
-      return SCM_BOOL_F;
-  }
+  if (Interp::bot->userFunctions[commandName])
+    return SCM_BOOL_F;
 
   // Next we check that needsChannel is a boolean
   if (!gh_boolean_p(scm_needsChannel))
     return SCM_BOOL_F;
-  bool needsChannel = (bool)gh_scm2bool(scm_needsChannel);
+  bool needsChannel = gh_scm2bool(scm_needsChannel);
 
   // We check that minLevel is an integer and that it's
   // a valid level
@@ -536,9 +530,9 @@ ScriptCommands::addCommand(SCM scm_commandName, SCM scm_function,
     return SCM_BOOL_F;
 
   // We add the command in the commands list
-  Interp::bot->userFunctions.push_back(new userFunction(commandName, 
-(void (*)(ServerConnection *, Person *, String, String))0, minLevel, needsChannel, args, scm_function));
-
+  Interp::bot->userFunctions[commandName] = 
+    new userFunction(0, minLevel, needsChannel, args, scm_function);
+  
   return SCM_BOOL_T;
 }
 
@@ -551,19 +545,11 @@ ScriptCommands::delCommand(SCM scm_commandName)
 
   // We check that the command does exist
   String commandName = Utils::scm2String(scm_commandName).toUpper();
-  std::list<class userFunction *>::iterator it =
-    Interp::bot->userFunctions.begin();
-  for ( ; it != Interp::bot->userFunctions.end(); ++it) {
-    if ((*it)->name == commandName)
-      break;
-  }
-
-  if (it == Interp::bot->userFunctions.end())
+  if (!Interp::bot->userFunctions[commandName])
     return SCM_BOOL_F;
 
   // We delete the command
-  Interp::bot->userFunctions.erase(it);
-  delete (*it);
+  Interp::bot->userFunctions.erase(commandName);
 
   return SCM_BOOL_T;
 }
@@ -592,7 +578,25 @@ ScriptCommands::AddTimer(SCM when, SCM function)
 SCM
 ScriptCommands::DelTimer(SCM timer)
 {
-  return gh_bool2scm(Interp::bot->botInterp->DelTimer(timer));
+  return SCM_BOOL (Interp::bot->botInterp->DelTimer(timer));
 }
+
+// Message sending
+// FIXME: write these
+
+#define IQUEUE Interp::bot->serverConnection->queue
+
+SCM
+ScriptCommands::sendCTCP(SCM to, SCM command , SCM message)
+{
+  VERIFY_STRING(to);
+  VERIFY_STRING(command);
+  VERIFY_STRING(message);
+
+  IQUEUE->sendCTCP (Utils::scm2String (to), Utils::scm2String (command),
+		   Utils::scm2String (message));
+  return SCM_UNSPECIFIED;
+}
+
 
 #endif

@@ -40,7 +40,7 @@
 ;;; ':',',', or nothing after the bot name
 (define (match-to-me regex)
   (string-append (match-not-channel (bot:getnickname))
-		 "[:,]*[[:space:][:graph:]]*" regex))
+		 "[[:space:][:graph:]]*" regex))
 
 
 ;;;; string-utils
@@ -61,7 +61,13 @@
    messages )
   (bot:flushport))
 
-;;; DEPRECATED FUNCTION NAMED
+;;; Message sending utils
+
+;;; returns the CTCP quoted message
+(define (ctcp-quote message)
+  message) ; FIXME: fill me in
+
+;;; DEPRECATED FUNCTION NAMES
 ;;; These are provided for backwards compatibility
 ;;; and will be removed in the 2.3 dev tree
 

@@ -21,6 +21,7 @@
 #endif
 
 #include <fstream>
+#include <map>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
@@ -249,7 +250,6 @@ UserCommands::Alias(ServerConnection *cnx, Person *from,
   StringTokenizer st(rest);
   String newF = st.nextToken().toUpper();
   String oldF = st.nextToken().toUpper();
-  std::list<userFunction *>::iterator it;
 
   if (newF == "" || oldF == "") {
     from->sendNotice("\002Invalid syntax for this command.\002");
@@ -257,36 +257,22 @@ UserCommands::Alias(ServerConnection *cnx, Person *from,
   }
 
   // First, we check that the "new" function does not exist
-  for (it = cnx->bot->userFunctions.begin(); it !=
-         cnx->bot->userFunctions.end(); ++it)
-    if (newF == (*it)->name) {
+  if (cnx->bot->userFunctions[newF]) {
       from->sendNotice(newF + " \002is already an alias.\002");
+      return;
+  }
+
+  // Next, we check that the "old" function exist
+  if (!cnx->bot->userFunctions[oldF])
+    {
+      from->sendNotice(String("\002I don't know the\002 ") + oldF +
+		       " \002command.");
       return;
     }
 
-  // Next, we check that the "old" function exist
-  bool found = false;
-  userFunction *u;
-  for (it = cnx->bot->userFunctions.begin(); it !=
-         cnx->bot->userFunctions.end(); ++it)
-    if (oldF == (*it)->name) {
-      found = true;
-      u = *it;
-      break;
-    }
-  if (!found) {
-    from->sendNotice(String("\002I don't know the\002 ") + oldF +
-                     " \002command.");
-    return;
-  }
-
   // Fine, we do the binding
-  cnx->bot->userFunctions.push_back(new
-                               userFunction((char *)(const char 
-                                                            *)newF,
-                                                   u->function,
-                                                   u->minLevel,
-                                                   u->needsChannelName));
+  cnx->bot->userFunctions[newF] = 
+    new userFunction (*cnx->bot->userFunctions[oldF]);
 
   from->sendNotice("\002Alias added.\002");
 }
@@ -592,11 +578,11 @@ UserCommands::Help(ServerConnection *cnx, Person *from,
     int level = Utils::getLevel(cnx->bot, from->getAddress());
     String result = "";
     int length = 0;
-    std::list<userFunction *>::iterator it;
+    std::map<std::string, class userFunction*, std::less<std::string> >::iterator it;
     for (it = cnx->bot->userFunctions.begin(); it != cnx->bot->userFunctions.end(); ++it)
-      if ((*it)->minLevel <= level) {
-        result = result + (*it)->name + " ";
-        length += strlen((*it)->name) + 1;
+      if ((*it).second->minLevel <= level) {
+        result = result + (*it).first + " ";
+        length += (*it).first.length() + 1;
         if (length >= 256) {
           from->sendNotice(result);
           result = ""; length = 0;

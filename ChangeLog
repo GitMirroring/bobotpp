@@ -1,3 +1,20 @@
+2002-07-13  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Bot.C (Bot): userFunctions is now a map for efficiency
+	(worst case search is now NlogN instead of N). This improvement is
+	not as drastic as the one gained by making the Parser functions
+	list a map (because we don't scan this map for every message), but
+	it helps to clean up the code
+
+2002-07-12  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Parser.H: Removed userFunctionsStruct
+
+	* source/Interp.C (Startup): ScriptCommands::sendCTCP registered
+	as bot:send-CTCP for Scheme
+
+	* source/ScriptCommands.C (sendCTCP): Wrote sendCTCP
+
 2002-07-11  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/ServerQueue.C (sendUser): Changed . . in USER command to

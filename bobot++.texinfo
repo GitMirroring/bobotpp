@@ -57,6 +57,7 @@ Texts.
 @menu
 * Introduction::                
 * Configuration::               
+* Using the Bot::               
 * Scripting::                   
 * Concept Index::               
 * Function Index::              
@@ -69,7 +70,7 @@ Texts.
 This manual feels abused and neglected because it has almost no
 content.
 
-@node Configuration, Scripting, Introduction, Top
+@node Configuration, Using the Bot, Introduction, Top
 @chapter Configuration
 
 Bobot++ is easy to configure. The configuration file format may be
@@ -95,7 +96,36 @@ files you want to be loaded by default in this directory. If you are
 not root or you want to have your own personal configration, put it in
 @file{~/.bobotpp/config/default/}. 
 
-@node Scripting, Concept Index, Configuration, Top
+@node Using the Bot, Scripting, Configuration, Top
+@chapter Using Bobot++
+
+FIXME: stuff here...
+
+@menu
+* User Levels::                 
+@end menu
+
+@node User Levels,  , Using the Bot, Using the Bot
+@section User Levels
+
+There are five levels that a user may be when interfacing with a bot:
+@var{none}, @var{user}, @var{trusted_user}, @var{friend},
+@var{master}. All users default to @var{none} unless they are changed
+by a script, the @code{!adduser} command or the @file{bot.users}
+file. @var{none} is for everyone---very few commands (e.g. help) are
+available to the users and almost everyone should be this
+level. A @var{user} can execute many of the bot commands, but can't
+use masks on kicks and bans. A @var{trusted} user can everything a
+@var{user} can do, but can also use masks on kicks and bans. A
+@var{friend} can do everything except for stopping the bot (be
+careful who you give this to!). The @var{master} level is for the
+bot's owner (probably you) and can do @emph{everything} to the bot. Be
+@emph{very} careful if you give @var{master} level access to anyone
+else. You cannot use this symbolic levels with the @code{!adduser}
+command. See (FIXME: ref) for the numbers you must use with
+@code{!adduser}.
+
+@node Scripting, Concept Index, Using the Bot, Top
 @chapter Scripting
 
 Bobot++'s most powerful feature is its scripting system. You write
@@ -115,16 +145,42 @@ convert your code to use the new functions.
 @menu
 * Adding New Commands::         
 * Hooks::                       
+* Scheme User Levels::          
+* Sending Messages::            
 @end menu
 
 @node Adding New Commands, Hooks, Scripting, Scripting
 @section Adding New Commands
 
-Not here yet.
+@findex addcommand
+Adding a new command is simple. To register a new command use
+@code{bot:addcommand}. The prototype for @code{bot:addcommand} is
+@code{(bot:addcommand name func needs-channel? num-of-args
+min-level)}. The @code{name} is a string representing the name of the
+command being added. @code{func} is a function accepting
+@code{num-of-args} arguments. @code{needs-channel?} is a bool that is
+true if the function needs the channel name as its first arg, and
+false otherwise. @code{num-of-args} is the number of args @code{func}
+will take and must be within zero (0) and twenty
+(20). @code{min-level} is one of the @ref{Scheme User Levels}. A user must be
+at least a @code{min-level} user to use the new command. None of the
+arguments are guaranteed to be passed; if they aren't they are set to
+the empty string @code{""}. An example of a new command would be:
+@verb{|
+(define (hello channel name)
+  (if (string=? name "")}@*
+    (bot:say channel "Hello world!")
+    (bot:say channel (string-append "Hello " name "!")))
 
-@node Hooks,  , Adding New Commands, Scripting
+(bot:addcommand "hello" hello #t 2 0)
+|}
+This will display ``Hello World!'' if called as @kbd{!hello} and
+``Hello World @code{USER}'' if called as @kbd{!hello @var{USER}}. 
+
+@node Hooks, Scheme User Levels, Adding New Commands, Scripting
 @section Hooks
 
+@cindex Background on Hooks
 Hooks are a powerful feature of Bobot++. Hooks are a hybrid of ircII
 hooks and tiny fugue (a MUD bot) hooks. The basic idea of a hook if
 that you match a text against regular expression and call a function
@@ -146,6 +202,7 @@ stops.
 @node Creating a Hook, Hook Types, Hooks, Hooks
 @subsection Creating a Hook
 
+@findex addhook
 To add a new hook you use the function
 @code{bot:addhook}. @code{bot:addhook} is prototyped as
 @code{(bot:addhook type regex function pri fall)}. @code{type}
@@ -154,7 +211,7 @@ Types}). @code{regex} is a standard regular expression. If
 @code{regex} is matched, @code{function} will be
 called. @code{function} will take a different number of args depending
 on the hook type. @code{pri} specifies the priority of the
-hook--higher priority hooks are executed first. This argument is
+hook---higher priority hooks are executed first. This argument is
 optional and defaults to @code{0}. @code{fall} is @code{#t} if the
 hook is a fallthrough hook and @code{#f} is the hook is not a
 fallthrough hook. This arg is also optional and default to @code{#t}. 
@@ -187,9 +244,12 @@ Description of the hook
 @end itemize
 
 That said, here is the list of available hooks:
+FIXME: write docs
 
 @itemize @bullet
+
 @item
+@vindex hooks/action
 @code{hooks/action}
 @itemize @minus
 @item
@@ -202,9 +262,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/nickname
 @code{hooks/nickname}
 @itemize @minus
 @item
@@ -217,9 +276,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/signoff
 @code{hooks/signoff}
 @itemize @minus
 @item
@@ -232,9 +290,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/ctcp
 @code{hooks/ctcp}
 @itemize @minus
 @item
@@ -247,9 +304,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/ctcp-reply
 @code{hooks/ctcp-reply}
 @itemize @minus
 @item
@@ -262,9 +318,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/disconnect
 @code{hooks/disconnect}
 @itemize @minus
 @item
@@ -277,9 +332,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/flood
 @code{hooks/flood}
 @itemize @minus
 @item
@@ -292,9 +346,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/invite
 @code{hooks/invite}
 @itemize @minus
 @item
@@ -307,9 +360,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/join
 @code{hooks/join}
 @itemize @minus
 @item
@@ -322,9 +374,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/kick
 @code{hooks/kick}
 @itemize @minus
 @item
@@ -337,9 +388,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/part
 @code{hooks/part}
 @itemize @minus
 @item
@@ -352,9 +402,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/mode
 @code{hooks/mode}
 @itemize @minus
 @item
@@ -367,9 +416,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/message
 @code{hooks/message}
 @itemize @minus
 @item
@@ -382,9 +430,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/notice
 @code{hooks/notice}
 @itemize @minus
 @item
@@ -397,9 +444,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/public
 @code{hooks/public}
 @itemize @minus
 @item
@@ -412,9 +458,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/public-notice
 @code{hooks/public-notice}
 @itemize @minus
 @item
@@ -427,9 +472,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/raw
 @code{hooks/raw}
 @itemize @minus
 @item
@@ -442,9 +486,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/timer
 @code{hooks/timer}
 @itemize @minus
 @item
@@ -457,9 +500,8 @@ Description of the hook
 @end itemize
 @end itemize
 
-@end itemize
-@itemize @bullet
 @item
+@vindex hooks/topic
 @code{hooks/topic}
 @itemize @minus
 @item
@@ -474,6 +516,71 @@ Description of the hook
 
 @end itemize
 
+
+@node Scheme User Levels, Sending Messages, Hooks, Scripting
+@section Scheme User Levels
+
+@vindex user-none
+@vindex user-user
+@vindex user-trusted
+@vindex user-friend
+@vindex user-master
+There are five levels that a user may be when interfacing with a bot:
+@var{none}, @var{user}, @var{trusted_user}, @var{friend},
+@var{master}. The Scheme variables for the user levels are
+@code{bot:user-none}, @code{bot:user-user}, @code{bot:user-trusted},
+@code{bot:user-friend}, and @code{bot:user-master}. See @ref{User
+Levels} for more information on User Levels. 
+
+When adding a new command, think about who should be able to use
+it. Is your command a general purpose command that helps the channel
+(e.g. @code{!seen}) that everyone should be able to use? Or is it
+something that should be restricted? See @ref{User Levels} for
+information on what level users can do what with the built in bot
+commands and think about what level a user your command is targetted
+towards. You must be @emph{very} careful when giving new commands to
+lower level users because you can do basically everything the bot can
+do with a script. As the scripting interface becomes more powerful,
+you must think more about what users can use new commands you add.
+
+@node Sending Messages,  , Scheme User Levels, Scripting
+@section Sending Messages
+
+There are several types of messages you can send with Bobot++ from
+scripts. There is the simple, but rather limited, @code{bot:say}, 
+@code{bot:action} and @code{bot:msg}, and
+the more powerful, but lower level, @code{bot:send-MESSAGE}
+functions. Most bots will probably only need the higher level
+functions, but for the sake of why-not Bobot++ lets you use the lower
+level functions.
+
+@menu
+* High Level Message Functions::  
+* Low Level Message Functions::  
+@end menu
+
+@node High Level Message Functions, Low Level Message Functions, Sending Messages, Sending Messages
+@subsection ``High Level'' Message Functions
+
+...
+
+@node Low Level Message Functions,  , High Level Message Functions, Sending Messages
+@subsection ``Low Level'' Message Functions
+
+The ``Low Level'' messaging functions allow you to do things like send
+CTCP messages. You probably want to read rfc 2812 and the CTCP spec
+before using these. If you have no idea what these do, read rfc 2812
+(IRC Client Protocol) and CTCP spec. These functions all return
+@code{*unspecified*} always, so don't use the return value for anything.
+
+@itemize @bullet
+
+@item @code{bot:send-CTCP to command message}
+@code{to} is the target of your CTCP message, @code{command} is the
+CTCP command, and @code{message} is the message (or arguments) of the
+command. Make sure to @code{bot:ctcp-quote} the message!
+
+@end itemize
 
 @node Concept Index, Function Index, Scripting, Top
 @unnumbered Concept Index

@@ -26,6 +26,8 @@
 #include <ctime>
 #include <set>
 #include <fstream>
+#include <string>
+#include <map>
 
 #include "String.H"
 #include "Person.H"
@@ -87,8 +89,9 @@ public:
 #ifdef USESCRIPTS
   BotInterp * botInterp;
 #endif
-  std::list<class userFunction *> userFunctions;
-
+  //  std::list<class userFunction *> userFunctions;
+  std::map<std::string, class userFunction*, 
+	   std::less<std::string> > userFunctions;
   std::map<String, wantedChannel *, std::less<String> > wantedChannels;
 
   std::map<String, unsigned int, std::less<String> > ignoredUserhosts;
@@ -154,6 +157,9 @@ private:
   void rehash();
   String getUserhost(String, String);
   bool iAmOp(String);
+
+  void init_user_functions ();
+  void destroy_user_functions ();
 };
 
 #endif

@@ -1,49 +1,38 @@
 2.2 will be released when most of these are done
 
 General:
-* Compile with -Wall and kill all warnings
-* Make String more compatible with std::string
-   - Make operator >> act like all other >>'s, and add getline
-   + Add compatibility operators to String
-* Remove gh_* and other deprecated guile stuff
+* Make String operator >> act like all other >>'s, and add getline?
 * finish ISO C++-ification (remove deprecated uses of static, casts)
-* Add Scheme utils function to convert "normal" dates into time since
-   1970.
-* Make bot-random use the Guile RNG instead of C RNG (better?)
-* Add commands to delete a hook
-   - return an iterator to the hook and let the user kill it?
-   - OR give the hook a new field ("name") and use that
-   - all part of the new hooks system I guess
-* Convert UserCommands to use Commands
-* Expand Commands to do everything the bot can do
-* Add new commands to Scheme afterwards
-* It would be interesting to see what SWIG could do here...
-   (eliminate ScriptCommands in favor a SWIG wrapper maybe?)  Why
-   though? Well, maybe not kill ScriptCommands completely.  Just make
-   it's interface a simple wrapper around Commands that automatically
-   adds the Bot* first arg as Interp::bot. This would eliminate a lot
-   of the type checking. OTOH, I'll have to look in to this more when
-   I get back.
+* Finish converting UserCommands to use Commands
 * Audit code and see what data in classes should be made private and
    have getters/setters added (e.g. logFileName in Bot--if this is
    changed the log file doesn't change after the Bot is started).
-* Fix logging stuff
+
+Scripting:
+* Make bot:random use the Guile RNG instead of C RNG (better?)
+   - definition would be (define (bot:random) (random BIG_NUMBER))
+   - Just use max-fixnum from the test scripts for BIG_NUMBER
+* Add commands to delete a hook
+   - return an iterator to the hook and let the user kill it?
+   - this would require a new SMOB to be created
+* Add Scheme utils function to convert "normal" dates into time since
+   1970.
+* Finish adding commands to Scheme for sending messages
+   (e.g. bot:send-CTCP to send a CTCP message)
+* Add util functions for doing stuff like quoting CTCP messages
 
 Networking:
 * Add a networked interface to guile repl
    - Admins only
    - SSH? Telnet? DCC-Chat?
-   - Access to repl will require use to authenticate
-   - Allow the load & reloading of scripts w/o restarting bot
+   - Access to repl will require user to authenticate
    - Allow server to be disabled at run because of security...
-* Enable DCC support (maybe not, you can always intercept CTCP from
-   Scheme)
+* Fix DCC support
 * Add Channel logging (log full text of channel if enabled)
-   - maybe not, you can do this from Scheme (it would probably be
-     really slow though)
+   - maybe do this as a script (log.scm)
 * Make connecting to irc.oftc.net work...I wonder if their ircd is b0rked
 
-Config:
+Config: (maybe)
 * Change bot.conf syntax (just load it with guile)
 (set-cmdchar #\!)
 (set-name "DumbBot")
@@ -67,4 +56,7 @@ Config:
   - Support per-server channels, logfiles, cmdchars, everything...
 
 Documentation:
-- Texinfo manual (including scripting section)
+- Work on Texinfo manual (including scripting section)
+
+Other (post 2.2 release):
+* Remove gh_* when Guile 1.8 is released

@@ -30,6 +30,7 @@
 #include "StringTokenizer.H"
 #include "ServerConnection.H"
 #include "Utils.H"
+#include "UserCommands.H"
 
 #define DEFAULT_NICKNAME "Bobot"
 #define DEFAULT_USERNAME "bobot"
@@ -72,8 +73,6 @@ Bot::Bot(String filename, bool debug_on)
     lastNickNameChange(startTime), lastChannelJoin(startTime),
     serverConnection(0), sentUserhostID(0), receivedUserhostID(0)
 {
-  extern userFunctionsStruct userFunctionsInit[];
-
 #ifdef HAVE_STL_CLEAR
   wantedChannels.clear();
   ignoredUserhosts.clear();
@@ -81,13 +80,7 @@ Bot::Bot(String filename, bool debug_on)
   userhostMap.clear();
 #endif
 
-  for (int i = 0; userFunctionsInit[i].name[0] != '\0'; i++) {
-    userFunctions.push_back(new
-			     userFunction(String(userFunctionsInit[i].name),
-					  userFunctionsInit[i].function,
-					  userFunctionsInit[i].minLevel,
-					  userFunctionsInit[i].needsChannelName));
-  }
+  init_user_functions ();
 
 #if HAVE_IOSBASE
   logFile.open(logs_dir + logFileName, std::ios_base::out | 
@@ -109,9 +102,6 @@ Bot::Bot(String filename, bool debug_on)
 
   if (initFile) {
     String temp, alias, command;
-    std::list<userFunction *>::iterator it;
-    bool found = false;
-    userFunction *u;
     int line = 0;
     while (initFile >> temp, temp.length() != 0) {
       line++;
@@ -127,31 +117,18 @@ Bot::Bot(String filename, bool debug_on)
       command = st.nextToken().toUpper();
 
       // Does the function already exist ?
-      found = false;
-      for (it = userFunctions.begin(); it != userFunctions.end(); ++it)
-        if (alias == (*it)->name) {
-          found = true;
-          break;
-        }
-      if (found) continue;
-
-      // Check that the command exists
-      found = false;
-      for (it = userFunctions.begin(); it != userFunctions.end(); ++it)
-        if (command == (*it)->name) {
-          found = true;
-          u = *it;
-          break;
-        }
-      if (!found) continue;
-
-      userFunctions.push_back (new
-				userFunction((char *)(const char *)alias,
-                                           u->function,
-                                           u->minLevel,
-                                           u->needsChannelName));
+      if (!userFunctions[alias])
+	{
+	  if (userFunction *u = userFunctions[command])
+	    userFunctions[alias] = 
+	      new
+	      userFunction(u->function,
+			   u->minLevel,
+			   u->needsChannelName);
+	}
     }
   }
+
 
   std::srand (std::time (0)); // srand for bot-random
 #ifdef USESCRIPTS
@@ -176,12 +153,9 @@ Bot::~Bot()
     dccConnections.erase(dccConnections.begin());
     delete d;
   }
-  userFunction *u;
-  while (userFunctions.size() != 0) {
-    u = *userFunctions.begin();
-    userFunctions.erase(userFunctions.begin());
-    delete u;
-  }
+
+  destroy_user_functions ();
+
   wantedChannel *w;
   while (wantedChannels.size() != 0) {
     w = (*wantedChannels.begin()).second;
@@ -597,4 +571,101 @@ Bot::iAmOp(String channel)
 {
   User * me = channelList->getChannel(channel)->getUser(nickName);
   return (me->mode & User::OP_MODE);
+}
+
+void
+Bot::init_user_functions ()
+{
+    // User Functions
+#define uf(f, l, b) new userFunction (f, l, b);
+  userFunctions["ACTION"] = uf (UserCommands::Action, User::USER, true);
+  userFunctions["ADDUSER"] = uf (UserCommands::AddUser, User::FRIEND, false);
+  userFunctions["ADDSERVER"] = uf (UserCommands::AddServer, User::FRIEND,
+				    false);
+  userFunctions["ADDSHIT"] = uf (UserCommands::AddShit, User::FRIEND, false);
+  userFunctions["ALIAS"] = uf (UserCommands::Alias, User::MASTER, false);
+  userFunctions["BAN"] = uf (UserCommands::Ban, User::USER, true);
+  userFunctions["BANLIST"] = uf (UserCommands::BanList, User::USER, true);
+  userFunctions["CHANNELS"] =
+    uf (UserCommands::Channels, User::FRIEND, false);
+  userFunctions["CYCLE"] = uf (UserCommands::Cycle, User::FRIEND, true);
+  userFunctions["DCCLIST"] = uf (UserCommands::DCCList, User::FRIEND, false);
+  userFunctions["DEBAN"] = uf (UserCommands::Deban, User::USER, true);
+  userFunctions["DELSERVER"] = uf (UserCommands::DelServer, User::FRIEND,
+				    false);
+  userFunctions["DELUSER"] = uf (UserCommands::DelUser, User::FRIEND, false);
+  userFunctions["DELSHIT"] = uf (UserCommands::DelShit, User::FRIEND, false);
+  userFunctions["DEOP"] = uf (UserCommands::Deop, User::TRUSTED_USER, true);
+  userFunctions["DIE"] = uf (UserCommands::Die, User::MASTER, false);
+  userFunctions["DO"] = uf (UserCommands::Do, User::MASTER, false);
+#ifdef USESCRIPTS
+  userFunctions["EXECUTE"] = uf (UserCommands::Execute, User::MASTER, false);
+#endif
+  userFunctions["HELP"] = uf (UserCommands::Help, User::NONE, false);
+  userFunctions["IDENT"] = uf (UserCommands::Ident, User::NONE, true);
+  userFunctions["INVITE"] = uf (UserCommands::Invite, User::USER, true);
+  userFunctions["JOIN"] = uf (UserCommands::Join, User::FRIEND, false);
+  userFunctions["KEEP"] = uf (UserCommands::Keep, User::FRIEND, true);
+  userFunctions["KICK"] = uf (UserCommands::Kick, User::USER, true);
+  userFunctions["KICKBAN"] = uf (UserCommands::KickBan, User::USER, true);
+  userFunctions["LOAD"] = uf (UserCommands::Load, User::FRIEND, false);
+#ifdef USESCRIPTS
+  userFunctions["LOADSCRIPT"] = uf (UserCommands::LoadScript, User::MASTER,
+				     false);
+#endif
+  userFunctions["LOCK"] = uf (UserCommands::Lock, User::FRIEND, true);
+  userFunctions["MODE"] = uf (UserCommands::Mode, User::FRIEND, true);
+  userFunctions["MSG"] = uf (UserCommands::Msg, User::USER, false);
+  userFunctions["NAMES"] = uf (UserCommands::Names, User::USER, true);
+  userFunctions["NEXTSERVER"] = uf (UserCommands::NextServer, User::FRIEND,
+				     false);
+  userFunctions["NICK"] = uf (UserCommands::Nick, User::FRIEND, false);
+  userFunctions["NSLOOKUP"] = uf (UserCommands::NsLookup, User::USER, false);
+  userFunctions["OP"] = uf (UserCommands::Op, User::TRUSTED_USER, true);
+  userFunctions["PART"] = uf (UserCommands::Part, User::FRIEND, true);
+  userFunctions["PASSWORD"] = uf (UserCommands::Password, User::USER, true);
+  userFunctions["RECONNECT"] =
+    uf (UserCommands::Reconnect, User::FRIEND, false);
+  userFunctions["RSPYMESSAGE"] =
+    uf (UserCommands::RSpyMessage, User::USER, false);
+  userFunctions["SAVE"] = uf (UserCommands::Save, User::FRIEND, false);
+  userFunctions["SAY"] = uf (UserCommands::Say, User::USER, true);
+  userFunctions["SERVER"] = uf (UserCommands::Server, User::FRIEND, false);
+  userFunctions["SERVERLIST"] =
+    uf (UserCommands::ServerList, User::FRIEND, false);
+  userFunctions["SETVERSION"] =
+    uf (UserCommands::SetVersion, User::MASTER, false);
+  userFunctions["SHITLIST"] =
+    uf (UserCommands::ShitList, User::FRIEND, false);
+  userFunctions["SPYLIST"] = uf (UserCommands::SpyList, User::USER, false);
+  userFunctions["SPYMESSAGE"] =
+    uf (UserCommands::SpyMessage, User::USER, false);
+  userFunctions["STATS"] = uf (UserCommands::Stats, User::FRIEND, true);
+  userFunctions["TBAN"] = uf (UserCommands::TBan, User::USER, true);
+  userFunctions["TKBAN"] = uf (UserCommands::TKBan, User::USER, true);
+  userFunctions["TOPIC"] = uf (UserCommands::Topic, User::USER, true);
+  userFunctions["UNLOCK"] = uf (UserCommands::Unlock, User::FRIEND, true);
+  userFunctions["USERLIST"] =
+    uf (UserCommands::UserList, User::FRIEND, false);
+  userFunctions["WHO"] = uf (UserCommands::Who, User::NONE, true);
+  userFunctions["WHOIS"] = uf (UserCommands::Whois, User::FRIEND, true);
+#undef uf
+}
+
+namespace 
+{
+  void erase_userf (std::pair<std::string, class userFunction*> it)
+  {
+    delete it.second;
+  }
+}
+
+void
+Bot::destroy_user_functions ()
+{
+  for_each (userFunctions.begin (),
+	    userFunctions.end (),
+	    erase_userf);
+  userFunctions.erase (userFunctions.begin (),
+  		       userFunctions.end ());
 }

@@ -32,6 +32,7 @@ Texts.
 
 * Introduction::
 * Configuration::
+* Using the Bot::
 * Scripting::
 * Concept Index::
 * Function Index::
@@ -47,7 +48,7 @@ Introduction
 content.
 
 
-File: bobot++.info,  Node: Configuration,  Next: Scripting,  Prev: Introduction,  Up: Top
+File: bobot++.info,  Node: Configuration,  Next: Using the Bot,  Prev: Introduction,  Up: Top
 
 Configuration
 *************
@@ -82,7 +83,39 @@ or you want to have your own personal configration, put it in
 `~/.bobotpp/config/default/'.
 
 
-File: bobot++.info,  Node: Scripting,  Next: Concept Index,  Prev: Configuration,  Up: Top
+File: bobot++.info,  Node: Using the Bot,  Next: Scripting,  Prev: Configuration,  Up: Top
+
+Using Bobot++
+*************
+
+   FIXME: stuff here...
+
+* Menu:
+
+* User Levels::
+
+
+File: bobot++.info,  Node: User Levels,  Prev: Using the Bot,  Up: Using the Bot
+
+User Levels
+===========
+
+   There are five levels that a user may be when interfacing with a bot:
+NONE, USER, TRUSTED_USER, FRIEND, MASTER. All users default to NONE
+unless they are changed by a script, the `!adduser' command or the
+`bot.users' file. NONE is for everyone--very few commands (e.g. help)
+are available to the users and almost everyone should be this level. A
+USER can execute many of the bot commands, but can't use masks on kicks
+and bans. A TRUSTED user can everything a USER can do, but can also use
+masks on kicks and bans. A FRIEND can do everything except for stopping
+the bot (be careful who you give this to!). The MASTER level is for the
+bot's owner (probably you) and can do _everything_ to the bot. Be
+_very_ careful if you give MASTER level access to anyone else. You
+cannot use this symbolic levels with the `!adduser' command. See
+(FIXME: ref) for the numbers you must use with `!adduser'.
+
+
+File: bobot++.info,  Node: Scripting,  Next: Concept Index,  Prev: Using the Bot,  Up: Top
 
 Scripting
 *********
@@ -104,6 +137,8 @@ should be enough to convert your code to use the new functions.
 
 * Adding New Commands::
 * Hooks::
+* Scheme User Levels::
+* Sending Messages::
 
 
 File: bobot++.info,  Node: Adding New Commands,  Next: Hooks,  Prev: Scripting,  Up: Scripting
@@ -111,10 +146,29 @@ File: bobot++.info,  Node: Adding New Commands,  Next: Hooks,  Prev: Scripting, 
 Adding New Commands
 ===================
 
-   Not here yet.
+   Adding a new command is simple. To register a new command use
+`bot:addcommand'. The prototype for `bot:addcommand' is
+`(bot:addcommand name func needs-channel? num-of-args min-level)'. The
+`name' is a string representing the name of the command being added.
+`func' is a function accepting `num-of-args' arguments.
+`needs-channel?' is a bool that is true if the function needs the
+channel name as its first arg, and false otherwise. `num-of-args' is
+the number of args `func' will take and must be within zero (0) and
+twenty (20). `min-level' is one of the *Note Scheme User Levels::. A
+user must be at least a `min-level' user to use the new command. None
+of the arguments are guaranteed to be passed; if they aren't they are
+set to the empty string `""'. An example of a new command would be:
+(define (hello channel name)   (if (string=? name "")}@*     (bot:say
+channel "Hello world!")      (bot:say channel (string-append "Hello "
+name "!")))
+
+   (bot:addcommand "hello" hello #t 2 0)
+
+   This will display ``Hello World!'' if called as !hello and ``Hello
+World `USER''' if called as !hello USER.
 
 
-File: bobot++.info,  Node: Hooks,  Prev: Adding New Commands,  Up: Scripting
+File: bobot++.info,  Node: Hooks,  Next: Scheme User Levels,  Prev: Adding New Commands,  Up: Scripting
 
 Hooks
 =====
@@ -148,7 +202,7 @@ specifies the type of hook (the types of hooks are listed in *Note Hook
 Types::). `regex' is a standard regular expression. If `regex' is
 matched, `function' will be called. `function' will take a different
 number of args depending on the hook type. `pri' specifies the priority
-of the hook-higher priority hooks are executed first. This argument is
+of the hook---higher priority hooks are executed first. This argument is
 optional and defaults to `0'. `fall' is `#t' if the hook is a
 fallthrough hook and `#f' is the hook is not a fallthrough hook. This
 arg is also optional and default to `#t'.
@@ -174,7 +228,7 @@ general format of a hook is:
 
              - `argN': desc
 
-   That said, here is the list of available hooks:
+   That said, here is the list of available hooks: FIXME: write docs
 
    * `hooks/action'
         - Description of the hook
@@ -182,13 +236,11 @@ general format of a hook is:
         - # of args
              - `arg1': desc
 
-
    * `hooks/nickname'
         - Description of the hook
 
         - # of args
              - `arg1': desc
-
 
    * `hooks/signoff'
         - Description of the hook
@@ -196,13 +248,11 @@ general format of a hook is:
         - # of args
              - `arg1': desc
 
-
    * `hooks/ctcp'
         - Description of the hook
 
         - # of args
              - `arg1': desc
-
 
    * `hooks/ctcp-reply'
         - Description of the hook
@@ -210,13 +260,11 @@ general format of a hook is:
         - # of args
              - `arg1': desc
 
-
    * `hooks/disconnect'
         - Description of the hook
 
         - # of args
              - `arg1': desc
-
 
    * `hooks/flood'
         - Description of the hook
@@ -224,13 +272,11 @@ general format of a hook is:
         - # of args
              - `arg1': desc
 
-
    * `hooks/invite'
         - Description of the hook
 
         - # of args
              - `arg1': desc
-
 
    * `hooks/join'
         - Description of the hook
@@ -238,13 +284,11 @@ general format of a hook is:
         - # of args
              - `arg1': desc
 
-
    * `hooks/kick'
         - Description of the hook
 
         - # of args
              - `arg1': desc
-
 
    * `hooks/part'
         - Description of the hook
@@ -252,13 +296,11 @@ general format of a hook is:
         - # of args
              - `arg1': desc
 
-
    * `hooks/mode'
         - Description of the hook
 
         - # of args
              - `arg1': desc
-
 
    * `hooks/message'
         - Description of the hook
@@ -266,13 +308,11 @@ general format of a hook is:
         - # of args
              - `arg1': desc
 
-
    * `hooks/notice'
         - Description of the hook
 
         - # of args
              - `arg1': desc
-
 
    * `hooks/public'
         - Description of the hook
@@ -280,13 +320,11 @@ general format of a hook is:
         - # of args
              - `arg1': desc
 
-
    * `hooks/public-notice'
         - Description of the hook
 
         - # of args
              - `arg1': desc
-
 
    * `hooks/raw'
         - Description of the hook
@@ -294,13 +332,11 @@ general format of a hook is:
         - # of args
              - `arg1': desc
 
-
    * `hooks/timer'
         - Description of the hook
 
         - # of args
              - `arg1': desc
-
 
    * `hooks/topic'
         - Description of the hook
@@ -310,12 +346,82 @@ general format of a hook is:
 
 
 
+File: bobot++.info,  Node: Scheme User Levels,  Next: Sending Messages,  Prev: Hooks,  Up: Scripting
+
+Scheme User Levels
+==================
+
+   There are five levels that a user may be when interfacing with a bot:
+NONE, USER, TRUSTED_USER, FRIEND, MASTER. The Scheme variables for the
+user levels are `bot:user-none', `bot:user-user', `bot:user-trusted',
+`bot:user-friend', and `bot:user-master'. See *Note User Levels:: for
+more information on User Levels.
+
+   When adding a new command, think about who should be able to use it.
+Is your command a general purpose command that helps the channel (e.g.
+`!seen') that everyone should be able to use? Or is it something that
+should be restricted? See *Note User Levels:: for information on what
+level users can do what with the built in bot commands and think about
+what level a user your command is targetted towards. You must be _very_
+careful when giving new commands to lower level users because you can
+do basically everything the bot can do with a script. As the scripting
+interface becomes more powerful, you must think more about what users
+can use new commands you add.
+
+
+File: bobot++.info,  Node: Sending Messages,  Prev: Scheme User Levels,  Up: Scripting
+
+Sending Messages
+================
+
+   There are several types of messages you can send with Bobot++ from
+scripts. There is the simple, but rather limited, `bot:say',
+`bot:action' and `bot:msg', and the more powerful, but lower level,
+`bot:send-MESSAGE' functions. Most bots will probably only need the
+higher level functions, but for the sake of why-not Bobot++ lets you
+use the lower level functions.
+
+* Menu:
+
+* High Level Message Functions::
+* Low Level Message Functions::
+
+
+File: bobot++.info,  Node: High Level Message Functions,  Next: Low Level Message Functions,  Prev: Sending Messages,  Up: Sending Messages
+
+``High Level'' Message Functions
+--------------------------------
+
+   ...
+
+
+File: bobot++.info,  Node: Low Level Message Functions,  Prev: High Level Message Functions,  Up: Sending Messages
+
+``Low Level'' Message Functions
+-------------------------------
+
+   The ``Low Level'' messaging functions allow you to do things like
+send CTCP messages. You probably want to read rfc 2812 and the CTCP spec
+before using these. If you have no idea what these do, read rfc 2812
+(IRC Client Protocol) and CTCP spec. These functions all return
+`*unspecified*' always, so don't use the return value for anything.
+
+   * `bot:send-CTCP to command message' `to' is the target of your CTCP
+     message, `command' is the CTCP command, and `message' is the
+     message (or arguments) of the command. Make sure to
+     `bot:ctcp-quote' the message!
+
+
+
 File: bobot++.info,  Node: Concept Index,  Next: Function Index,  Prev: Scripting,  Up: Top
 
 Concept Index
 *************
 
 * Menu:
+
+* Background on Hooks:                   Hooks.
+
 
 File: bobot++.info,  Node: Function Index,  Next: Variable Index,  Prev: Concept Index,  Up: Top
 
@@ -323,6 +429,10 @@ Function Index
 **************
 
 * Menu:
+
+* addcommand:                            Adding New Commands.
+* addhook:                               Creating a Hook.
+
 
 File: bobot++.info,  Node: Variable Index,  Prev: Function Index,  Up: Top
 
@@ -331,20 +441,52 @@ Variable Index
 
 * Menu:
 
+* hooks/action:                          Hook Types.
+* hooks/ctcp:                            Hook Types.
+* hooks/ctcp-reply:                      Hook Types.
+* hooks/disconnect:                      Hook Types.
+* hooks/flood:                           Hook Types.
+* hooks/invite:                          Hook Types.
+* hooks/join:                            Hook Types.
+* hooks/kick:                            Hook Types.
+* hooks/message:                         Hook Types.
+* hooks/mode:                            Hook Types.
+* hooks/nickname:                        Hook Types.
+* hooks/notice:                          Hook Types.
+* hooks/part:                            Hook Types.
+* hooks/public:                          Hook Types.
+* hooks/public-notice:                   Hook Types.
+* hooks/raw:                             Hook Types.
+* hooks/signoff:                         Hook Types.
+* hooks/timer:                           Hook Types.
+* hooks/topic:                           Hook Types.
+* user-friend:                           Scheme User Levels.
+* user-master:                           Scheme User Levels.
+* user-none:                             Scheme User Levels.
+* user-trusted:                          Scheme User Levels.
+* user-user:                             Scheme User Levels.
+
+
 
 Tag Table:
 Node: Top517
-Node: Introduction1228
-Node: Configuration1419
-Node: Configuration File Syntax1801
-Node: Configure File Placement2003
-Node: Scripting2477
-Node: Adding New Commands3316
-Node: Hooks3473
-Node: Creating a Hook4363
-Node: Hook Types5153
-Node: Concept Index7626
-Node: Function Index7758
-Node: Variable Index7897
+Node: Introduction1246
+Node: Configuration1437
+Node: Configuration File Syntax1823
+Node: Configure File Placement2025
+Node: Using the Bot2499
+Node: User Levels2673
+Node: Scripting3677
+Node: Adding New Commands4560
+Node: Hooks5803
+Node: Creating a Hook6720
+Node: Hook Types7512
+Node: Scheme User Levels9985
+Node: Sending Messages11114
+Node: High Level Message Functions11682
+Node: Low Level Message Functions11900
+Node: Concept Index12659
+Node: Function Index12841
+Node: Variable Index13102
 
 End Tag Table

@@ -10,6 +10,9 @@ IMPORTANT NOTES:
 ====== The News =====================================================
 =====================================================================
 
+Version 2.1.5: Manual Stuff
+- The Bot Configuration section of the manual has been completed.
+
 Version 2.1.4: DCC Support Enhancements
 - Internal Change: DCCConnection is now an abstract class
 - Internal Change: DCCChatConnection provides the functionality of
@@ -95,7 +98,7 @@ Version 2.1.0: Zug Zug
   before non-fallthrough hooks. 
 - The default config is read from ~/.bobotpp/config/default/ or
   /etc/bobotpp/default/ if the user config is not found. Put your
-  default config is either dir. You may also specify a specific config
+  default config in either dir. You may also specify a specific config
   under these dirs using the --config or -c arg to bobotpp (see
   bobotpp --help for the full list of commands you may use and how to
   use them).

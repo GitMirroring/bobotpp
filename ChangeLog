@@ -1,3 +1,17 @@
+2004-06-12  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* scripts/bobot-utils.scm (ctcp-quote): Implemented ctcp-quote
+
+2004-05-28  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo (bot.conf): Finished section
+	(server syntax): New section, documents the bot.conf SERVER syntax
+	(channel syntax): New section, documentes the bot.conf CHANNEL syntax
+
+2004-05-13  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Main.C (real_main): std::exit instead of exit
+
 2004-05-12  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/DCCConnection.C (DCCConnection): Intialized `nuh' in the

@@ -9,7 +9,7 @@
 This file documents Bobot++ by Clinton Ebadi and Etienne Bernard
 (original author, no longer works on program).
 
-Copyright 2002 Clinton Ebadi
+Copyright 2002,2004 Clinton Ebadi
 
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.1 or
@@ -25,7 +25,7 @@ Texts.
 
 @page
 @vskip O plus 1filll
-Copyright @copyright{} 2002 Clinton Ebadi
+Copyright @copyright{} 2002,2004 Clinton Ebadi
 
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.1 or
@@ -42,10 +42,10 @@ Texts.
 This document describes Bobot++ by Clinton Ebadi and Etienne Bernard
 (original author, no longer works on program).
 
-This document applies to version 2.1.0 of the program named
+This document applies to version 2.1.5 of the program named
 Bobot++
 
-Copyright 2002 Clinton Ebadi
+Copyright 2002,2004 Clinton Ebadi
 
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.1 or
@@ -62,6 +62,47 @@ Texts.
 * Concept Index::               
 * Function Index::              
 * Variable Index::              
+
+@detailmenu
+ --- The Detailed Node Listing ---
+
+Configuration
+
+* Configuration Files::         
+* Configuration File Placement::  
+
+Configuration Files
+
+* bot.conf::                    
+
+bot.conf
+
+* server syntax::               
+* channel syntax::              
+
+Using Bobot++
+
+* User Levels::                 
+
+Scripting
+
+* Adding New Commands::         
+* Hooks::                       
+* Scheme User Levels::          
+* Sending Messages::            
+* Misc Scripting Stuff::        
+
+Hooks
+
+* Creating a Hook::             
+* Hook Types::                  
+
+Sending Messages
+
+* High Level Message Functions::  
+* Low Level Message Functions::  
+
+@end detailmenu
 @end menu
 
 @node Introduction, Configuration, Top, Top
@@ -78,19 +119,27 @@ changing in the 2.1 series, so it is not documented for now. See the
 @file{examples} directory for an example configuration. 
 
 @menu
-* Configuration File Syntax::   
-* Configure File Placement::    
+* Configuration Files::         
+* Configuration File Placement::  
 @end menu
 
-@node Configuration File Syntax, Configure File Placement, Configuration, Configuration
-@section Configuration File Syntax
+@node Configuration Files, Configuration File Placement, Configuration, Configuration
+@section Configuration Files
 
 @menu
 * bot.conf::                    
 @end menu
 
-@node bot.conf,  , Configuration File Syntax, Configuration File Syntax
+@node bot.conf,  , Configuration Files, Configuration Files
 @subsection bot.conf
+
+@file{bot.conf} contains key value pairs separated by @code{=}. 
+
+@code{<key> = <value>}
+
+Comments are started with a @code{#} and cause the entire line to be
+ignored. @emph{Note that this only works when the @code{#} is the first
+character of the line}.
 
 bot.conf is the main configuration file for a Bobot++. The available
 configuration variables are listed below in the format ``@var{variable}
@@ -109,17 +158,70 @@ the bot (@var{realname} is an alias for @var{ircname})
 stored
 @item @var{shitlist} <bot.shit>: Name of the file where the shitlist is
 stored
-@item @var{logfile} <$LOGDIR/bot.log>:
+@item @var{logfile} <$LOGDIR/bot.log>: Location of the bot logfile
+(set this to @file{/dev/null} to disable logging).
+@item @var{server} <None>: This specifies the server to connect
+to. Note that this has a special syntax.
+@item @var{channel} <None>: This specifies a channel the bot will join
+when it starts up. This also has a special syntax.
 
 @end itemize
 
-@node Configure File Placement,  , Configuration File Syntax, Configuration
+@menu
+* server syntax::               
+* channel syntax::              
+@end menu
+
+@node server syntax, channel syntax, bot.conf, bot.conf
+@subsubsection server syntax
+
+@var{server} = @var{server_name} [@var{port} [@var{password}]]
+
+This will make Bobot++ attempt to connect to @var{server_name} on port
+@var{port} with the password @var{password}. @var{server_name} should
+be the address of the server. @var{port} and @var{password} are
+optional. You may use more than one server line; Bobot++ will attempt
+to connect to the first one and, if it fails, will connect to the next
+one in the list. There is also a command to cause the bot to cycle
+servers. At the present time Bobot++ cannot connect to more than one
+server at a time. This is a planned feature of 3.0 (which is a very
+long way away; the current structure of the program would make it very
+difficult to add support for connecting to multiple servers at a time
+in a usable manner).
+
+@node  channel syntax,  , server syntax, bot.conf
+@subsubsection channel syntax
+
+@var{channel} =
+@var{name}:@var{initial_modes}:@var{modes_to_keep}:@var{channel_key}
+
+You may have any number of channel lines. When Bobot++ starts it will
+attempt to join and gain ops in every channel listed. It will join
+@var{name} and set the channel modes to @var{initial_modes}
+(e.g. ``nt'') if it is able to gain operator status. It will then
+maintain @var{modes_to_keep}. If the channel requires a key to enter
+simply set @var{channel_key}. Every argument except for @var{name} is
+optional. 
+
+A few example lines:
+
+@code{@var{channel} = #foo:nt:nt:bar}
+
+The bot will join @code{#foo} with the channel key @code{bar} and will
+then maintain the modes @code{nt}.
+
+@code{@var{channel} = #bar:::}
+
+The bot will join @code{#bar} and will not set any modes nor will it
+attempt to maintain any modes.
+
+@node Configuration File Placement,  , Configuration Files, Configuration
 @section Configuration File Placement
 
 Bobot++ will look in @file{/etc/bobotpp/default/} for its default
 config if none is specified on the command line. Put the configuration
 files you want to be loaded by default in this directory. If you are
-not root or you want to have your own personal configration, put it in
+not root or you want to have your own personal configuration, put it in
 @file{~/.bobotpp/config/default/}. 
 
 @node Using the Bot, Scripting, Configuration, Top

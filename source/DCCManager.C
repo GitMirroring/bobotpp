@@ -22,7 +22,6 @@ DCCManager::addConnection (DCCConnection *cnx)
 {
   DCCPerson *person = new DCCPerson (cnx);
   String temp = person->getAddress ();
-  cnx->get_bot()->logLine (temp);
   if (dcc_map[temp])
     delete dcc_map[temp];
   dcc_map[person->getAddress ()] = person;

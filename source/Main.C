@@ -175,7 +175,7 @@ static void real_main(void* DONOTUSE, int argc, char **argv)
       break;
     default:
       print_short_help (argv[0]); 
-      exit(1);
+      std::exit(1);
     }
 
   DIR * temp;
@@ -241,7 +241,8 @@ static void real_main(void* DONOTUSE, int argc, char **argv)
 
 } // static functions and data
 
-int main(int argc, char **argv) {
+int main(int argc, char **argv) 
+{
 #ifdef USESCRIPTS
   scm_boot_guile (argc, argv, real_main, 0);
 #else

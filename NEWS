@@ -10,10 +10,12 @@ IMPORTANT NOTES:
 ====== The News =====================================================
 =====================================================================
 
+Version 2.1.7:
+
 Version 2.1.6:
 - The String class has been removed and replaced by std::string
 - Patches from Jos Hulzink <josh@stack.nl> were applied which fix a
-  few bugs in the StringTokenizer (thanks)
+  few major bugs in the StringTokenizer (thanks)
 
 Version 2.1.5: Cleanups
 - A DCC CHAT with the bot may now only be initiated if the user is a

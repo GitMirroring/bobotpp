@@ -1,3 +1,8 @@
+2005-03-11  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* configure.ac: Release 2.1.6
+	Changed version to 2.1.7CVS
+
 2005-02-28  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/Parser.C (parseLine): use map<>::find and an iterator to

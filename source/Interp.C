@@ -29,7 +29,9 @@
 
 #include <libguile.h>
 
+// static class member initial definitions
 Bot * Interp::bot = 0;
+SCM Interp::bot_module = 0;
 #ifdef MULTITHREAD
 pthread_mutex_t Interp::mutex = PTHREAD_MUTEX_INITIALIZER;
 #endif
@@ -53,11 +55,14 @@ scm_apply_wrapper(void *data)
   return SCM_BOOL_T;
 }
 
-#define bot_new_procedure(a, b, c, d, e) scm_c_define_gsubr (a, c, d, e, b)
+#define bot_new_procedure(a, b, c, d, e) scm_c_define_gsubr (a, c, d, e, b); scm_c_export (a, 0)
+#define scm_c_define_gsubr(a, b, c, d, e) scm_c_define_gsubr (a, b, c, d, e); scm_c_export (a, 0)
+#define scm_c_define(a, b) scm_c_define (a, b); scm_c_export (a, 0)
 
 void
-Interp::Startup()
+interp_init_helper (void* unused)
 {
+  scm_c_use_module ("guile-user");
   // Hooks
   scm_c_define ("bot:exit-hook", scm_make_hook (scm_long2num (0)));
 
@@ -176,13 +181,34 @@ Interp::Startup()
   // "Low Level" Message functuions
   scm_c_define_gsubr ("bot:send-CTCP", 3, 0, 0,
 		      (SCMFunc)ScriptCommands::sendCTCP);
+}
 
+#undef bot_new_procedure
+#undef scm_c_define_gsubr
+#undef scm_c_define
+
+
+SCM
+interp_post_startup_helper (void *bot_module)
+{
+  SCM module = static_cast<SCM> (bot_module);
+  scm_c_define ("the-bot-module", module);
+  scm_c_export ("the-bot-module", 0);
   // load bobot-utils
   scm_primitive_load 
     (scm_makfrom0str (String(PREFIX) + 
 		      "/share/bobotpp/scripts/bobot-utils.scm"));
+  return 0;
+}
 
-
+void
+Interp::Startup()
+{
+  bot_module = scm_c_define_module ("the-bot-module", 
+					    interp_init_helper, 0);
+  scm_c_call_with_current_module (bot_module,
+				  interp_post_startup_helper,
+				  bot_module);
 }
 
 void
@@ -206,6 +232,13 @@ Interp::Execute(Bot *b, String command)
 #endif
 }
 
+void load_script_helper (void* file)
+{
+  String filename = *static_cast<String*> (file);
+  scm_c_use_module ("guile-user");
+  gh_eval_file_with_catch(filename, Interp::ErrorHandler);
+}
+
 void
 Interp::LoadScript(Bot *b, String filename)
 {
@@ -214,6 +247,7 @@ Interp::LoadScript(Bot *b, String filename)
   pthread_mutex_lock(&mutex);
 #endif
   bot = b;
+  //scm_c_define_module ("", load_script_helper, &filename);
   gh_eval_file_with_catch(filename, ErrorHandler);
 #ifdef MULTITHREAD
   // We release the lock

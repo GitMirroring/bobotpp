@@ -414,7 +414,7 @@ scripts. There is the simple, but rather limited, `bot:say',
 `bot:action' and `bot:msg', and the more powerful, but lower level,
 `bot:send-MESSAGE' functions. Most bots will probably only need the
 higher level functions, but for the sake of why-not Bobot++ lets you
-use the lower level functions.
+use the lower level functions (in progress).
 
 * Menu:
 
@@ -534,11 +534,11 @@ Node: Creating a Hook6826
 Node: Hook Types7965
 Node: Scheme User Levels11439
 Node: Sending Messages12568
-Node: High Level Message Functions13165
-Node: Low Level Message Functions13379
-Node: Misc Scripting Stuff14132
-Node: Concept Index14551
-Node: Function Index14733
-Node: Variable Index14994
+Node: High Level Message Functions13179
+Node: Low Level Message Functions13393
+Node: Misc Scripting Stuff14146
+Node: Concept Index14565
+Node: Function Index14747
+Node: Variable Index15008
 
 End Tag Table

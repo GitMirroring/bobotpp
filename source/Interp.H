@@ -43,6 +43,7 @@ SCM scm_apply_wrapper(void *);
 class Interp {
 public:
   static Bot *bot;
+  static SCM bot_module;
 #ifdef MULTITHREAD
 private:
   static pthread_mutex_t mutex;

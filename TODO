@@ -19,7 +19,6 @@ Scripting:
   (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
 * Finish adding hooks/send hooks
-* Lock around Guile Operations
 
 Networking:
 * Add a networked interface to guile repl
@@ -41,3 +40,5 @@ Other (post 2.2 release):
    related). UPDATE[2002-11-02]: Guile CVS now has coop threads built
    on top of pthreads, which I could probably use when 1.8 nears
    release.
+   UPDATE[2002-12-22]: Guile CVS now has support for full pthreads, no
+   more coop stuff. After 1.8 is released threads will probably be used.

@@ -1,6 +1,5 @@
 ;;; -*- guile-scheme -*-
 ;;; test of bot:adduser
-(load "bobot:utils.scm")
 
 ;;; test this!
 (define (scheme-adduser who channel level protect aop expire passwd)

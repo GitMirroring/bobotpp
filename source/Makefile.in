@@ -147,6 +147,9 @@ bobotpp_SOURCES = BanEntry.C \
 #	TelnetServer.C \
 #	TelnetServer.H
 bobotpp_LDADD = @GUILE_LDFLAGS@
+
+scmconfigdir = /etc/bobotpp
+scmconfig_DATA = bobot-scheme.scm
 subdir = source
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
 CONFIG_HEADER = $(top_builddir)/config.h
@@ -205,6 +208,8 @@ COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
 CCLD = $(CC)
 LINK = $(CCLD) $(AM_CFLAGS) $(CFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
 DIST_SOURCES = $(bobotpp_SOURCES)
+DATA = $(scmconfig_DATA)
+
 DIST_COMMON = Makefile.am Makefile.in
 SOURCES = $(bobotpp_SOURCES)
 
@@ -301,6 +306,23 @@ distclean-depend:
 	$(CXXCOMPILE) -c -o $@ `cygpath -w $<`
 CXXDEPMODE = @CXXDEPMODE@
 uninstall-info-am:
+install-scmconfigDATA: $(scmconfig_DATA)
+	@$(NORMAL_INSTALL)
+	$(mkinstalldirs) $(DESTDIR)$(scmconfigdir)
+	@list='$(scmconfig_DATA)'; for p in $$list; do \
+	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+	  f="`echo $$p | sed -e 's|^.*/||'`"; \
+	  echo " $(INSTALL_DATA) $$d$$p $(DESTDIR)$(scmconfigdir)/$$f"; \
+	  $(INSTALL_DATA) $$d$$p $(DESTDIR)$(scmconfigdir)/$$f; \
+	done
+
+uninstall-scmconfigDATA:
+	@$(NORMAL_UNINSTALL)
+	@list='$(scmconfig_DATA)'; for p in $$list; do \
+	  f="`echo $$p | sed -e 's|^.*/||'`"; \
+	  echo " rm -f $(DESTDIR)$(scmconfigdir)/$$f"; \
+	  rm -f $(DESTDIR)$(scmconfigdir)/$$f; \
+	done
 
 tags: TAGS
 
@@ -357,10 +379,10 @@ distdir: $(DISTFILES)
 	done
 check-am: all-am
 check: check-am
-all-am: Makefile $(PROGRAMS)
+all-am: Makefile $(PROGRAMS) $(DATA)
 
 installdirs:
-	$(mkinstalldirs) $(DESTDIR)$(bindir)
+	$(mkinstalldirs) $(DESTDIR)$(bindir) $(DESTDIR)$(scmconfigdir)
 
 install: install-am
 install-exec: install-exec-am
@@ -402,7 +424,7 @@ info: info-am
 
 info-am:
 
-install-data-am:
+install-data-am: install-scmconfigDATA
 
 install-exec-am: install-binPROGRAMS
 
@@ -420,19 +442,23 @@ mostlyclean: mostlyclean-am
 
 mostlyclean-am: mostlyclean-compile mostlyclean-generic
 
-uninstall-am: uninstall-binPROGRAMS uninstall-info-am
+uninstall-am: uninstall-binPROGRAMS uninstall-info-am \
+	uninstall-scmconfigDATA
 
 .PHONY: GTAGS all all-am check check-am clean clean-binPROGRAMS \
 	clean-generic distclean distclean-compile distclean-depend \
 	distclean-generic distclean-tags distdir dvi dvi-am info \
 	info-am install install-am install-binPROGRAMS install-data \
 	install-data-am install-exec install-exec-am install-info \
-	install-info-am install-man install-strip installcheck \
-	installcheck-am installdirs maintainer-clean \
+	install-info-am install-man install-scmconfigDATA install-strip \
+	installcheck installcheck-am installdirs maintainer-clean \
 	maintainer-clean-generic mostlyclean mostlyclean-compile \
 	mostlyclean-generic tags uninstall uninstall-am \
-	uninstall-binPROGRAMS uninstall-info-am
+	uninstall-binPROGRAMS uninstall-info-am uninstall-scmconfigDATA
 
+
+bobot-scheme.scm: bobot-scheme.scm.in
+	sed -e 's|\!pkgdatadir\!|@datadir@\/bobotpp|g' bobot-scheme.scm.in > bobot-scheme.scm
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.
 .NOEXPORT:

@@ -41,8 +41,8 @@ struct Hook {
   SCM function;
 
   Hook(int t, String rs, SCM r, SCM f, int p, bool ft)
-    : type(t), regex_str(rs), regex(r), function(f),
-      priority (p), fallthru (ft) { }
+    : type(t), priority (p), fallthru (ft), regex_str(rs), 
+      regex(r), function(f)  { }
 
   bool operator< (const Hook &h) const
   {

@@ -24,6 +24,8 @@ General:
    adds the Bot* first arg as Interp::bot. This would eliminate a lot
    of the type checking. OTOH, I'll have to look in to this more when
    I get back.
+* Use getopt long
+* User config dir
 
 Networking:
 * Add a networked interface to guile repl

@@ -1,0 +1,27 @@
+;;; This is -*- guile-scheme -*-
+;;; This is also bobot-scheme.scm.in
+
+;;; DO NOT MODIFY bobot-scheme.scm! It is automatically generated from
+;;; bobot-scheme.scm.in!
+
+;;; This file provides bot-load
+
+(define bot-sys-scripts-dir "!pkgdatadir!/scripts/")
+
+(define %bot-load-path (list (string-append (getenv "HOME")
+					    "/.bobotpp/scripts/")
+			     bot-sys-scripts-dir))
+
+(define (bot-load file)
+  (let loop ((load-path %bot-load-path))
+    (if (not (null? load-path))
+      (if (catch 'system-error
+	    (lambda ()
+	      (load
+	       (string-append (car load-path)
+			      file)))
+	    (lambda args
+	      #f ))
+	#t
+	(loop (cdr load-path)))
+      #f )))

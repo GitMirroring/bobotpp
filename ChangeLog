@@ -1,3 +1,12 @@
+2002-07-08  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Main.C (real_main): Default configuration is now read
+	from /etc/bobotpp/default
+	* source/bobot-scheme.scm.in: Added file. This defines the
+	'bot-load' procedure which will load a file from
+	$HOME/.bobotpp/scripts/ or @datadir@/bobotpp/scripts/ if the
+	script doesn't exist in the user script dir.
+
 2002-07-01  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* bobot++.texinfo: Started docs (just a skeleton right now)

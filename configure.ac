@@ -33,16 +33,6 @@ AC_ARG_ENABLE(scripting,
   AC_DEFINE(MULTITHREAD,1)
 ])
 
-dnl check for guile stuff and define flags needed to enable scripting
-dnl HINT: use an AM_CONDITIONAL to change LDFLAGS
-dnl Make it a --disable-scripting because enabling scripting is a good
-dnl default behavior
-dnl AC_DEFINE(USESCRIPTS,1)
-dnl AC_DEFINE(MULTITHREAD,1)
-dnl GUILE_PROGS
-dnl GUILE_FLAGS
-
-
 dnl I don't think this works at all!
 dnl AC_ARG_ENABLE(telnetserver,
 dnl [  --enable-telnetserver   Use the Telnet server],
@@ -56,7 +46,6 @@ dnl   AC_SUBST(TSERVER_DEFINES)
 dnl   AC_SUBST(TSERVER_SOURCES)
 dnl   AC_SUBST(TSERVER_INCLUDES)
 dnl ])
-
 
 dnl Checks for programs.
 AC_PROG_CXX
@@ -85,5 +74,7 @@ AC_TYPE_SIGNAL
 AC_CHECK_FUNCS(select socket strtoul)
 
 dnl Generates the makefiles
+dnl AC_OUTPUT(source/bobot-scheme.scm)
 AC_OUTPUT(source/Makefile)
+AC_OUTPUT(scripts/Makefile)
 AC_OUTPUT(Makefile)

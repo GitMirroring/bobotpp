@@ -24,6 +24,7 @@
 #include <iostream>
 #include <cstdio>
 #include <csignal>
+#include <cstdlib>
 
 #ifdef USESCRIPTS
 #include "Interp.H"
@@ -48,16 +49,24 @@ void printUsage(char *name)
     " -b        Do not run in background.\n"
     " -f file   Use file as config file.\n"
     " -d dir    Use dir as current dir.\n"
+    " -c config Use config as config\n"
+    " -s config Use config as config (only search sysdir)\n"
+    " -u config Use config as config (only search userdir)\n"
     " -D        Debug mode (input/output printing and no background mode.\n";
 }
 
 static void real_main(void* DONOTUSE, int argc, char **argv)
 {
+  // FIXME: User directory
   int opt;
   extern char *optarg;
   bool background = true;
   String configFile = "bot.conf";
-  String directory = "";
+  String cmd_directory = "";
+  String sys_directory = "/etc/bobotpp/";
+  String sys_subdir = "default";
+  String user_directory = String(getenv ("HOME")) + "/.bobotpp/config/";
+  String user_subdir = "default";
   bool debug = false;
 
   std::signal(SIGPIPE, SIG_IGN);
@@ -65,7 +74,7 @@ static void real_main(void* DONOTUSE, int argc, char **argv)
   std::signal(SIGHUP,  sig_hup);
 
   // We parse the command line options
-  while ((opt = getopt(argc,argv,"hbf:d:D")) != EOF)
+  while ((opt = getopt(argc,argv,"hbf:d:c:D")) != EOF)
     switch (opt) {
     case 'h':
       printUsage(argv[0]); exit(0);
@@ -76,7 +85,17 @@ static void real_main(void* DONOTUSE, int argc, char **argv)
       configFile = optarg;
       break;
     case 'd':
-      directory = optarg;
+      cmd_directory = optarg;
+      break;
+    case 'c':
+      sys_subdir = optarg;
+      user_subdir = optarg;
+      break;
+    case 'u':
+      user_subdir = optarg;
+      break;
+    case 's':
+      sys_subdir = optarg;
       break;
     case 'D':
       debug = true;
@@ -85,8 +104,22 @@ static void real_main(void* DONOTUSE, int argc, char **argv)
       printUsage(argv[0]); exit(1);
     }
 
-  if ((directory != "") && (chdir((const char *)directory)<0))
-    std::perror("Warning: ");
+  if (!cmd_directory.length ())
+    {
+      if (chdir(user_directory + user_subdir) < 0)
+	if (chdir(sys_directory + sys_subdir) < 0)
+	  {
+	    std::cerr << "Dirs don't exist! Exiting\n";
+	    std::exit (2); // no execution
+	  }
+    }
+  else
+    if (chdir(cmd_directory) < 0)
+      {
+	std::perror("Error: ");
+	std::cerr << "Exiting...\n";
+	std::exit (2);
+      }
 
   std::cout << COPYRIGHT_STRING <<
     "\n"PACKAGE" comes with ABSOLUTELY NO WARRANTY\n"

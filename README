@@ -10,6 +10,7 @@ it's config from the current dir. 2.1 will change this too.
 2.1 is not guaranteed to compile anywhere.
 
 Please read the doc in the "doc" directory.
+Also see bobot++.texinfo
 
 This program is distributed under the terms of the GNU General Public
 License version 2 or later. See the COPYING file for details.

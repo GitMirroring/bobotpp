@@ -50,8 +50,8 @@ DCCManager::checkStale ()
        it != it2; ++it)
     {
       temp_cnx = it->second->dcc;
-      if (temp_cnx->autoRemove && std::time (0) >= 
-	  (std::time_t)(temp_cnx->lastSpoken + Bot::DCC_DELAY))
+      if (temp_cnx->get_autoRemove () && std::time (0) >= 
+	  (std::time_t)(temp_cnx->get_lastSpoken () + Bot::DCC_DELAY))
 	{
 	  delete it->second;
 	  dcc_map.erase (it);

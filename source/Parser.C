@@ -1,6 +1,6 @@
 // Parser.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2003 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -853,7 +853,7 @@ Parser::parseCTCP (ServerConnection * cnx,
 	    strtoul ((const char *) st2.nextToken (), 0, 0);
 	  int port = atoi ((const char *) st2.nextToken ());
 	  if (port >= 1024 && Utils::getLevel (cnx->bot, from->getAddress ()))
-	    cnx->bot->addDCC (from, address, port);
+	    cnx->bot->addDCC (from, address, port, Bot::CHAT);
 	  else
 	    cnx->bot->logLine ("DCC Chat Failed in Parser");
 	}

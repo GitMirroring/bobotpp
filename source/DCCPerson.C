@@ -19,7 +19,7 @@
 #include "DCCPerson.H"
 
 DCCPerson::DCCPerson(DCCConnection *cnx)
-  : Person(cnx->bot, cnx->nuh), dcc(cnx)
+  : Person(cnx->get_bot(), cnx->get_nuh()), dcc(cnx)
 { }
 
 DCCPerson::DCCPerson(DCCPerson &p)
@@ -41,7 +41,7 @@ DCCPerson::copy()
 void
 DCCPerson::keepAlive()
 {
-  dcc->autoRemove = false;
+  dcc->set_autoRemove (false);
 }
 
 bool

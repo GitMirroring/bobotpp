@@ -30,6 +30,7 @@
 #include "Interp.H"
 #include "DCCPerson.H"
 #include "DCCManager.H"
+#include "Parser.H"
 #include <libguile.h>
 
 #define VERIFY_STRING(par) if (!SCM_STRINGP((par))) \
@@ -144,6 +145,33 @@ ScriptCommands::Ban(SCM channel, SCM who)
   Message m = Commands::Ban(Interp::bot, Utils::scm2String(channel),
                             Utils::scm2String(who));
   return scm_long2num(m.getCode());
+}
+
+SCM
+ScriptCommands::ChangeCommandLevel(SCM command, SCM level)
+{
+  VERIFY_STRING (command);
+  VERIFY_NUMBER (level);
+
+  SCM_STRING_COERCE_0TERMINATION_X (command);
+  std::string ccommand = SCM_STRING_CHARS (command);
+  unsigned int llevel = scm_num2uint (level, 0, "ScriptCommands::ChangeCommandLevel");
+
+  if (llevel > 4)
+    return SCM_BOOL_F;
+
+  std::map<std::string, class userFunction*, 
+    std::less<std::string> >::const_iterator  uf_iter 
+    = Interp::bot->userFunctions.find (ccommand);
+  userFunction * f = 0;
+  
+  if (uf_iter != Interp::bot->userFunctions.end ())
+    f = uf_iter->second;
+  else
+    return SCM_BOOL_F;
+
+  f->minLevel = llevel;
+  return SCM_BOOL_T;
 }
 
 SCM

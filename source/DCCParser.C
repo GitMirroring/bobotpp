@@ -32,14 +32,15 @@ DCCParser::parseLine(DCCConnection *cnx, String line)
   Person * from = new DCCPerson(cnx);
 #ifdef USESCRIPTS
   // Call hooks/dcc/chat-message hook functions
-  cnx->bot->botInterp->RunHooks (Hook::DCC_CHAT_MESSAGE, 
+  cnx->get_bot()->botInterp->RunHooks (Hook::DCC_CHAT_MESSAGE, 
 				 from->getAddress () + " " + line,
 				 scm_list_n (Utils::
 					     string2SCM (from->getAddress ()),
 					     Utils::string2SCM (line),
 					     SCM_UNDEFINED));
 #endif
-  Parser::parseMessage(cnx->bot->serverConnection, from, cnx->bot->nickName,
+  Parser::parseMessage(cnx->get_bot()->serverConnection, 
+		       from, cnx->get_bot()->nickName,
                        line);
   delete from;
 }

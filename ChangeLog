@@ -1,7 +1,61 @@
+2004-01-28  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* ChangeLog: Updated copyright notice
+
+2004-01-09  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Interp.C (interp_init_helper): Register
+	bot:change-command-level
+
+	* source/ScriptCommands.C (ChangeCommandLevel): Added
+	ChangeCommandLevel to change the level a user needs to be to run a
+	command
+
+	* source/ScriptCommands.H: Added ChangeCommandLevel
+
+2003-10-12  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/String.H: Changed #define STRING_H to BSTRING_H
+
+2003-08-04  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* scripts/bobot-utils.scm (bot:sent-to-me?): New procedure, used
+	to see if a message was sent to the bot (this is better than
+	bot:match-to-me because the hook isn't invalidated when the bot's
+	nickname changes)
+
+	* source/DCCConnection.H: Added `nuh' back and added an
+	accessor (get_nuh)
+	Added setter `set_autoRemove(bool)'
+
+	* source/DCCConnection.H: Removed all friends
+	Added accessors (get_bot, get_lastSpoken, get_autoRemove; get_bot
+	reveals the pointer to the bot [PRIVATE POINTER] which probably
+	isn't so nice, but there isn't much to be done about it with the
+	current design of the bot)
+
+	* source/DCCChatConnection.H: Removed all friends
+
+	* source/DCCConnection.H: DCCConnection is now a pure virtual
+	class with the subclass DCCChatConnection
+
+2003-07-29  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Socket.C (connect): log errors to the bot log instead of
+	printing to stderr
+
+2003-07-23  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Parser.C (parseMessage): use the find method of std::map
+	to find the command to call instead of [] and then extract the
+	pointer to the userFunction from that if it exists. This appears
+	to fix the crash when one uses an undefined command followed by
+	any defined command.
+
 2003-04-09  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/Interp.C (interp_init_helper): Bind bot:setfloodrate to
-	ScriptCmmands::SetFloodRate
+	ScriptCommands::SetFloodRate
 
 	* source/ScriptCommands.C (SetFloodRate): New Method: SetFloodRate
 
@@ -362,6 +416,6 @@
 	* source/Queue.C: Didn't notice iostream.h here! Fixed
 
 
-Copyright 2002 Clinton Ebadi
+Copyright 2002,2003,2004 Clinton Ebadi
 Copying and distribution of this file, with or without modification, are
 permitted provided the copyright notice and this notice are preserved.

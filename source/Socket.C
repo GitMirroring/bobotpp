@@ -17,6 +17,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307, USA.
 
 #include "Socket.H"
+#include "Bot.H"
 #include <string>
 
 #include <sys/types.h>
@@ -192,8 +193,8 @@ Socket::connect()
   addr.sin_port = htons(remotePort);
   if (::connect(fd->fd, (struct sockaddr *)&addr, sizeof(addr)) < 0)
     {
-      // I'd rather log this to the log file
-      std::cerr << strerror (errno) << std::endl;
+      //      Bot::logLine (String("Socket Error: ") 
+      //		    + strerror (errno) + String("\n"));
       return false;
     }
   

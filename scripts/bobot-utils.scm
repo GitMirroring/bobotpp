@@ -84,6 +84,10 @@
   (string-append (bot:match-not-channel (bot:getnickname))
 		 "[[:space:][:graph:]]*" regex))
 
+(define-public (bot:sent-to-me? message)
+  (let ((to-me (make-regexp (bot:match-to-me ""))))
+    (if (regexp-exec to-me message) #t #f)))
+
 ;;;; string-utils
 (define-public str-app string-append) ; shorter
 

@@ -1,6 +1,6 @@
 // Bot.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2003 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -28,6 +28,7 @@
 
 #include "Bot.H"
 #include "DCCConnection.H"
+#include "DCCChatConnection.H"
 #include "StringTokenizer.H"
 #include "ServerConnection.H"
 #include "Utils.H"
@@ -523,10 +524,15 @@ Bot::connect(int serverNumber)
 }
 
 void
-Bot::addDCC(Person * from, unsigned long address, int port)
+Bot::addDCC(Person * from, unsigned long address, int port, int type)
 {
-  DCCConnection * d = new DCCConnection(this, from->getAddress (),
-                                        address, port);
+  DCCConnection *d = 0;
+
+  if (type == CHAT)
+    d = new DCCChatConnection(this, from->getAddress (),
+			      address, port);
+  else
+    return;
 
   if (!d->connect())
     {

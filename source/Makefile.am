@@ -7,6 +7,7 @@ bobotpp_SOURCES = BanEntry.C \
 	ChannelList.C \
 	Commands.C \
 	Connection.C \
+	DCCChatConnection.C \
 	DCCConnection.C \
 	DCCManager.H \
 	DCCManager.C \
@@ -41,6 +42,7 @@ bobotpp_SOURCES = BanEntry.C \
 	ChannelList.H \
 	Commands.H \
 	Connection.H \
+	DCCChatConnection.H \
 	DCCConnection.H \
 	DCCParser.H \
 	DCCPerson.H \

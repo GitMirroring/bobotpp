@@ -35,7 +35,7 @@ public:
   static SCM AddServer(SCM, SCM);
   static SCM AddShit(SCM, SCM, SCM, SCM, SCM);
   static SCM Ban(SCM, SCM);
-  static SCM ChangeLevel(SCM, SCM, SCM);
+  static SCM ChangeCommandLevel(SCM, SCM);
   static SCM Cycle(SCM);
   static SCM Deban(SCM, SCM);
   static SCM DelServer(SCM);

@@ -24,7 +24,7 @@ Texts.
 @author Clinton Ebadi
 
 @page
-@c @vskip O plus 1filll
+@vskip O plus 1filll
 Copyright @copyright{} 2002 Clinton Ebadi
 
 Permission is granted to copy, distribute and/or modify this document

@@ -650,6 +650,17 @@ Commands::Server(Bot *bot, int number)
 }
 
 Message
+Commands::SetFloodRate(Bot *bot, unsigned int num_messages)
+{
+  if (num_messages > 0)
+    {
+      bot->MAX_MESSAGES = num_messages;
+      return Ok;
+    }
+  return InvalidParameters;
+}
+
+Message
 Commands::SetVersion(Bot *bot, String str)
 {
   if (str.length() == 0)

@@ -61,6 +61,7 @@ public:
   static Message Say(Bot *, String, String);
   static Message Server(Bot *, int);
   static Message SetVersion(Bot *, String);
+  static Message SetFloodRate(Bot*, unsigned int);
   static Message TBan(Bot *, String, String, int);
   static Message TKBan(Bot *, String, String, int, String);
   static Message Topic(Bot *, String, String);

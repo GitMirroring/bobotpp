@@ -1,3 +1,23 @@
+2003-04-09  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Interp.C (interp_init_helper): Bind bot:setfloodrate to
+	ScriptCmmands::SetFloodRate
+
+	* source/ScriptCommands.C (SetFloodRate): New Method: SetFloodRate
+
+	* source/Bot.C (init_user_functions): Make SETFLOODRATE available
+	to bot master
+
+	* source/Bot.H: Made MAX_MESSAGES writeable
+
+	* source/UserCommands.H: New method: SetFloodRate
+
+	* source/Commands.H: New method: SetFloodRate
+
+2003-04-03  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* configure.ac: Merged all AC_OUTPUTs at the end
+
 2003-04-02  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* scripts/bobot-utils.scm: Make exported symbols from

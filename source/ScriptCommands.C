@@ -376,6 +376,15 @@ ScriptCommands::Server(SCM number)
 }
 
 SCM
+ScriptCommands::SetFloodRate(SCM rate)
+{
+  VERIFY_NUMBER(rate);
+  Message m = Commands::SetFloodRate(Interp::bot, scm_num2uint 
+				     (rate, 0, "SetFloodRate"));
+  return scm_long2num(m.getCode());
+}
+
+SCM
 ScriptCommands::SetVersion(SCM version)
 {
   Message m = Commands::SetVersion(Interp::bot, Utils::scm2String(version));

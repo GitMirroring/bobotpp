@@ -76,6 +76,7 @@ public:
   static void Say(ServerConnection *, Person *, String, String);
   static void Server(ServerConnection *, Person *, String, String);
   static void ServerList(ServerConnection *, Person *, String, String);
+  static void SetFloodRate(ServerConnection *, Person *, String, String);
   static void SetVersion(ServerConnection *, Person *, String, String);
   static void ShitList(ServerConnection *, Person *, String, String);
   static void SpyList(ServerConnection *, Person *, String, String);

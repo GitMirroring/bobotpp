@@ -1,4 +1,4 @@
-This is bobot++.info, produced by makeinfo version 4.1 from
+This is bobot++.info, produced by makeinfo version 4.3 from
 bobot++.texinfo.
 
    This file documents Bobot++ by Clinton Ebadi and Etienne Bernard
@@ -68,7 +68,37 @@ File: bobot++.info,  Node: Configuration File Syntax,  Next: Configure File Plac
 Configuration File Syntax
 =========================
 
-   Not here yet.
+* Menu:
+
+* bot.conf::
+
+
+File: bobot++.info,  Node: bot.conf,  Prev: Configuration File Syntax,  Up: Configuration File Syntax
+
+bot.conf
+--------
+
+   bot.conf is the main configuration file for a Bobot++. The available
+configuration variables are listed below in the format "VARIABLE
+<default-value>: description"
+
+   * NICKNAME <Bobot>: The nickname of the bot (NICK is an alias for
+     NICKNAME)
+
+   * USERNAME <bobot>: The IRC username of the bot
+
+   * CMDCHAR <!>: The character that prefixes commands given to the bot
+     (COMMAND is an alias for CMDCHAR)
+
+   * IRCNAME <I'm a bobot++!>: The IRC name (or 'real name') of the bot
+     (REALNAME is an alias for IRCNAME)
+
+   * USERLIST <bot.users>: Name of the file where the userlist is stored
+
+   * SHITLIST <bot.shit>: Name of the file where the shitlist is stored
+
+   * LOGFILE <$LOGDIR/bot.log>:
+
 
 
 File: bobot++.info,  Node: Configure File Placement,  Prev: Configuration File Syntax,  Up: Configuration
@@ -524,21 +554,22 @@ Node: Top517
 Node: Introduction1246
 Node: Configuration1437
 Node: Configuration File Syntax1823
-Node: Configure File Placement2025
-Node: Using the Bot2499
-Node: User Levels2673
-Node: Scripting3677
-Node: Adding New Commands4585
-Node: Hooks5852
-Node: Creating a Hook6826
-Node: Hook Types7965
-Node: Scheme User Levels11439
-Node: Sending Messages12568
-Node: High Level Message Functions13179
-Node: Low Level Message Functions13393
-Node: Misc Scripting Stuff14146
-Node: Concept Index14565
-Node: Function Index14747
-Node: Variable Index15008
+Node: bot.conf2030
+Node: Configure File Placement2865
+Node: Using the Bot3339
+Node: User Levels3513
+Node: Scripting4517
+Node: Adding New Commands5425
+Node: Hooks6692
+Node: Creating a Hook7666
+Node: Hook Types8805
+Node: Scheme User Levels12279
+Node: Sending Messages13408
+Node: High Level Message Functions14019
+Node: Low Level Message Functions14233
+Node: Misc Scripting Stuff14986
+Node: Concept Index15405
+Node: Function Index15587
+Node: Variable Index15848
 
 End Tag Table

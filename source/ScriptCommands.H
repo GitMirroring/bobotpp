@@ -60,6 +60,7 @@ public:
   static SCM Reconnect(void);
   static SCM Say(SCM, SCM);
   static SCM Server(SCM); // ACK NAMING CLASH
+  static SCM SetFloodRate(SCM);
   static SCM SetVersion(SCM);
   static SCM TBan(SCM, SCM, SCM);
   static SCM TKBan(SCM, SCM, SCM, SCM);

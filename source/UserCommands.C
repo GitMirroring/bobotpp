@@ -28,6 +28,7 @@
 #include <arpa/inet.h>
 #include <netdb.h>
 #include <ctype.h>
+#include <cstdlib>
 #ifndef _X_OPEN_SOURCE
 #define _X_OPEN_SOURCE
 #endif
@@ -1165,6 +1166,18 @@ UserCommands::ServerList(ServerConnection *cnx, Person *from,
                      ")");
   }
   from->sendNotice("\002End of server list.\002");
+}
+
+
+void
+UserCommands::SetFloodRate(ServerConnection *cnx, Person *from,
+			   String channel, String rest)
+{
+  Message m = Commands::SetFloodRate (cnx->bot, std::atoi (rest));
+  if (m.getCode ())
+    from->sendNotice (m.getMessage ());
+  else
+    from->sendNotice ("Flood Rate set to:" + String(std::atol(rest)));
 }
 
 void

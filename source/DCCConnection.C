@@ -33,7 +33,7 @@ DCCConnection::DCCConnection(unsigned long address,
 
 DCCConnection::DCCConnection(Bot *b, String n, unsigned long address, 
 				     int port)
-  : Connection(address, port), bot(b),lastSpoken(time(0)), autoRemove(true)
+  : Connection(address, port), bot(b), nuh (n), lastSpoken(time(0)), autoRemove(true)
 { }
 
 // bool

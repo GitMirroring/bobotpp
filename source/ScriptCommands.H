@@ -78,6 +78,9 @@ public:
   static SCM AddTimer(SCM, SCM);
   static SCM DelTimer(SCM);
 
+  // DCC CHAT
+  static SCM sendDCCChatMessage (SCM, SCM);
+
   // Message sending
   static SCM sendCTCP(SCM, SCM, SCM);
   /*

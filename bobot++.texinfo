@@ -269,7 +269,7 @@ This hook is triggered when someone performs an action.
 @itemize @minus
 @item
 @var{from}: this is the address of the person that performed the
-action in the form @samp{@var{user} ! @var{nick} @@ @var{host}}
+action in the form @samp{@var{nick} ! @var{user} @@ @var{host}}
 (without the spaces). 
 @item
 @var{to}: This is the target of the action, which is either a channel
@@ -533,6 +533,38 @@ Description of the hook
 @end itemize
 @end itemize
 
+@item
+@vindex hooks/dcc/begin
+@code{hooks/dcc/begin}
+@itemize @minus
+@item
+This hook is triggered when a user begins a DCC CHAT with the bot. 
+@item
+@var{FROM}
+@itemize @minus
+@item
+@var{FROM}: This is the user's address in the form
+@samp{nick!user@@host}.
+@end itemize
+@end itemize
+
+@item
+@vindex hooks/dcc/message
+@code{hooks/dcc/message}
+@itemize @minus
+@item
+This hook is triggered when a user sends a message to the bot through
+a DCC CHAT
+@item
+@var{FROM} @var{MESSAGE}
+@itemize @minus
+@item
+@var{FROM}: This is the user's address in the form
+@samp{nick!user@@host}.
+@item
+@var{MESSAGE}: This is the message the user sent to the bot.
+@end itemize
+@end itemize
 @end itemize
 
 

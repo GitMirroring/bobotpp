@@ -29,6 +29,7 @@
 #include "ScriptCommands.H"
 #include "Interp.H"
 #include "DCCPerson.H"
+#include "DCCManager.H"
 #include <libguile.h>
 
 #define VERIFY_STRING(par) if (!SCM_STRINGP((par))) \
@@ -584,6 +585,15 @@ SCM
 ScriptCommands::DelTimer(SCM timer)
 {
   return SCM_BOOL (Interp::bot->botInterp->DelTimer(timer));
+}
+
+SCM
+ScriptCommands::sendDCCChatMessage (SCM to, SCM message)
+{
+
+  return SCM_BOOL (Interp::bot->dccConnections->sendMessage 
+		   (Utils::scm2String (to),
+		    Utils::scm2String (message)));
 }
 
 // Message sending

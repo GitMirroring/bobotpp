@@ -244,7 +244,7 @@ general format of a hook is:
 
         - FROM, TO, ACTION
              - FROM: this is the address of the person that performed
-               the action in the form `USER ! NICK @ HOST' (without the
+               the action in the form `NICK ! USER @ HOST' (without the
                spaces).
 
              - TO: This is the target of the action, which is either a
@@ -362,6 +362,23 @@ general format of a hook is:
         - # of args
              - `arg1': desc
 
+   * `hooks/dcc/begin'
+        - This hook is triggered when a user begins a DCC CHAT with the
+          bot.
+
+        - FROM
+             - FROM: This is the user's address in the form
+               `nick!user@host'.
+
+   * `hooks/dcc/message'
+        - This hook is triggered when a user sends a message to the bot
+          through a DCC CHAT
+
+        - FROM MESSAGE
+             - FROM: This is the user's address in the form
+               `nick!user@host'.
+
+             - MESSAGE: This is the message the user sent to the bot.
 
 
 File: bobot++.info,  Node: Scheme User Levels,  Next: Sending Messages,  Prev: Hooks,  Up: Scripting
@@ -476,6 +493,8 @@ Variable Index
 * hooks/action:                          Hook Types.
 * hooks/ctcp:                            Hook Types.
 * hooks/ctcp-reply:                      Hook Types.
+* hooks/dcc/begin:                       Hook Types.
+* hooks/dcc/message:                     Hook Types.
 * hooks/disconnect:                      Hook Types.
 * hooks/flood:                           Hook Types.
 * hooks/invite:                          Hook Types.
@@ -513,13 +532,13 @@ Node: Adding New Commands4585
 Node: Hooks5852
 Node: Creating a Hook6826
 Node: Hook Types7965
-Node: Scheme User Levels10905
-Node: Sending Messages12034
-Node: High Level Message Functions12631
-Node: Low Level Message Functions12845
-Node: Misc Scripting Stuff13598
-Node: Concept Index14017
-Node: Function Index14199
-Node: Variable Index14460
+Node: Scheme User Levels11439
+Node: Sending Messages12568
+Node: High Level Message Functions13165
+Node: Low Level Message Functions13379
+Node: Misc Scripting Stuff14132
+Node: Concept Index14551
+Node: Function Index14733
+Node: Variable Index14994
 
 End Tag Table

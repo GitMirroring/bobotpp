@@ -1,3 +1,12 @@
+2002-08-18  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo (Hook Types): Fixed a typo (I wrote
+	user!nick@host instead of the correct nick!user@host).
+
+	* source/Interp.C (Startup): Register bot:DCC-chat-send
+
+	* source/ScriptCommands.C (sendDCCChatMessage): Added method again
+
 2002-08-08  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/String.C (String): The std::string copy constructor now

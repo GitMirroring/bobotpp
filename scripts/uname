@@ -1,0 +1,9 @@
+(use-modules (ice-9 popen))
+
+(define (uname c)
+  (let* ((p (open-input-pipe "/bin/uname -a"))
+         (s (read-line p)))
+  (close-pipe p)
+  (bot-say c s)))
+
+(bot-addcommand "uname" uname #t 0 1)

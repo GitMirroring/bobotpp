@@ -1,0 +1,46 @@
+// BanEntry.H  -*- C++ -*-
+// Copyright (c) 1997, 1998 Etienne BERNARD
+// Copyright (C) 2002 Clinton Ebadi
+
+// This program is free software; you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation; either version 2 of the License, or
+// any later version.
+
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+
+// You should have received a copy of the GNU General Public License
+// along with this program; if not, write to the Free Software
+// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307, USA.
+
+#ifndef BANENTRY_H
+#define BANENTRY_H
+
+#include <ctime>
+
+#include "Mask.H"
+
+class Commands;
+class UserCommands;
+
+class BanEntry {
+  Mask banMask;
+  std::time_t expirationDate;
+  
+public:
+
+  BanEntry(String, std::time_t);
+  
+  std::time_t getExpirationDate() const;
+  void setExpirationDate(std::time_t);
+
+  String getMask();
+
+  friend class Commands;
+  friend class UserCommands;
+};
+
+#endif

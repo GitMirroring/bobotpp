@@ -1,0 +1,26 @@
+(define where
+  (list "en short" "en string" "en tongues" "en rollers"
+        "à poil" "en jpeg" "en gif" "en scooter" "à vélo"
+        "à mobylette" "en babouches" "en Twingo" "en kilt"
+        "en string" "en charentaises" "en bermuda"
+        "elle fait le poirier" "elle fait des quiches"
+        "elle mange du thon" "elle recompile son noyau"
+        "elle conduit une motocrottes" "elle se fait bouillir"
+	"elle vient te chercher"))
+
+(define how
+  (list "au prisu" "sur Vénus" "sur la Voie Lactée" "dans la cuisine"
+        "dans l'ascenseur" "chez Sabatier" "à NX" "au commissariat"
+        "au stade de France" "au Bât'ens" "à la Bourboule"
+        "à la foire du trône" "la tête en bas" "au monoprix"))
+
+(define (tamere w)
+  (string-append w
+   ", ta mère "
+   (list-ref where (bot-random (length where))) " "
+   (list-ref how (bot-random (length how)))))
+
+(define (bot-tamere c w)
+  (bot-say c (tamere w)))
+
+(bot-addcommand "tamere" bot-tamere #t 2 1)

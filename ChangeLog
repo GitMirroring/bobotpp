@@ -1,3 +1,10 @@
+2005-01-08  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* configure.ac: Add AC_LANG([C++]) so we can check for C++ libs
+	AC_CHECK_LIB ccgnu2 (CommonC++2)
+
+	* README: Updated README (reformatted, adding info, etc.)
+
 2005-01-07  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/BotConfig.C (set_option_value): call watcher list

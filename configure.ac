@@ -1,7 +1,8 @@
 dnl Process this file with autoconf to produce a configure script.
+
 AC_PRERQ(2.50)
-dnl AC_INIT(source/Makefile.in)
 AC_INIT([Bobot++], [2.1.5CVS], [clinton@unknownlamer.org], [bobotpp])
+AC_LANG([C++])
 AM_INIT_AUTOMAKE
 AM_CONFIG_HEADER(config.h)
 
@@ -59,6 +60,15 @@ dnl Checks for libraries.
 AC_CHECK_LIB(crypt, crypt, [LDFLAGS="-lcrypt $LDFLAGS]")
 AC_CHECK_LIB(socket, socket, [LDFLAGS="-lsocket $LDFLAGS]")
 AC_CHECK_LIB(nsl, connect, [LDFLAGS="-lnsl $LDFLAGS]")
+dnl CC++ is special (no function to check_lib on
+AC_CHECK_PROG(CCGNU_FOUND, [ccgnu2-config],
+			     [yes], [no])
+if test x$CCGNU_FOUND = "xyes";
+then 
+   LDFLAGS="$(ccgnu2-config --libs) $LDFLAGS"
+else
+   AC_MSG_ERROR([Please install CommonC++2 1.0 or greater])
+fi
 
 dnl Checks for header files.
 AC_HEADER_STDC

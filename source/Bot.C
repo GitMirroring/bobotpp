@@ -32,6 +32,7 @@
 #include "ServerConnection.H"
 #include "Utils.H"
 #include "UserCommands.H"
+#include "DCCManager.H"
 
 #define DEFAULT_NICKNAME "Bobot"
 #define DEFAULT_USERNAME "bobot"
@@ -93,6 +94,7 @@ Bot::Bot(String filename, bool debug_on)
   userList = new UserList(userListFileName);
   shitList = new ShitList(shitListFileName);
   todoList = new TodoList();
+  dccConnections = new DCCManager ();
 
   // Let's read the alias file
   std::ifstream initFile(initFileName);
@@ -142,13 +144,7 @@ Bot::~Bot()
     spyList.erase(spyList.begin());
     delete p;
   }
-  DCCConnection *d;
-  while (dccConnections.size() != 0) {
-    d = *dccConnections.begin();
-    dccConnections.erase(dccConnections.begin());
-    delete d;
-  }
-
+  delete dccConnections;
   destroy_user_functions ();
 
   wantedChannel *w;
@@ -298,6 +294,7 @@ Bot::run()
 
   while (!stop) {
     waitForInput();  // This is the main event loop
+    dccConnections->checkStale ();
     if (!serverConnection->queue->flush())
       nextServer();
   }
@@ -323,9 +320,10 @@ Bot::waitForInput()
   FD_SET(sock, &rd);
 #endif
 
-  for (std::list<DCCConnection *>::iterator it = dccConnections.begin();
-       it != dccConnections.end(); ++it) {
-    int s = (*it)->getFileDescriptor();
+  DCC_MAP* dccmap = dccConnections->MAP ();
+  for (DCC_MAP::iterator it = dccmap->begin ();
+       it != dccmap->end(); ++it) {
+    int s = it->second->DCC()->getFileDescriptor();
 #ifdef _HPUX_SOURCE
     rd |= s;
 #else
@@ -352,23 +350,25 @@ Bot::waitForInput()
       if (serverConnection->handleInput())
         nextServer();
 
-    std::list<DCCConnection *>::iterator it = dccConnections.begin();
-    std::list<DCCConnection *>::iterator it2;
+//     std::list<DCCConnection *>::iterator it = dccConnections.begin();
+//     std::list<DCCConnection *>::iterator it2;
 
-    while (it != dccConnections.end()) {
-      it2 = it;
-      ++it;
-#ifdef _HPUX_SOURCE
-      if (rd & (*it2)->getFileDescriptor()) {
-#else
-      if (FD_ISSET((*it2)->getFileDescriptor(), &rd)) {
-#endif
-        if ((*it2)->handleInput()) {
-          delete *it2;
-          dccConnections.erase(it2);
-        }
-      }
-    }
+//     while (it != dccConnections.end()) {
+//       it2 = it;
+//       ++it;
+// #ifdef _HPUX_SOURCE
+//       if (rd & (*it2)->getFileDescriptor()) {
+// #else
+//	 if (FD_ISSET((*it2)->getFileDescriptor(), &rd)) {
+// #endif
+//         if ((*it2)->handleInput()) {
+//           delete *it2;
+//           dccConnections.erase(it2);
+//         }
+//       }
+//     }
+//     }
+    dccConnections->checkInput (rd);
   }
 
   if (currentTime < std::time(NULL)) { // Actions that we do each second
@@ -414,17 +414,17 @@ Bot::waitForInput()
          serverConnection->queue->sendJoin((*it).first, (*it).second->key);
   }
 
-  std::list<DCCConnection *>::iterator it2;
+//   std::list<DCCConnection *>::iterator it2;
 
-  for (std::list<DCCConnection *>::iterator it = dccConnections.begin();
-       it != dccConnections.end(); ) {
-    it2 = it;
-    ++it;
-    if ((*it2)->autoRemove && currentTime >= (std::time_t)((*it2)->lastSpoken + Bot::DCC_DELAY)) {
-      delete *it2;
-      dccConnections.erase(it2);
-    }
-  }
+//   for (std::list<DCCConnection *>::iterator it = dccConnections.begin();
+//        it != dccConnections.end(); ) {
+//     it2 = it;
+//     ++it;
+//     if ((*it2)->autoRemove && currentTime >= (std::time_t)((*it2)->lastSpoken + Bot::DCC_DELAY)) {
+//       delete *it2;
+//       dccConnections.erase(it2);
+//     }
+//   }
 
   if (currentTime >= (std::time_t)(serverConnection->serverLastSpoken + Bot::PING_TIME) && !sentPing) {
     serverConnection->queue->sendPing("Testing connection");
@@ -531,7 +531,7 @@ Bot::addDCC(Person * from, unsigned long address, int port)
       return;
     }
   logLine ("DCC CHAT accepted from" + from->getAddress ());
-  dccConnections.push_back(d);
+  dccConnections->addConnection (d);
 }
 
 void

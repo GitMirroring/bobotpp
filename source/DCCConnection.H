@@ -46,6 +46,7 @@ public:
   friend class DCCPerson;
   friend class DCCParser;
   friend class UserCommands;
+  friend class DCCManager;
 };
 
 #endif

@@ -84,6 +84,8 @@ bobotpp_SOURCES = BanEntry.C \
 	Commands.C \
 	Connection.C \
 	DCCConnection.C \
+	DCCManager.H \
+	DCCManager.C \
 	DCCParser.C \
 	DCCPerson.C \
 	Interp.C \
@@ -157,15 +159,15 @@ PROGRAMS = $(bin_PROGRAMS)
 am_bobotpp_OBJECTS = BanEntry.$(OBJEXT) Bot.$(OBJEXT) \
 	BotInterp.$(OBJEXT) Channel.$(OBJEXT) ChannelList.$(OBJEXT) \
 	Commands.$(OBJEXT) Connection.$(OBJEXT) DCCConnection.$(OBJEXT) \
-	DCCParser.$(OBJEXT) DCCPerson.$(OBJEXT) Interp.$(OBJEXT) \
-	Main.$(OBJEXT) Mask.$(OBJEXT) Parser.$(OBJEXT) Person.$(OBJEXT) \
-	Queue.$(OBJEXT) ScriptCommands.$(OBJEXT) Server.$(OBJEXT) \
-	ServerConnection.$(OBJEXT) ServerList.$(OBJEXT) \
-	ServerQueue.$(OBJEXT) ServerQueueItem.$(OBJEXT) \
-	ShitEntry.$(OBJEXT) ShitList.$(OBJEXT) Socket.$(OBJEXT) \
-	String.$(OBJEXT) StringTokenizer.$(OBJEXT) TodoList.$(OBJEXT) \
-	User.$(OBJEXT) UserCommands.$(OBJEXT) UserList.$(OBJEXT) \
-	Utils.$(OBJEXT)
+	DCCManager.$(OBJEXT) DCCParser.$(OBJEXT) DCCPerson.$(OBJEXT) \
+	Interp.$(OBJEXT) Main.$(OBJEXT) Mask.$(OBJEXT) Parser.$(OBJEXT) \
+	Person.$(OBJEXT) Queue.$(OBJEXT) ScriptCommands.$(OBJEXT) \
+	Server.$(OBJEXT) ServerConnection.$(OBJEXT) \
+	ServerList.$(OBJEXT) ServerQueue.$(OBJEXT) \
+	ServerQueueItem.$(OBJEXT) ShitEntry.$(OBJEXT) \
+	ShitList.$(OBJEXT) Socket.$(OBJEXT) String.$(OBJEXT) \
+	StringTokenizer.$(OBJEXT) TodoList.$(OBJEXT) User.$(OBJEXT) \
+	UserCommands.$(OBJEXT) UserList.$(OBJEXT) Utils.$(OBJEXT)
 bobotpp_OBJECTS = $(am_bobotpp_OBJECTS)
 bobotpp_DEPENDENCIES =
 bobotpp_LDFLAGS =
@@ -180,12 +182,12 @@ depcomp = $(SHELL) $(top_srcdir)/depcomp
 @AMDEP_TRUE@	$(DEPDIR)/BotInterp.Po $(DEPDIR)/Channel.Po \
 @AMDEP_TRUE@	$(DEPDIR)/ChannelList.Po $(DEPDIR)/Commands.Po \
 @AMDEP_TRUE@	$(DEPDIR)/Connection.Po $(DEPDIR)/DCCConnection.Po \
-@AMDEP_TRUE@	$(DEPDIR)/DCCParser.Po $(DEPDIR)/DCCPerson.Po \
-@AMDEP_TRUE@	$(DEPDIR)/Interp.Po $(DEPDIR)/Main.Po \
-@AMDEP_TRUE@	$(DEPDIR)/Mask.Po $(DEPDIR)/Parser.Po \
-@AMDEP_TRUE@	$(DEPDIR)/Person.Po $(DEPDIR)/Queue.Po \
-@AMDEP_TRUE@	$(DEPDIR)/ScriptCommands.Po $(DEPDIR)/Server.Po \
-@AMDEP_TRUE@	$(DEPDIR)/ServerConnection.Po \
+@AMDEP_TRUE@	$(DEPDIR)/DCCManager.Po $(DEPDIR)/DCCParser.Po \
+@AMDEP_TRUE@	$(DEPDIR)/DCCPerson.Po $(DEPDIR)/Interp.Po \
+@AMDEP_TRUE@	$(DEPDIR)/Main.Po $(DEPDIR)/Mask.Po \
+@AMDEP_TRUE@	$(DEPDIR)/Parser.Po $(DEPDIR)/Person.Po \
+@AMDEP_TRUE@	$(DEPDIR)/Queue.Po $(DEPDIR)/ScriptCommands.Po \
+@AMDEP_TRUE@	$(DEPDIR)/Server.Po $(DEPDIR)/ServerConnection.Po \
 @AMDEP_TRUE@	$(DEPDIR)/ServerList.Po $(DEPDIR)/ServerQueue.Po \
 @AMDEP_TRUE@	$(DEPDIR)/ServerQueueItem.Po $(DEPDIR)/ShitEntry.Po \
 @AMDEP_TRUE@	$(DEPDIR)/ShitList.Po $(DEPDIR)/Socket.Po \
@@ -260,6 +262,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/Commands.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/Connection.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/DCCConnection.Po@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/DCCManager.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/DCCParser.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/DCCPerson.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/Interp.Po@am__quote@

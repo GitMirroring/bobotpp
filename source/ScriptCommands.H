@@ -102,7 +102,6 @@ public:
   SCM sendWho(SCM);
   SCM sendWhois(SCM);
   */
-
 };
 
 #endif

@@ -16,16 +16,29 @@
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307, USA.
 
+#ifdef HAVE_CONFIG_H
+#include "config.h"
+#endif
+
 #include "DCCParser.H"
 #include "DCCPerson.H"
-#include "Macros.H"
 #include "Parser.H"
-#include "Bot.H"
+#include "BotInterp.H"
+#include "Utils.H"
 
 void
 DCCParser::parseLine(DCCConnection *cnx, String line)
 {
   Person * from = new DCCPerson(cnx);
+#ifdef USESCRIPTS
+  // Call hooks/dcc/chat-message hook functions
+  cnx->bot->botInterp->RunHooks (Hook::DCC_CHAT_MESSAGE, 
+				 from->getAddress () + " " + line,
+				 scm_list_n (Utils::
+					     string2SCM (from->getAddress ()),
+					     Utils::string2SCM (line),
+					     SCM_UNDEFINED));
+#endif
   Parser::parseMessage(cnx->bot->serverConnection, from, cnx->bot->nickName,
                        line);
   delete from;

@@ -53,6 +53,7 @@ class Channel;
 class DCCConnection;
 class Parser;
 class DCCParser;
+class DCCManager;
 class ServerConnection;
 class Commands;
 class UserCommands;
@@ -99,7 +100,7 @@ public:
   std::time_t startTime, currentTime, lastNickNameChange, lastChannelJoin;
 
   ServerConnection * serverConnection;
-  std::list<DCCConnection *> dccConnections;
+  DCCManager* dccConnections;
 
   std::map<unsigned long, String, std::less<unsigned long> > userhostMap;
   unsigned long sentUserhostID;

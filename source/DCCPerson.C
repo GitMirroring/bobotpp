@@ -43,3 +43,9 @@ DCCPerson::keepAlive()
 {
   dcc->autoRemove = false;
 }
+
+bool
+DCCPerson::handleInput ()
+{
+  return dcc->handleInput ();
+}

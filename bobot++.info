@@ -177,17 +177,17 @@ Hooks
 =====
 
    Hooks are a powerful feature of Bobot++. Hooks are a hybrid of ircII
-hooks and tiny fugue (a MUD bot) hooks. The basic idea of a hook if
-that you match a text against regular expression and call a function if
-text in a message matches that regex. The different types of hooks
-provided by Bobot++ correspond to the different classes of messages
-that Bobot++ can recieve. A Hook also has several properties, including
-its priority and whether or not it is a fallthrough hook. Higher
-priority hooks are executed before lower priority hooks and fallthrough
-hooks are executed before non-fallthrough hooks of the same priority. A
-fallthrough hook can match and processing of hooks will continue; as
-soon as the first non-fallthrough hooks matches processing of hooks
-stops.
+and tiny fugue (a MUD bot) hooks with a little bit of extra stuff added
+in. The basic idea of a hook if that you match a text against regular
+expression and call a function if text in a message matches that regex.
+The different types of hooks provided by Bobot++ correspond to the
+different classes of messages that Bobot++ can recieve. A Hook also has
+several properties, including its priority and whether or not it is a
+fallthrough hook. Higher priority hooks are executed before lower
+priority hooks and fallthrough hooks are executed before
+non-fallthrough hooks of the same priority. A fallthrough hook can
+match and processing of hooks will continue; as soon as the first
+non-fallthrough hooks matches processing of hooks stops.
 
 * Menu:
 
@@ -511,15 +511,15 @@ Node: User Levels2673
 Node: Scripting3677
 Node: Adding New Commands4585
 Node: Hooks5852
-Node: Creating a Hook6790
-Node: Hook Types7929
-Node: Scheme User Levels10869
-Node: Sending Messages11998
-Node: High Level Message Functions12595
-Node: Low Level Message Functions12809
-Node: Misc Scripting Stuff13562
-Node: Concept Index13981
-Node: Function Index14163
-Node: Variable Index14424
+Node: Creating a Hook6826
+Node: Hook Types7965
+Node: Scheme User Levels10905
+Node: Sending Messages12034
+Node: High Level Message Functions12631
+Node: Low Level Message Functions12845
+Node: Misc Scripting Stuff13598
+Node: Concept Index14017
+Node: Function Index14199
+Node: Variable Index14460
 
 End Tag Table

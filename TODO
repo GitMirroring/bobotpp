@@ -9,21 +9,19 @@ General:
    changed the log file doesn't change after the Bot is started).
 
 Scripting:
-* Make bot:random use the Guile RNG instead of C RNG (better?)
-   - definition would be (define (bot:random) (random BIG_NUMBER))
-   - Just use max-fixnum from the test scripts for BIG_NUMBER
 * Add commands to delete a hook
-   - return an iterator to the hook and let the user kill it?
+   - return an iterator to the Hook
    - this would require a new SMOB to be created
+   - Scheme could pass Hook objects around and do nifty things
 * Add Scheme utils function to convert "normal" dates into time since
    1970.
 * Finish adding commands to Scheme for sending messages
    (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
-* Make it possible to use Scheme functions in the Parser itself
+* Finish adding hooks/send hooks
 
 Networking:
-* Add hooks for DCC CHAT?
+* Add functions to talk to DCC chatters
 * Add a networked interface to guile repl
    - Admins only
    - Telnet
@@ -32,10 +30,12 @@ Networking:
    - MUST HAVE PASSWORD
 * Make connecting to irc.oftc.net work...I wonder if their ircd is
    broken
-* DCC FILE support
+* DCC FILE support (this can be done as a script)
 
 Documentation:
 * Work on Texinfo manual (especially scripting section)
 
 Other (post 2.2 release):
 * Remove gh_* when Guile 1.8 is released
+* Make it possible to use Scheme functions in the Parser itself
+* Complete rewrite ;-)

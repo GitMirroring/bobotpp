@@ -30,10 +30,12 @@ public:
 
   Person * copy();
 
-  String getNick() const;
-  String getAddress() const;
+  //  String getNick() const;
+  //  String getAddress() const;
 
   void keepAlive();
+  bool handleInput ();
+  const DCCConnection* DCC () const { return dcc; };
 
   void sendNotice(String);
 };

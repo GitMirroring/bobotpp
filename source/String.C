@@ -39,9 +39,13 @@ String::String(const char *s)
 String::String(const std::string & s)
 {
   p = new srep;
-  len = s.length ();
+  // We do this instead of just s.length () because there might be a
+  // \0 in the string before the end (e.g. this is a message from the
+  // Socket's buffer).
+  const char* temp_str = s.c_str ();
+  len = strlen (temp_str);
   p->s = new char[len + 1];
-  std::strcpy (p->s, s.c_str ());
+  std::strcpy (p->s, temp_str);
 }
 
 String::String(const String & s)

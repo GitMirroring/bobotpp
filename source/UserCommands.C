@@ -42,6 +42,7 @@
 #include "Commands.H"
 #include "UserCommands.H"
 #include "DCCConnection.H"
+#include "DCCManager.H"
 #include "Parser.H"
 #include "Macros.H"
 #include "StringTokenizer.H"
@@ -404,13 +405,13 @@ UserCommands::DCCList(ServerConnection *cnx, Person *from,
   from->sendNotice("\002DCClist:\002");
   from->sendNotice("\002Hostname                         Last used\002");
 
-  for (std::list<DCCConnection *>::iterator it =
-         cnx->bot->dccConnections.begin();
-       it != cnx->bot->dccConnections.end();
+  for (DCC_MAP::iterator it =
+         cnx->bot->dccConnections->MAP()->begin ();
+	 it != cnx->bot->dccConnections->MAP()->end();
        ++it) {
-    from->sendNotice((*it)->nuh.pad(32) + " " +
+    from->sendNotice(String(it->second->DCC()->nuh).pad(32) + " " +
                      String((long)(current_time -
-                                   (*it)->lastSpoken)));
+                                   it->second->DCC()->lastSpoken)));
   }
 
   from->sendNotice("\002End of dcclist.\002");

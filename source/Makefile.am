@@ -8,6 +8,8 @@ bobotpp_SOURCES = BanEntry.C \
 	Commands.C \
 	Connection.C \
 	DCCConnection.C \
+	DCCManager.H \
+	DCCManager.C \
 	DCCParser.C \
 	DCCPerson.C \
 	Interp.C \

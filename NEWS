@@ -27,6 +27,7 @@ Version 2.1.2: Llama
 - New procedure: (bot:use-module INTERFACE-SPEC) is the same as
   bot:load-module except it will make the exported bindings from
   INTERFACE-SPEC available in the current-module.
+- Updated example bot and new example scripts included with the bot.
 
 Version 2.1.1: foom
 

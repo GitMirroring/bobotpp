@@ -99,9 +99,25 @@ namespace
       : lst (l) 
     {}
 
-    void operator()(BotConfig::t_value val)
+    void operator() (BotConfig::t_value val)
     {
       lst->push_back (val);
+    }
+  };
+  
+  struct run_fun_
+  {
+    std::string key;
+    BotConfig::t_value_list& vals;
+    bool appended;
+    
+    run_fun_ (std::string k, BotConfig::t_value_list& vl, bool a)
+      : key (k), vals (vl), appended (a) 
+    {}
+
+    void operator() (BotConfig::t_watcher w)
+    {
+      w (key, vals, appended);
     }
   };
 }
@@ -110,6 +126,7 @@ void BotConfig::set_option_value (std::string key, t_value_list values,
 				  bool append)
 {
   t_options_db::iterator cf_iter = options_db.find (key);
+
   if (cf_iter != options_db.end ())
     {
       if (append)
@@ -118,9 +135,12 @@ void BotConfig::set_option_value (std::string key, t_value_list values,
 	  std::for_each (values.begin (), values.end (),
 			 push_back_ (&cf_iter->second.first));
 	}
-	  else
-	    cf_iter->second.first = values;
+      else
+	cf_iter->second.first = values;
     }
-}
 
-      
+  // Call Watchers
+  std::for_each (cf_iter->second.second.begin (),
+		 cf_iter->second.second.end (),
+		 run_fun_ (key, values, append));
+}

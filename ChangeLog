@@ -1,3 +1,8 @@
+2005-01-07  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/BotConfig.C (set_option_value): call watcher list
+	(run_fun_): Added to support watcher list calling
+
 2005-01-06  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/BotConfig.C (set_option_value): Fuck you STL

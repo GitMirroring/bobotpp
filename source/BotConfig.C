@@ -61,6 +61,13 @@ BotConfig::read_config ()
       StringTokenizer params (Utils::trim_str (st.next_token('=')));
 
       set_option_value (command, params.rest (), true);
+      std::cerr << "done.\n";
+
+      for (t_options_db::const_iterator cit = options_db.begin (); 
+	   cit != options_db.end ();
+	   ++cit)
+	std::cerr << "options_db[" << command << "] = " << options_db[command].first.front ()
+		  << std::endl;
     
     }
   return true;
@@ -113,8 +120,7 @@ namespace
     
     run_fun_ (std::string k, BotConfig::t_value_list& vl, bool a)
       : key (k), vals (vl), appended (a) 
-    {}
-
+    { }
     void operator() (BotConfig::t_watcher w)
     {
       w (key, vals, appended);
@@ -126,8 +132,9 @@ void
 BotConfig::set_option_value (std::string key, t_value_list values, 
 				  bool append)
 {
-  t_options_db::iterator cf_iter = options_db.find (key);
   key = Utils::to_upper (key); // keys are case insensitive
+  t_options_db::iterator cf_iter = options_db.find (key);
+  
 
   if (cf_iter != options_db.end ())
     {
@@ -139,14 +146,14 @@ BotConfig::set_option_value (std::string key, t_value_list values,
 	}
       else
 	cf_iter->second.first = values;
+
+      // call watchers
+      std::for_each (cf_iter->second.second.begin (),
+		     cf_iter->second.second.end (),
+		     run_fun_ (key, values, append));
     }
   else
     options_db[key] = t_option_values (values, t_watcher_list ());
-
-  // Call Watchers
-  std::for_each (cf_iter->second.second.begin (),
-		 cf_iter->second.second.end (),
-		 run_fun_ (key, values, append));
 }
 
 void

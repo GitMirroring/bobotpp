@@ -4,7 +4,7 @@ Done:
 * Abstract DCC support so that DCC FILE may be easily implemented
 
 2.2:
-* Utils::isValidNickName should have a configurable max nick length
+* Utils::valid_nickname_p should have a configurable max nick length
    (now that most networks allow for longer than nine character
    nicks). This is dependant upon the new configuration system
 * Finish adding commands to Scheme for sending messages
@@ -12,7 +12,7 @@ Done:
 * Add util functions for doing stuff like quoting CTCP messages
 * Finish adding hooks/send hooks
 * Write Texinfo manual
-* Configuration Database
+* More Generic Configuration Database
 * Improve the help system
 * DCC FILE support (sending and recieving)
 * XDCC file server script (requires DCC FILE support)
@@ -40,29 +40,21 @@ Scripting:
 
 Networking:
 * Add a networked interface to guile repl
-   - This can be done as a script, but requires non-coop threads
-     support to be done easily
+   - This can (should) be done as a script, but requires non-coop threads
+     support to be done easily (and thus requires Guile 1.8)
    - Admins only
    - Telnet
    - Store authorized users and passwords in bot.telnet file
    - Bot master can add new telnet users
    - MUST HAVE PASSWORD
-   - Maybe use SSL?
 
 Definitely 3.0:
 * Remove gh_* when Guile 1.8 is released
 * Make it possible to use Scheme functions in the Parser itself
 * Replace large select-loop in Bot::waitForInput with multithreaded
-   CC++ sockets (this will require locking around everything Guile
-   related). UPDATE[2002-11-02]: Guile CVS now has coop threads built
-   on top of pthreads, which I could probably use when 1.8 nears
-   release.
-   UPDATE[2002-12-22]: Guile CVS now has support for full pthreads, no
-   more coop stuff. After 1.8 is released threads will probably be
-   used.
    - To clarify: There will be one thread for DCCs and another thread
-   for the current irc server connection, each with its own select
-   loop. There may also be a thread for the network repls if I
-   implement those.
+      for the current irc server connection, each with its own select
+      loop. There may also be a thread for the network repls if I
+      implement those.
 * New config values in config db should be added before old values
    (this is faster but breaks the way server lists work in 2.x)

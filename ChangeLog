@@ -1,5 +1,13 @@
 2005-01-12  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/BotConfig.C (set_option_value): Put watcher calling
+	inside of if (cf_iter != end()) to fix a segfault (if the cf_iter
+	= end then there are no watchers since this is a new value and
+	references cf_iter->second segfaults)
+
+	* source/Utils.C (trim_str): Fixed bug (last non-space character
+	was being cut off)
+
 	* source/BotConfig.C (read_config): Made to use set_option_value
 	instead of manipulating options_db directly
 

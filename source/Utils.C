@@ -289,7 +289,7 @@ Utils::to_upper (std::string s)
 std::string
 Utils::trim_str (std::string s)
 {
-  int i = 0, j = s.length () - 1;
+  int i = 0, j = s.length ();
 
   while (i < j && std::isspace (s[i]))
     i++;

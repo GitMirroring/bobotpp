@@ -98,7 +98,7 @@
 ;;; Returns the CTCP quoted message
 ;;; Input _MUST NOT_ contain the trailing \r\n
 ;;; (it is added by the message sending code)
-(define-public (ctcp-quote message)
+(define-public (bot:ctcp-quote message)
   ;; TODO: Not very efficient, it may be worth reimplementing
   (let ((ls (string->list message)))
      (string-concatenate

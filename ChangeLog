@@ -1,6 +1,7 @@
 2004-06-12  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* scripts/bobot-utils.scm (ctcp-quote): Implemented ctcp-quote
+	(bot:ctcp-quote): Renamed ctcp-quote to bot:ctcp-quite (whoops)
 
 2004-05-28  Clinton Ebadi  <clinton@unknownlamer.org>
 

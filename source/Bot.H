@@ -67,16 +67,10 @@ public:
   String localIP;
   char commandChar;
 
-  String configFileName;
   String userListFileName;
   String shitListFileName;
-  String logFileName;
   String helpFileName;
   String initFileName;
-#ifdef USESCRIPTS
-  String scriptLogFileName;
-  String autoexecFileName;
-#endif
 
   std::ofstream logFile;
 
@@ -117,6 +111,15 @@ public:
   static const std::time_t PING_TIME = 90;
   static const std::time_t TIMEOUT = 120;
 
+private:
+  String logFileName;
+  String logs_dir;
+  String configFileName;
+#ifdef USESCRIPTS
+  String scriptLogFileName;
+  String autoexecFileName;
+#endif
+
 public:
 
   Bot(String, bool=false);
@@ -130,6 +133,7 @@ public:
   void readConfig();
 
   void reconnect();
+
 
   friend class Parser;
   friend class DCCParser;

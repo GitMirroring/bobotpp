@@ -37,7 +37,6 @@ class Socket {
 
   int begin, end;
 
-  char buf[1024];
 
 public:
   Socket();

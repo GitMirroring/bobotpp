@@ -27,6 +27,7 @@ General:
 * Audit code and see what data in classes should be made private and
    have getters/setters added (e.g. logFileName in Bot--if this is
    changed the log file doesn't change after the Bot is started).
+* Fix logging stuff
 
 Networking:
 * Add a networked interface to guile repl
@@ -35,8 +36,12 @@ Networking:
    - Access to repl will require use to authenticate
    - Allow the load & reloading of scripts w/o restarting bot
    - Allow server to be disabled at run because of security...
-* Enable DCC support (I have to find docs on DCC first!)
+* Enable DCC support (maybe not, you can always intercept CTCP from
+   Scheme)
 * Add Channel logging (log full text of channel if enabled)
+   - maybe not, you can do this from Scheme (it would probably be
+     really slow though)
+* Make connecting to irc.oftc.net work...I wonder if their ircd is b0rked
 
 Config:
 * Change bot.conf syntax (just load it with guile)
@@ -60,10 +65,6 @@ Config:
 (server-set-name trollaxor.com "TrollBot")
 
   - Support per-server channels, logfiles, cmdchars, everything...
-* Move default config location to PREFIX/Bobot++/default/ and allow
-  users to specify a config folder under PREFIX/Bobot++ to use with
-   -c. E.g. To use PREFIX/Bobot++/foo/, call bobotpp -c foo. Keep -f
-   and -d.
 
 Documentation:
 - Texinfo manual (including scripting section)

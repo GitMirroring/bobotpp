@@ -3,9 +3,9 @@
 
 (require 'coerce)
 
-(define (bot-eval channel str)
-  (bot-say channel
+(define (bot:eval channel str)
+  (bot:say channel
 	   (coerce 
 	   (eval-string str) 'string)))
 
-(bot-addcommand "eval" bot-eval #t 2 4)
+(bot:addcommand "eval" bot:eval #t 2 4)

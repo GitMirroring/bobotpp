@@ -1,4 +1,5 @@
 // Socket.C  -*- C++ -*-
+// Copyright (C) 2002 Clinton Ebadi
 // Copyright (c) 1997, 1998 Etienne BERNARD
 
 // This program is free software; you can redistribute it and/or modify
@@ -246,25 +247,26 @@ Socket::readLine()
   int pos = 0, nb;
   char r;
   
-  do {
-    nb = ::read(fd->fd, &r, 1);
-    switch (nb) {
-    case 0:
-      return String("");
-    case -1:
-      if (errno != EINTR && errno != EAGAIN)
-        return String("");
-      sleep(1);
-    }
-
-    if (nb != -1)
-      buf[pos++] = r;
-  } while (r != '\n');
+  do 
+    {
+      nb = ::read(fd->fd, &r, 1);
+      switch (nb) {
+      case 0:
+	return String("");
+      case -1:
+	if (errno != EINTR && errno != EAGAIN)
+	  return String("");
+	sleep(1);
+      }
+      
+      if (nb != -1)
+	buf[pos++] = r;
+    } while (r != '\n');
   
-  if (pos > 1 && buf[pos-2] == '\r')
+if (pos > 1 && buf[pos-2] == '\r')
     buf[pos-2] = '\0';
   else
-    buf[pos-1] = '\0';
+  buf[pos-1] = '\0';
 
   return String(buf);
 }

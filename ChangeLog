@@ -1,3 +1,37 @@
+2002-07-11  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/ServerQueue.C (sendUser): Changed . . in USER command to
+	0 * (which is the Right Way to because <mode> must be a number...)
+
+	* source/Parser.C (init): New method of Parse. This initalizes the
+	functions map. functions replaces the old functions array, and
+	should yield better performance (since the functions array had to
+	be scanned for every incoming message)
+
+	* source/Parser.H: New member, functions (private)
+
+2002-07-10  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Interp.C (Startup): New symbols: bot:user-*
+	[none|user|trusted|friend|master] are defined in Scheme as the
+	different levels of the users. 
+	(Startup): All bot-* variables are now bot:*
+
+2002-07-09  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Bot.H: Made some variables private because they shouldn't
+	be changed at runtime
+
+	* source/Parser.C (parseCTCP): Reneabled DCC CHAT (I want to test
+	this out to see if it works and make it work)
+
+	* source/Bot.C (Bot::Bot): New var: logs_dir. Set to the log file
+	dir. 
+
+	* scripts/bobot-utils.scm: Fixed a typo (I forgot the / after
+	scripts in the user scripts dir) that made bobot++ not able to
+	load scripts from the user scripts dir
+
 2002-07-08  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/BotInterp.C (RunHooks): Changed iterators to

@@ -20,6 +20,14 @@ File: bobot++.info,  Node: Top,  Next: Introduction,  Prev: (dir),  Up: (dir)
 
    This document applies to version 2.1.0 of the program named Bobot++
 
+   Copyright 2002 Clinton Ebadi
+
+   Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.1 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with no Front-Cover Texts, and with no Back-Cover
+Texts.
+
 * Menu:
 
 * Introduction::
@@ -86,6 +94,221 @@ the Guile reference manual and
 <http://www.ccs.neu.edu/home/dorai/t-y-scheme/t-y-scheme.html> for a
 good tutorial on Scheme.
 
+   Note that in previous versions the scripting commands where in the
+form `bot-FUNCTION'. They are now in the form `bot:FUNCTION'. The old
+names are still available, but are deprecated and will be removed in
+Bobot++ 2.4. The command `perl -pi -e ``s/bot-/bot:/g'' YOUR-FILES'
+should be enough to convert your code to use the new functions.
+
+* Menu:
+
+* Adding New Commands::
+* Hooks::
+
+
+File: bobot++.info,  Node: Adding New Commands,  Next: Hooks,  Prev: Scripting,  Up: Scripting
+
+Adding New Commands
+===================
+
+   Not here yet.
+
+
+File: bobot++.info,  Node: Hooks,  Prev: Adding New Commands,  Up: Scripting
+
+Hooks
+=====
+
+   Hooks are a powerful feature of Bobot++. Hooks are a hybrid of ircII
+hooks and tiny fugue (a MUD bot) hooks. The basic idea of a hook if
+that you match a text against regular expression and call a function if
+text in a message matches that regex. The different types of hooks
+provided by Bobot++ correspond to the different classes of messages
+that Bobot++ can recieve. A Hook also has several properties, including
+its priority and whether or not it is a fallthrough hook. Higher
+priority hooks are executed before lower priority hooks and fallthrough
+hooks are executed before non-fallthrough hooks. A fallthrough hook can
+match and processing of hooks will continue; as soon as the first
+non-fallthrough hooks matches processing of hooks stops.
+
+* Menu:
+
+* Creating a Hook::
+* Hook Types::
+
+
+File: bobot++.info,  Node: Creating a Hook,  Next: Hook Types,  Prev: Hooks,  Up: Hooks
+
+Creating a Hook
+---------------
+
+   To add a new hook you use the function `bot:addhook'. `bot:addhook'
+is prototyped as `(bot:addhook type regex function pri fall)'. `type'
+specifies the type of hook (the types of hooks are listed in *Note Hook
+Types::). `regex' is a standard regular expression. If `regex' is
+matched, `function' will be called. `function' will take a different
+number of args depending on the hook type. `pri' specifies the priority
+of the hook-higher priority hooks are executed first. This argument is
+optional and defaults to `0'. `fall' is `#t' if the hook is a
+fallthrough hook and `#f' is the hook is not a fallthrough hook. This
+arg is also optional and default to `#t'.
+
+
+File: bobot++.info,  Node: Hook Types,  Prev: Creating a Hook,  Up: Hooks
+
+Hook Types
+----------
+
+   Here is a list of the various hooks are notes on each one. The
+general format of a hook is:
+
+   * `hooks/name' (this is the Scheme variable name of the hook)
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+             - `arg2': desc
+
+             - ...
+
+             - `argN': desc
+
+   That said, here is the list of available hooks:
+
+   * `hooks/action'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/nickname'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/signoff'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/ctcp'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/ctcp-reply'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/disconnect'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/flood'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/invite'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/join'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/kick'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/part'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/mode'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/message'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/notice'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/public'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/public-notice'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/raw'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/timer'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
+   * `hooks/topic'
+        - Description of the hook
+
+        - # of args
+             - `arg1': desc
+
+
 
 File: bobot++.info,  Node: Concept Index,  Next: Function Index,  Prev: Scripting,  Up: Top
 
@@ -111,13 +334,17 @@ Variable Index
 
 Tag Table:
 Node: Top517
-Node: Introduction905
-Node: Configuration1096
-Node: Configuration File Syntax1478
-Node: Configure File Placement1680
-Node: Scripting2154
-Node: Concept Index2607
-Node: Function Index2739
-Node: Variable Index2878
+Node: Introduction1228
+Node: Configuration1419
+Node: Configuration File Syntax1801
+Node: Configure File Placement2003
+Node: Scripting2477
+Node: Adding New Commands3316
+Node: Hooks3473
+Node: Creating a Hook4363
+Node: Hook Types5153
+Node: Concept Index7626
+Node: Function Index7758
+Node: Variable Index7897
 
 End Tag Table

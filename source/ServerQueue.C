@@ -203,7 +203,7 @@ ServerQueue::sendTopic(String channel, String topic)
 void
 ServerQueue::sendUser(String username, String ircname)
 {
-  addLine(String("USER ") + username + " . . :" + ircname,
+  addLine(String("USER ") + username + " 0 * :" + ircname,
           NICK_PRIORITY, NICK_PENALTY, ServerQueueItem::USER);
 }
 

@@ -18,13 +18,16 @@ Version 2.1.0: Hook!
   bobotpp --help for the full list of commands you may use and how to
   use them).
 - Scripts are now stored in ~/.bobotpp/scripts/ or
-  PREFIX/bobotpp/scripts (where PREFIX is /usr/local unless you
+  PREFIX/bobotpp/scripts/ (where PREFIX is /usr/local unless you
   changed it with the --prefix arg to configure). The new function
   bot-load will take a filename and load it from these dirs, returning
   #t if the file was loaded and #f if it wasn't. You can modify the
   search list by appending to %bot-loadpath.
 - bobot-utils.scm is now autoloaded, so you don't need to
   load it if you want to use its functions.
+- Logs are now in ~/.bobotpp/logs/
+- bot-* procedures in Scheme are now bot:*. The onl bot-* functions
+  are defined as aliases in bobot-utils.scm
 
 
 Version 2.0: Stable release / CVS merges

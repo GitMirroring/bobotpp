@@ -26,6 +26,9 @@
 #include <csignal>
 #include <cstdlib>
 #include <getopt.h>
+#include <dirent.h>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 #ifdef USESCRIPTS
 #include "Interp.H"
@@ -181,6 +184,13 @@ static void real_main(void* DONOTUSE, int argc, char **argv)
       exit(1);
     }
 
+  DIR * temp;
+  if (! (temp = opendir (String(getenv ("HOME")) + "/.bobotpp/logs")))
+    mkdir (String(getenv ("HOME")) + "/.bobotpp/logs",
+	   S_IRWXU);
+  else
+    closedir (temp);
+
   if (!cmd_directory.length ())
     {
       if (chdir(user_directory + user_subdir) < 0)
@@ -203,6 +213,9 @@ static void real_main(void* DONOTUSE, int argc, char **argv)
   //    "This is free software, and you are welcome to redistribute it\n"
   //    "under certain conditions; See the COPYING file for details.\n";
   print_version ();
+
+  // initialize the Parser
+  Parser::init ();
 
   if (!debug) {
     if (background)

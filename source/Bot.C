@@ -40,6 +40,7 @@
 #define DEFAULT_HELPFILENAME "bot.help"
 #define DEFAULT_SCRIPTLOGFILENAME "script.log"
 #define DEFAULT_LOGFILENAME "bot.log"
+#define DEFAULT_LOGDIR getenv ("HOME") + String("/.bobotpp/logs/")
 #define DEFAULT_INITFILENAME "bot.init"
 #ifdef USESCRIPTS
 #define DEFAULT_AUTOEXECFILENAME "bot.autoexec"
@@ -58,6 +59,7 @@ Bot::Bot(String filename, bool debug_on)
     userListFileName(DEFAULT_USERLISTFILENAME),
     shitListFileName(DEFAULT_SHITLISTFILENAME),
     logFileName(DEFAULT_LOGFILENAME),
+    logs_dir (DEFAULT_LOGDIR),
     helpFileName(DEFAULT_HELPFILENAME),
     initFileName(DEFAULT_INITFILENAME),
 #ifdef USESCRIPTS
@@ -88,10 +90,10 @@ Bot::Bot(String filename, bool debug_on)
   }
 
 #if HAVE_IOSBASE
-  logFile.open(logFileName, std::ios_base::out | std::ios_base::ate 
-	       | std::ios_base::app);
+  logFile.open(logs_dir + logFileName, std::ios_base::out | 
+	       std::ios_base::ate | std::ios_base::app);
 #else
- logFile.open(logFileName, ios::out | ios::ate 
+ logFile.open(logs_dir + logFileName, ios::out | ios::ate 
 	      | ios::app);
 #endif
   logLine("Starting log.");
@@ -153,7 +155,7 @@ Bot::Bot(String filename, bool debug_on)
 
   std::srand (std::time (0)); // srand for bot-random
 #ifdef USESCRIPTS
-  botInterp = new BotInterp(this, scriptLogFileName);
+  botInterp = new BotInterp(this, logs_dir + scriptLogFileName);
   botInterp->LoadScript(autoexecFileName);
 #endif
 }
@@ -273,7 +275,7 @@ Bot::readConfig()
       }
     }
     else if (command == "LOGFILE")
-      logFileName = parameters;
+	logFileName = parameters;
 #ifdef USESCRIPTS
     else if (command == "SCRIPTLOGFILE")
       scriptLogFileName = parameters;

@@ -572,7 +572,7 @@ SCM
 ScriptCommands::AddHook(SCM type, SCM regex, SCM function, SCM pri, SCM fall)
 {
   int priority = 0;
-  bool fallt = false; // does this hook fall through?
+  bool fallt = true; // does this hook fall through?
 
   if (!SCM_UNBNDP (pri))
     priority = scm_num2int (pri, SCM_ARG1, "ScriptCommands::AddHook");

@@ -30,44 +30,43 @@
 #include "Utils.H"
 #include "ShitList.H"
 
-struct {
-  char *name;
-  void (*function)(ServerConnection *, Person *, String);
-} functions[] =
+typedef void (*fptr)(ServerConnection *, Person *, String);
+std::map<std::string, fptr, std::less<std::string> > Parser::functions;
+
+void Parser::init ()
 {
-  { "001",     Parser::parse001     }, /* RPL_WELCOME */
-  { "302",     Parser::parse302     }, /* RPL_USERHOST */
-  { "311",     Parser::parse311     }, /* RPL_WHOISUSER */
-  { "315",     Parser::parse315     }, /* RPL_ENDOFWHO */
-  { "324",     Parser::parse324     }, /* RPL_CHANNELMODEIS */
-  { "332",     Parser::parse332     }, /* RPL_TOPIC */
-  { "352",     Parser::parse352     }, /* RPL_WHOREPLY */
-  { "353",     Parser::parse353     }, /* RPL_NAMESREPLY */
-  { "366",     Parser::parse366     }, /* RPL_ENDOFNAMES */
-  { "367",     Parser::parse367     }, /* RPL_BANLIST */
-  { "401",     Parser::parse401     }, /* ERR_NOSUCHNICK */
-  { "433",     Parser::parse433     }, /* ERR_NICKNAMEINUSE */
-  { "437",     Parser::parse433     }, /* ERR_UNAVAILRESOURCE */
-  { "471",     Parser::parse473     }, /* ERR_CHANNELISFULL */
-  { "473",     Parser::parse473     }, /* ERR_INVITEONLYCHAN */
-  { "474",     Parser::parse473     }, /* ERR_BANNEDFROMCHAN */
-  { "475",     Parser::parse473     }, /* ERR_BADCHANNELKEY */
-  { "ERROR",   Parser::parseError   },
-  { "INVITE",  Parser::parseInvite  },
-  { "JOIN",    Parser::parseJoin    },
-  { "KICK",    Parser::parseKick    },
-  { "MODE",    Parser::parseMode    },
-  { "NICK",    Parser::parseNick    },
-  { "NOTICE",  Parser::parseNotice  },
-  { "PART",    Parser::parsePart    },
-  { "PING",    Parser::parsePing    },
-  { "PONG",    Parser::parsePong    },
-  { "PRIVMSG", Parser::parsePrivmsg },
-  { "QUIT",    Parser::parseQuit    },
-  { "TOPIC",   Parser::parseTopic   },
-  { "",        Parser::parseError   },
-  { 0,         0                    }
-};
+  Parser::functions["001"] = Parser::parse001; /* RPL_WELCOME */
+  Parser::functions["302"] = Parser::parse302; /* RPL_USERHOST */
+  Parser::functions["311"] = Parser::parse311; /* RPL_WHOISUSER */
+  Parser::functions["315"] = Parser::parse315; /* RPL_ENDOFWHO */
+  Parser::functions["324"] = Parser::parse324; /* RPL_CHANNELMODEIS */
+  Parser::functions["332"] = Parser::parse332; /* RPL_TOPIC */
+  Parser::functions["352"] = Parser::parse352; /* RPL_WHOREPLY */
+  Parser::functions["353"] = Parser::parse353; /* RPL_NAMESREPLY */
+  Parser::functions["366"] = Parser::parse366; /* RPL_ENDOFNAMES */
+  Parser::functions["367"] = Parser::parse367; /* RPL_BANLIST */
+  Parser::functions["401"] = Parser::parse401; /* ERR_NOSUCHNICK */
+  Parser::functions["433"] = Parser::parse433; /* ERR_NICKNAMEINUSE */
+  Parser::functions["437"] = Parser::parse433; /* ERR_UNAVAILRESOURCE */
+  Parser::functions["471"] = Parser::parse473; /* ERR_CHANNELISFULL */
+  Parser::functions["473"] = Parser::parse473; /* ERR_INVITEONLYCHAN */
+  Parser::functions["474"] = Parser::parse473; /* ERR_BANNEDFROMCHAN */
+  Parser::functions["475"] = Parser::parse473; /* ERR_BADCHANNELKEY */
+  Parser::functions["ERROR"] = Parser::parseError;
+  Parser::functions["INVITE"] = Parser::parseInvite;
+  Parser::functions["JOIN"] = Parser::parseJoin;
+  Parser::functions["KICK"] = Parser::parseKick ;
+  Parser::functions["MODE"] = Parser::parseMode ;
+  Parser::functions["NICK"] = Parser::parseNick ;
+  Parser::functions["NOTICE"] = Parser::parseNotice;
+  Parser::functions["PART"] = Parser::parsePart;
+  Parser::functions["PING"] = Parser::parsePing;
+  Parser::functions["PONG"] = Parser::parsePong;
+  Parser::functions["PRIVMSG"] = Parser::parsePrivmsg;
+  Parser::functions["QUIT"] = Parser::parseQuit;
+  Parser::functions["TOPIC"] = Parser::parseTopic;
+  Parser::functions[""] = Parser::parseError;
+}
 
 
 void
@@ -91,11 +90,14 @@ Parser::parseLine(ServerConnection * cnx, String line)
   String command = st.nextToken();
   String rest = st.rest();
 
-  for (int i = 0; functions[i].name != 0; i++)
+  /*  for (int i = 0; functions[i].name != 0; i++)
     if (command == functions[i].name) {
       functions[i].function(cnx, from, rest);
       break;
     }
+  */
+  if (fptr temp_func = functions[command])
+    temp_func (cnx, from, rest);
 
   delete from;
 }
@@ -790,12 +792,12 @@ Parser::parseCTCP(ServerConnection *cnx,
     command = st2.nextToken().toUpper();
     if (command == "CHAT") {
       // FIXME: Re-activate and debug DCC
-//       st2.nextToken();
-//       unsigned long address =
-//         htonl(strtoul((const char *)st2.nextToken(), 0, 0));
-//       int port = atoi((const char *)st2.rest());
-//       if (port >= 1024 && Utils::getLevel(cnx->bot, from->getAddress()))
-//         cnx->bot->addDCC(from, address, port);
+      st2.nextToken();
+      unsigned long address =
+	ntohl (strtoul((const char *)st2.nextToken(), 0, 0));
+      int port = atoi((const char *)st2.nextToken ());
+      if (port >= 1024 && Utils::getLevel(cnx->bot, from->getAddress()))
+	cnx->bot->addDCC(from, address, port);
     }
   }
 #ifdef USESCRIPTS
@@ -991,8 +993,8 @@ Parser::parseScriptFunction(ServerConnection *cnx, String channel,
   wd.func = scmFunc;
   wd.args = args_list;
 
-  gh_catch(SCM_BOOL_T, (scm_catch_body_t) scm_apply_wrapper,
-           (void *)&wd, (scm_catch_handler_t) Interp::ErrorHandler,
+  gh_catch(SCM_BOOL_T, (scm_t_catch_body) scm_apply_wrapper,
+           (void *)&wd, (scm_t_catch_handler) Interp::ErrorHandler,
            0);
 }
 #endif

@@ -51,77 +51,18 @@ Interp::Startup()
 {
 //  scm_primitive_load_path(scm_makfrom0str("ice-9/boot-9.scm"));
 
-  scm_c_define ("bot-sys-scripts-dir", 
+  // Symbols
+  // bot:user-*
+  scm_c_define ("bot:user-none", scm_long2num (User::NONE));
+  scm_c_define ("bot:user-user", scm_long2num (User::USER));
+  scm_c_define ("bot:user-trusted", scm_long2num (User::TRUSTED_USER));
+  scm_c_define ("bot:user-friend", scm_long2num (User::FRIEND));
+  scm_c_define ("bot:user-master", scm_long2num (User::MASTER));
+  // sys-dir
+  scm_c_define ("bot:sys-scripts-dir", 
 		scm_makfrom0str (String(PREFIX) + 
 				 "/share/bobotpp/scripts/"));
-  scm_primitive_load 
-    (scm_makfrom0str (String(PREFIX) + 
-		      "/share/bobotpp/scripts/bobot-utils.scm"));
-
-  bot_new_procedure ("bot-action", (SCMFunc)ScriptCommands::Action, 2, 0, 0);
-  scm_c_define_gsubr ("bot-adduser", 5, 2, 0,
-		      (SCMFunc)ScriptCommands::AddUser);
-  bot_new_procedure ("bot-addserver", (SCMFunc)ScriptCommands::Action, 
-		     3, 4, 0);
-  scm_c_define_gsubr ("bot-addshit", 3, 2, 0, 
-		      (SCMFunc)ScriptCommands::AddShit);
-  bot_new_procedure ("bot-ban", (SCMFunc)ScriptCommands::Action, 2, 0, 0);
-  bot_new_procedure ("bot-cycle", (SCMFunc)ScriptCommands::Action, 1, 0, 0);
-  bot_new_procedure ("bot-deban", (SCMFunc)ScriptCommands::Deban, 2, 0, 0);
-  bot_new_procedure ("bot-delserver", (SCMFunc)ScriptCommands::DelServer, 
-		     1, 0, 0);
-  bot_new_procedure ("bot-deluser", (SCMFunc)ScriptCommands::DelUser, 2, 0, 0);
-  bot_new_procedure ("bot-delshit", (SCMFunc)ScriptCommands::DelShit, 2, 0, 0);
-  bot_new_procedure ("bot-deop", (SCMFunc)ScriptCommands::Deop, 2, 0, 0);
-  bot_new_procedure ("bot-die", (SCMFunc)ScriptCommands::Die, 1, 0, 0);
-  bot_new_procedure ("bot-do", (SCMFunc)ScriptCommands::Do, 1, 0, 0);
-  bot_new_procedure ("bot-invite", (SCMFunc)ScriptCommands::Invite, 2, 0, 0);
-  bot_new_procedure ("bot-join", (SCMFunc)ScriptCommands::Join, 1, 1, 0);
-  bot_new_procedure ("bot-keep", (SCMFunc)ScriptCommands::Keep, 2, 0, 0);
-  bot_new_procedure ("bot-kick", (SCMFunc)ScriptCommands::Kick, 2, 1, 0);
-  bot_new_procedure ("bot-kickban", (SCMFunc)ScriptCommands::KickBan, 2, 1, 0);
-  bot_new_procedure ("bot-lock", (SCMFunc)ScriptCommands::Lock, 1, 0, 0);
-  bot_new_procedure ("bot-logport", (SCMFunc)ScriptCommands::LogPort, 0, 0, 0);
-  bot_new_procedure ("bot-mode", (SCMFunc)ScriptCommands::Mode, 2, 0, 0);
-  bot_new_procedure ("bot-msg", (SCMFunc)ScriptCommands::Msg, 2, 0, 0);
-  bot_new_procedure ("bot-nextserver", (SCMFunc)ScriptCommands::NextServer, 
-		     0, 0, 0);
-  bot_new_procedure ("bot-nick", (SCMFunc)ScriptCommands::Nick, 1, 0, 0);
-  bot_new_procedure ("bot-op", (SCMFunc)ScriptCommands::Op, 2, 0, 0);
-  bot_new_procedure ("bot-part", (SCMFunc)ScriptCommands::Part, 1, 0, 0);
-  bot_new_procedure ("bot-reconnect", (SCMFunc)ScriptCommands::Reconnect, 
-		     0, 0, 0);
-  bot_new_procedure ("bot-say", (SCMFunc)ScriptCommands::Say, 2, 0, 0);
-  bot_new_procedure ("bot-server", (SCMFunc)ScriptCommands::Server, 1, 0, 0);
-  bot_new_procedure ("bot-setversion", (SCMFunc)ScriptCommands::SetVersion, 
-		     1, 0, 0);
-  bot_new_procedure ("bot-tban", (SCMFunc)ScriptCommands::TBan, 3, 0, 0);
-  bot_new_procedure ("bot-tkban", (SCMFunc)ScriptCommands::TKBan, 3, 1, 0);
-  bot_new_procedure ("bot-topic", (SCMFunc)ScriptCommands::Topic, 2, 0, 0);
-  bot_new_procedure ("bot-unlock", (SCMFunc)ScriptCommands::Unlock, 1, 0, 0);
-
-  bot_new_procedure ("bot-getnickname", (SCMFunc)ScriptCommands::getNickname, 
-		     0, 0, 0);
-  bot_new_procedure ("bot-getserver", (SCMFunc)ScriptCommands::getServer, 
-		     0, 0, 0);
-  bot_new_procedure ("bot-getserverlist", 
-		     (SCMFunc)ScriptCommands::getServerList, 0, 0, 0);
-  bot_new_procedure ("bot-flush", (SCMFunc)ScriptCommands::flushQueue, 
-		     0, 0, 0);
-  bot_new_procedure ("bot-flushport", (SCMFunc)ScriptCommands::flushPort, 
-		     0, 0, 0);
-  bot_new_procedure ("bot-random", (SCMFunc)ScriptCommands::random, 
-		     1, 0, 0);
-  bot_new_procedure ("bot-addcommand", (SCMFunc)ScriptCommands::addCommand, 
-		     5, 0, 0);
-  bot_new_procedure ("bot-delcommand", (SCMFunc)ScriptCommands::delCommand, 
-		     1, 0, 0);
-  bot_new_procedure ("bot-addhook", (SCMFunc)ScriptCommands::AddHook, 
-		     3, 2, 0);
-  bot_new_procedure ("bot-addtimer", (SCMFunc)ScriptCommands::AddTimer, 
-		     2, 0, 0);
-  bot_new_procedure ("bot-deltimer", (SCMFunc)ScriptCommands::DelTimer, 
-		     1, 0, 0);
+  // Hooks
   scm_c_define ("hooks/action", scm_long2num(Hook::ACTION));
   scm_c_define ("hooks/nickname", scm_long2num(Hook::NICKNAME));
   scm_c_define ("hooks/signoff", scm_long2num(Hook::SIGNOFF));
@@ -143,6 +84,79 @@ Interp::Startup()
   scm_c_define ("hooks/raw", scm_long2num(Hook::RAW));
   scm_c_define ("hooks/timer", scm_long2num(Hook::TIMER));
   scm_c_define ("hooks/topic", scm_long2num(Hook::TOPIC));
+
+
+  // procedures
+  bot_new_procedure ("bot:action", (SCMFunc)ScriptCommands::Action, 2, 0, 0);
+  scm_c_define_gsubr ("bot:adduser", 5, 2, 0,
+		      (SCMFunc)ScriptCommands::AddUser);
+  bot_new_procedure ("bot:addserver", (SCMFunc)ScriptCommands::Action, 
+		     3, 4, 0);
+  scm_c_define_gsubr ("bot:addshit", 3, 2, 0, 
+		      (SCMFunc)ScriptCommands::AddShit);
+  bot_new_procedure ("bot:ban", (SCMFunc)ScriptCommands::Action, 2, 0, 0);
+  bot_new_procedure ("bot:cycle", (SCMFunc)ScriptCommands::Action, 1, 0, 0);
+  bot_new_procedure ("bot:deban", (SCMFunc)ScriptCommands::Deban, 2, 0, 0);
+  bot_new_procedure ("bot:delserver", (SCMFunc)ScriptCommands::DelServer, 
+		     1, 0, 0);
+  bot_new_procedure ("bot:deluser", (SCMFunc)ScriptCommands::DelUser, 2, 0, 0);
+  bot_new_procedure ("bot:delshit", (SCMFunc)ScriptCommands::DelShit, 2, 0, 0);
+  bot_new_procedure ("bot:deop", (SCMFunc)ScriptCommands::Deop, 2, 0, 0);
+  bot_new_procedure ("bot:die", (SCMFunc)ScriptCommands::Die, 1, 0, 0);
+  bot_new_procedure ("bot:do", (SCMFunc)ScriptCommands::Do, 1, 0, 0);
+  bot_new_procedure ("bot:invite", (SCMFunc)ScriptCommands::Invite, 2, 0, 0);
+  bot_new_procedure ("bot:join", (SCMFunc)ScriptCommands::Join, 1, 1, 0);
+  bot_new_procedure ("bot:keep", (SCMFunc)ScriptCommands::Keep, 2, 0, 0);
+  bot_new_procedure ("bot:kick", (SCMFunc)ScriptCommands::Kick, 2, 1, 0);
+  bot_new_procedure ("bot:kickban", (SCMFunc)ScriptCommands::KickBan, 2, 1, 0);
+  bot_new_procedure ("bot:lock", (SCMFunc)ScriptCommands::Lock, 1, 0, 0);
+  bot_new_procedure ("bot:logport", (SCMFunc)ScriptCommands::LogPort, 0, 0, 0);
+  bot_new_procedure ("bot:mode", (SCMFunc)ScriptCommands::Mode, 2, 0, 0);
+  bot_new_procedure ("bot:msg", (SCMFunc)ScriptCommands::Msg, 2, 0, 0);
+  bot_new_procedure ("bot:nextserver", (SCMFunc)ScriptCommands::NextServer, 
+		     0, 0, 0);
+  bot_new_procedure ("bot:nick", (SCMFunc)ScriptCommands::Nick, 1, 0, 0);
+  bot_new_procedure ("bot:op", (SCMFunc)ScriptCommands::Op, 2, 0, 0);
+  bot_new_procedure ("bot:part", (SCMFunc)ScriptCommands::Part, 1, 0, 0);
+  bot_new_procedure ("bot:reconnect", (SCMFunc)ScriptCommands::Reconnect, 
+		     0, 0, 0);
+  bot_new_procedure ("bot:say", (SCMFunc)ScriptCommands::Say, 2, 0, 0);
+  bot_new_procedure ("bot:server", (SCMFunc)ScriptCommands::Server, 1, 0, 0);
+  bot_new_procedure ("bot:setversion", (SCMFunc)ScriptCommands::SetVersion, 
+		     1, 0, 0);
+  bot_new_procedure ("bot:tban", (SCMFunc)ScriptCommands::TBan, 3, 0, 0);
+  bot_new_procedure ("bot:tkban", (SCMFunc)ScriptCommands::TKBan, 3, 1, 0);
+  bot_new_procedure ("bot:topic", (SCMFunc)ScriptCommands::Topic, 2, 0, 0);
+  bot_new_procedure ("bot:unlock", (SCMFunc)ScriptCommands::Unlock, 1, 0, 0);
+
+  bot_new_procedure ("bot:getnickname", (SCMFunc)ScriptCommands::getNickname, 
+		     0, 0, 0);
+  bot_new_procedure ("bot:getserver", (SCMFunc)ScriptCommands::getServer, 
+		     0, 0, 0);
+  bot_new_procedure ("bot:getserverlist", 
+		     (SCMFunc)ScriptCommands::getServerList, 0, 0, 0);
+  bot_new_procedure ("bot:flush", (SCMFunc)ScriptCommands::flushQueue, 
+		     0, 0, 0);
+  bot_new_procedure ("bot:flushport", (SCMFunc)ScriptCommands::flushPort, 
+		     0, 0, 0);
+  bot_new_procedure ("bot:random", (SCMFunc)ScriptCommands::random, 
+		     1, 0, 0);
+  bot_new_procedure ("bot:addcommand", (SCMFunc)ScriptCommands::addCommand, 
+		     5, 0, 0);
+  bot_new_procedure ("bot:delcommand", (SCMFunc)ScriptCommands::delCommand, 
+		     1, 0, 0);
+  bot_new_procedure ("bot:addhook", (SCMFunc)ScriptCommands::AddHook, 
+		     3, 2, 0);
+  bot_new_procedure ("bot:addtimer", (SCMFunc)ScriptCommands::AddTimer, 
+		     2, 0, 0);
+  bot_new_procedure ("bot:deltimer", (SCMFunc)ScriptCommands::DelTimer, 
+		     1, 0, 0);
+  // load bobot-utils
+  scm_primitive_load 
+    (scm_makfrom0str (String(PREFIX) + 
+		      "/share/bobotpp/scripts/bobot-utils.scm"));
+
+
 }
 
 void

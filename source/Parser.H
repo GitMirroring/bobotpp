@@ -32,6 +32,9 @@
 #include <libguile.h>
 #endif
 
+#include <map>
+#include <string>
+
 struct userFunctionsStruct {
   String name;
   void (*function)(ServerConnection *, Person *, String, String);
@@ -76,6 +79,7 @@ public:
 
 class Parser {
 public:
+  static void init ();
   static void parseLine(ServerConnection *, String);
 
   static void parse001(ServerConnection *, Person *, String);
@@ -115,6 +119,10 @@ public:
 #endif
 
   static void sendNotice(Person *, String);
+private:
+  
+  typedef void (*fptr)(ServerConnection *, Person *, String);
+  static std::map<std::string, fptr, std::less<std::string> > functions;
 };
 
 #endif

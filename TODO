@@ -8,7 +8,9 @@ General:
    changed the log file doesn't change after the Bot is started).
 * Replace large select-loop in Bot::waitForInput with multithreaded
    CC++ sockets (this will require locking around everything Guile
-   related).
+   related). UPDATE[2002-11-02]: Guile CVS now has coop threads built
+   on top of pthreads, which I could probably use when 1.8 nears
+   release.
 
 Scripting:
 * Add commands to delete a hook

@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 AC_PRERQ(2.50)
 dnl AC_INIT(source/Makefile.in)
-AC_INIT([Bobot++], [2.1.1CVS], [clinton@unknownlamer.org])
+AC_INIT([Bobot++], [2.1.1], [clinton@unknownlamer.org], [bobotpp])
 AM_INIT_AUTOMAKE
 AM_CONFIG_HEADER(config.h)
 
@@ -77,7 +77,7 @@ AC_CHECK_FUNCS(select socket strtoul)
 dnl PREFIX (I know, I know. Not very nice but...)
 if test "x$prefix" == "xNONE"
 then
-  AC_DEFINE_UNQUOTED(PREFIX, "$ac_default_prefix". [Install prefix])
+  AC_DEFINE_UNQUOTED(PREFIX, "$ac_default_prefix", [Install prefix])
 else
   AC_DEFINE_UNQUOTED(PREFIX, "$prefix", [Install Prefix])
 fi

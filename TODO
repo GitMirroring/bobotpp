@@ -6,11 +6,6 @@ General:
 * Audit code and see what data in classes should be made private and
    have getters/setters added (e.g. logFileName in Bot--if this is
    changed the log file doesn't change after the Bot is started).
-* Replace large select-loop in Bot::waitForInput with multithreaded
-   CC++ sockets (this will require locking around everything Guile
-   related). UPDATE[2002-11-02]: Guile CVS now has coop threads built
-   on top of pthreads, which I could probably use when 1.8 nears
-   release.
 
 Scripting:
 * Add commands to delete a hook
@@ -33,10 +28,6 @@ Networking:
    - Store authorized users and passwords in bot.telnet file
    - Bot master can add new telnet users
    - MUST HAVE PASSWORD
-* Make connecting to irc.oftc.net work...I wonder if their ircd is
-   broken (it appears to be so because AthenaIRC on Mac OS X [the IRC
-   client I use at school] cannot connect to oftc either, giving the
-   error 'some command didn't have enough arguments')
 * DCC FILE support (this can be done as a script)
 
 Documentation:
@@ -45,3 +36,8 @@ Documentation:
 Other (post 2.2 release):
 * Remove gh_* when Guile 1.8 is released
 * Make it possible to use Scheme functions in the Parser itself
+* Replace large select-loop in Bot::waitForInput with multithreaded
+   CC++ sockets (this will require locking around everything Guile
+   related). UPDATE[2002-11-02]: Guile CVS now has coop threads built
+   on top of pthreads, which I could probably use when 1.8 nears
+   release.

@@ -161,7 +161,7 @@ Interp::Startup()
   bot_new_procedure ("bot:deltimer", (SCMFunc)ScriptCommands::DelTimer, 
 		     1, 0, 0);
 
-  scm_c_define_gsubr ("bot:DCC-chat-send", 2, 0, 0,
+  scm_c_define_gsubr ("bot:dcc-chat-send", 2, 0, 0,
 		      (SCMFunc)ScriptCommands::sendDCCChatMessage);
 
   // "Low Level" Message functuions

@@ -1,5 +1,8 @@
 2002-08-18  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/Interp.C (Startup): Renamed bot:DCC-chat-send to
+	bot:dcc-chat-send. 
+
 	* bobot++.texinfo (Hook Types): Fixed a typo (I wrote
 	user!nick@host instead of the correct nick!user@host).
 

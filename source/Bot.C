@@ -17,6 +17,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307, USA.
 
 #include <fstream>
+#include <algorithm>
 #include <iomanip>
 #include <cstring>
 #include <cstdlib>
@@ -667,7 +668,7 @@ namespace
 void
 Bot::destroy_user_functions ()
 {
-  for_each (userFunctions.begin (),
+  std::for_each (userFunctions.begin (),
 	    userFunctions.end (),
 	    erase_userf);
   userFunctions.erase (userFunctions.begin (),

@@ -1,8 +1,8 @@
 dnl Process this file with autoconf to produce a configure script.
 AC_PRERQ(2.50)
 dnl AC_INIT(source/Makefile.in)
-AC_INIT([Bobot++], [2.1CVS], [clinton@unknownlamer.org])
-AM_INIT_AUTOMAKE([Bobot++], [2.1.0CVS])
+AC_INIT([Bobot++], [2.1.1CVS], [clinton@unknownlamer.org])
+AM_INIT_AUTOMAKE([Bobot++], [2.1.1CVS])
 AM_CONFIG_HEADER(config.h)
 
 dnl Options

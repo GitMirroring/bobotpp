@@ -199,8 +199,9 @@ dist-info: $(INFO_DEPS)
 	done
 
 mostlyclean-aminfo:
-	-rm -f bobot++.aux bobot++.cp bobot++.dvi bobot++.fn bobot++.ky bobot++.log \
-	  bobot++.pg bobot++.ps bobot++.toc bobot++.tp bobot++.vr
+	-rm -f bobot++.aux bobot++.cp bobot++.cps bobot++.dvi bobot++.fn bobot++.fns \
+	  bobot++.ky bobot++.log bobot++.pg bobot++.ps bobot++.toc \
+	  bobot++.tp bobot++.vr bobot++.vrs
 
 maintainer-clean-aminfo:
 	cd $(srcdir) && \

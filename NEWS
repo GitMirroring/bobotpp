@@ -1,14 +1,10 @@
-======================================================================
-====== This is a -*- text -*- file and ===============================
-====== User Visible Changes In Bobot++ ===============================
-======================================================================
+(-*- text -*-)
+User Visible Changes In Bobot++
 
-IMPORTANT NOTE:
-+====================================================================+
-| As of version 1.98 unknown_lamer is the new maintainer.            |
-| Also as of version 1.98, you must have Guile 1.5.6+ or 1.6.x in    |
-| order to compile scripting support.                                |
-+====================================================================+
+IMPORTANT NOTES: 
+  As of version 1.98 unknown_lamer is the new maintainer.  Also as of
+  version 1.98, you must have Guile 1.5.6+ or 1.6.x in order to
+  compile scripting support.
 
 =====================================================================
 ====== The News =====================================================
@@ -37,7 +33,7 @@ Version 2.1.0: Zug Zug
 - bobot-utils.scm is now autoloaded, so you don't need to
   load it if you want to use its functions.
 - Logs are now in ~/.bobotpp/logs/
-- bot-* procedures in Scheme are now bot:*. The onl bot-* functions
+- bot-* procedures in Scheme are now bot:*. The old bot-* functions
   are defined as aliases in bobot-utils.scm
 - You can now use lambda's for new commands (oops, I wasn't protecting
   the objects from garbage collection)

@@ -1,3 +1,9 @@
+2002-07-27  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Interp.C (Shutdown): Runs bot:exit-hook hooks
+	(Startup): New var for Scheme: bot:exit-hook. Calls the thunks
+	associated with the hook when Interp::Shutdown is called (bot exit).
+
 2002-07-23  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/BotInterp.H (Hook<): Changed behavior of Hook's <. If a

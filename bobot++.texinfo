@@ -24,7 +24,7 @@ Texts.
 @author Clinton Ebadi
 
 @page
-@vskip Opt plus 1filll
+@c @vskip O plus 1filll
 Copyright @copyright{} 2002 Clinton Ebadi
 
 Permission is granted to copy, distribute and/or modify this document
@@ -147,6 +147,7 @@ convert your code to use the new functions.
 * Hooks::                       
 * Scheme User Levels::          
 * Sending Messages::            
+* Misc Scripting Stuff::        
 @end menu
 
 @node Adding New Commands, Hooks, Scripting, Scripting
@@ -543,7 +544,7 @@ lower level users because you can do basically everything the bot can
 do with a script. As the scripting interface becomes more powerful,
 you must think more about what users can use new commands you add.
 
-@node Sending Messages,  , Scheme User Levels, Scripting
+@node Sending Messages, Misc Scripting Stuff, Scheme User Levels, Scripting
 @section Sending Messages
 
 There are several types of messages you can send with Bobot++ from
@@ -582,6 +583,17 @@ command. Make sure to @code{bot:ctcp-quote} the message!
 
 @end itemize
 
+@node Misc Scripting Stuff,  , Sending Messages, Scripting
+@section Misc. Scripting Stuff
+
+These are a few useful things that I thought people writing scripts
+might want to know.
+
+If you want to execute code when the bot exits, just do
+@code{add-hook! bot:exit-hook @var{thunk}} where @var{thunk} is an
+argumentless procedure (a thunk). When the bot exits your thunk will
+be called.
+
 @node Concept Index, Function Index, Scripting, Top
 @unnumbered Concept Index
 @printindex cp
@@ -593,3 +605,5 @@ command. Make sure to @code{bot:ctcp-quote} the message!
 @node Variable Index,  , Function Index, Top
 @unnumbered Variable Index
 @printindex vr
+
+@bye

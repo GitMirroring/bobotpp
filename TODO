@@ -20,6 +20,8 @@ Scripting:
 * Finish adding commands to Scheme for sending messages
    (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
+* Call hooks/public when bot sends a privmsg to a channel (read IRC
+   protocol spec for other stuff that might need this)
 
 Networking:
 * Add a networked interface to guile repl

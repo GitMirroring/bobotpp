@@ -139,6 +139,7 @@ should be enough to convert your code to use the new functions.
 * Hooks::
 * Scheme User Levels::
 * Sending Messages::
+* Misc Scripting Stuff::
 
 
 File: bobot++.info,  Node: Adding New Commands,  Next: Hooks,  Prev: Scripting,  Up: Scripting
@@ -370,7 +371,7 @@ interface becomes more powerful, you must think more about what users
 can use new commands you add.
 
 
-File: bobot++.info,  Node: Sending Messages,  Prev: Scheme User Levels,  Up: Scripting
+File: bobot++.info,  Node: Sending Messages,  Next: Misc Scripting Stuff,  Prev: Scheme User Levels,  Up: Scripting
 
 Sending Messages
 ================
@@ -412,6 +413,19 @@ before using these. If you have no idea what these do, read rfc 2812
      message (or arguments) of the command. Make sure to
      `bot:ctcp-quote' the message!
 
+
+
+File: bobot++.info,  Node: Misc Scripting Stuff,  Prev: Sending Messages,  Up: Scripting
+
+Misc. Scripting Stuff
+=====================
+
+   These are a few useful things that I thought people writing scripts
+might want to know.
+
+   If you want to execute code when the bot exits, just do `add-hook!
+bot:exit-hook THUNK' where THUNK is an argumentless procedure (a
+thunk). When the bot exits your thunk will be called.
 
 
 File: bobot++.info,  Node: Concept Index,  Next: Function Index,  Prev: Scripting,  Up: Top
@@ -478,16 +492,17 @@ Node: Configure File Placement2025
 Node: Using the Bot2499
 Node: User Levels2673
 Node: Scripting3677
-Node: Adding New Commands4560
-Node: Hooks5803
-Node: Creating a Hook6741
-Node: Hook Types7533
-Node: Scheme User Levels10006
-Node: Sending Messages11135
-Node: High Level Message Functions11703
-Node: Low Level Message Functions11921
-Node: Concept Index12680
-Node: Function Index12862
-Node: Variable Index13123
+Node: Adding New Commands4585
+Node: Hooks5828
+Node: Creating a Hook6766
+Node: Hook Types7558
+Node: Scheme User Levels10031
+Node: Sending Messages11160
+Node: High Level Message Functions11757
+Node: Low Level Message Functions11975
+Node: Misc Scripting Stuff12734
+Node: Concept Index13153
+Node: Function Index13335
+Node: Variable Index13596
 
 End Tag Table

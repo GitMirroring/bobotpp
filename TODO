@@ -54,6 +54,8 @@ Networking:
    - Store authorized users and passwords in bot.telnet file
    - Bot master can add new telnet users
    - MUST HAVE PASSWORD
+* See if Socket::readLine could be sped up (profile it first to see if
+   it even matters)
 
 Definitely 3.0:
 * Remove gh_* when Guile 1.8 is released

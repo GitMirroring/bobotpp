@@ -249,11 +249,25 @@ Socket::write(String s, bool m)
 String
 Socket::readLine()
 {
-  static std::string buf (512, ' ');
-  int pos = 0, nb;
-  char r;
-  std::size_t length = buf.length ();
+  // fixme: this could probably be sped up (use some faster way of
+  // reading from the socket than reading a char at a time)
 
+  // We allocate the buffer statically to keep from having to overhead
+  // of reallocating a new buffer every time we call this (which is
+  // every time anything happens on IRC so the overhead of
+  // re-allocating a buffer every time is potentially too large). 
+  //
+  // Since it is static, and the length of lines will differ for each
+  // read, an embedded \0 is inserted after the last character of the
+  // line and then a copy of the the c_str is returned as a String so
+  // that only the line that was just read is returned.
+  static std::string buf (512, ' ');
+
+  int pos = 0; // pos in buffer
+  int nb; // number of bytes read by ::read
+  char r; // temp var for storing output of read into
+  std::string::size_type length = buf.length ();
+  
   do 
     {
       nb = ::read(fd->fd, &r, 1);
@@ -277,12 +291,15 @@ Socket::readLine()
 	  }
     } while (r != '\n');
   
-if (pos > 1 && buf[pos-2] == '\r')
+  if (pos > 1 && buf[pos-2] == '\r')
     buf[pos-2] = '\0';
   else
-  buf[pos-1] = '\0';
-
-  return String(buf);
+    buf[pos-1] = '\0';
+  
+  // c_str () is used because the String constructor for std::string
+  // will copy the entire std::string into it when we only want it to
+  // copy up to the first null.
+  return String (buf.c_str ());
 }
 
 String

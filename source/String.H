@@ -24,15 +24,8 @@
 
 class String {
 
-  struct srep {
-    char *s;  // pointer on the data
-    int n;    // reference counter
-    srep() 
-      { n = 1; }
-  };
-  srep *p;
-  int len;
-  
+  std::string my_string;
+
 public:
   String();
   String(const char *);

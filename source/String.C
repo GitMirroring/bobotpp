@@ -171,8 +171,10 @@ String::indexOf (char c)
 }
 
 char &
-String::operator[] (int i)
+String::operator[] (int i_)
 {
+  unsigned int i = i_;
+
   if (i < 0 || my_string.length () < i) {
     std::cerr << "String index out of range\n";
     std::exit(1);
@@ -181,8 +183,10 @@ String::operator[] (int i)
 }
 
 const char &
-String::operator[](int i) const
+String::operator[](int i_) const
 {
+  unsigned int i = i_;
+
   if (i < 0 || my_string.length () < i) {
     std::cerr << "String index out of range\n";
     exit(1);

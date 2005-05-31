@@ -30,7 +30,7 @@ StringTokenizer::more_tokens_p ()
   if (pos == st.length())
     return false;
 
-  for (int i = pos; i < st.length(); i++)
+  for (std::string::size_type i = pos; i < st.length(); i++)
     if (st[i] != ' ' && st[i] != '\t')
       return true;
 
@@ -43,17 +43,17 @@ StringTokenizer::more_tokens_p (char c)
   if (pos == st.length())
     return false;
 
-  for (int i = pos; i < st.length(); i++)
+  for (std::string::size_type i = pos; i < st.length(); i++)
     if (st[i] != c)
       return true;
 
   return false;
 }
 
-int
+unsigned int
 StringTokenizer::count_tokens ()
 {
-  int i = 0;
+  unsigned int i = 0;
   StringTokenizer s (st);
   
   while (s.more_tokens_p ())
@@ -65,10 +65,10 @@ StringTokenizer::count_tokens ()
   return i;
 }
 
-int
+unsigned int
 StringTokenizer::count_tokens (char c)
 {
-  int i = 0;
+  unsigned int i = 0;
   StringTokenizer s(st);
   
   while (s.more_tokens_p (c))
@@ -83,12 +83,12 @@ StringTokenizer::count_tokens (char c)
 std::string
 StringTokenizer::next_token()
 {
-  int i = pos;
+  std::string::size_type i = pos;
   
   while (i < st.length() && (st[i] == ' ' || st[i] == '\t'))
     i++;
   
-  for (int j = i; j < st.length(); j++)
+  for (std::string::size_type j = i; j < st.length(); j++)
     if (st[j] == ' ' || st[j] == '\t') 
       {
 	pos = j + 1;
@@ -102,16 +102,22 @@ StringTokenizer::next_token()
 std::string
 StringTokenizer::next_token (char c, bool empty)
 {
-  int i = pos;
+  std::string::size_type i = pos;
+  std::string::size_type j = 0;
 
   while (i < st.length() && (st[i] == c))
-    i++;
-  for (int j = i; j < st.length(); j++)
-    if (st[j] == c)
-      {
-	pos = j + 1;
-	return st.substr (i, j - i);
-      }
+    {
+      i++;
+    }
+
+  for (j = i; j < st.length(); j++)
+    {
+      if (st[j] == c)
+	{
+	  pos = j + 1;
+	  return st.substr (i, j - i);
+	}
+    }
 
   if (empty)
     return "";

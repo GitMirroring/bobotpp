@@ -11,6 +11,8 @@ IMPORTANT NOTES:
 =====================================================================
 
 Version 2.1.7:
+- Fixed a number of small bugs and corner cases
+- Should compile without warnings (GCC 3.4)
 
 Version 2.1.6:
 - The String class has been removed and replaced by std::string

@@ -48,15 +48,30 @@ struct Hook {
   bool operator< (const Hook &h) const
   {
     if (priority < h.priority)
-      return true;
+      {
+	return true;
+      }
     else if (priority > h.priority)
-      return false;
+      {
+	return false;
+      }
     else if (fallthru && h.fallthru)
-      return false;
+      {
+	return false;
+      }
     else if (fallthru && !h.fallthru)
-      return false;
+      {
+	return false;
+      }
     else if (!fallthru && h.fallthru)
-      return true;
+      {
+	return true;
+      }
+    else
+      {
+	// NOTE: This should never be reached
+	return false;
+      }
   }
 
   enum {

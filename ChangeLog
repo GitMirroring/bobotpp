@@ -1,3 +1,33 @@
+2005-05-31  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/String.C (operator): Made index signed again, it's not
+	worth fixing this warning
+
+	* source/Bot.C: Add casts to make this compile with unsigned int
+	as operator[] in String
+
+	* source/String.C (operator): Made index unsigned
+
+	* source/Utils.C: Made a few things unsigned to kill warnings
+
+	* source/Socket.C (readLine): Made pos unsigned
+
+	* source/Bot.C (Bot): Fixed initializer list order to kill warnings
+
+	* source/BotInterp.C (RunTimers): Removed unused variable (Timer *t)
+
+	* source/StringTokenizer.C (count_tokens): Changed return type to
+	unsigned int
+	(more_tokens_p): Made counter unsigned
+
+	* source/StringTokenizer.H (class StringTokenizer): Made pos
+	std::string::size_type instead of int
+
+	* source/Commands.C (TBan): Returns Ok is the ban is done instead
+	of falling off the end (oops)
+
+	* source/BotInterp.H: Add general catch case (false)
+
 2005-03-11  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* configure.ac: Release 2.1.6

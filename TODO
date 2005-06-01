@@ -3,9 +3,9 @@ Done:
 * Lots of hooks related stuff that I never wrote down
 * Abstract DCC support so that DCC FILE may be easily implemented
 * Wrote config database class
+* Compile without warnings
 
 2.2:
-* Compile without warnings
 * Finish Texinfo manual
 * Utils::valid_nickname_p should have a configurable max nick length
    (now that most networks allow for longer than nine character

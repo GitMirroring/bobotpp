@@ -43,32 +43,42 @@ UserList::read()
 
   clear();
 
-  if (!file) {
-    std::cerr << "I cannot find the file " << listFilename << std::endl;
-    return;
-  }
-
-  while (file >> temp, temp.length() != 0) {
-    StringTokenizer st(temp);
-    if (st.count_tokens(':') != 7) {
-      std::cerr << "Error when reading userlist (" << listFilename <<
-        ") line " << line << "...\n";
+  if (!file) 
+    {
+      std::cerr << "I cannot find the file " << listFilename << std::endl;
       return;
     }
-    String mask = st.next_token(':');
-    String maskChannel = st.next_token(':');
-    String level = st.next_token(':');
-    String prot = st.next_token(':');
-    String aop = st.next_token(':');
-    String expiration = st.next_token(':');
-    String password = Utils::trim_str (st.rest());
-    if (password == "*NONE*")
-      password = "";
-    l.push_back(new UserListItem(mask, maskChannel, atoi(level),
-                                 atoi(prot), atoi(aop),
-                                 atol(expiration), password));
-    line++;
-  }
+
+  while (file >> temp, temp.length() != 0) 
+    {
+      StringTokenizer st(temp);
+
+      if (st.count_tokens(':') != 7)
+	{
+	  std::cerr << "Error when reading userlist (" << listFilename <<
+	    ") line " << line << "...\n";
+	  return;
+	}
+      
+      String mask = st.next_token(':');
+      String maskChannel = st.next_token(':');
+      String level = st.next_token(':');
+      String prot = st.next_token(':');
+      String aop = st.next_token(':');
+      String expiration = st.next_token(':');
+      String password = Utils::trim_str (st.rest());
+      
+      if (password == "*NONE*")
+	{
+	  password = "";
+	}
+      
+      l.push_back(new UserListItem(mask, maskChannel, atoi(level),
+				   atoi(prot), atoi(aop),
+				   atol(expiration), password));
+      line++;
+    }
+
   file.close();
 }
 
@@ -81,21 +91,30 @@ UserList::save()
   if (!file)
     return;
 
-  // FIXME: fix bug (see BUGS) and inc once
-  ++it; ++it; // We skip the bot's entry
+  ++it; // Skip the bot's entry
+
   for ( ; it != l.end(); ++it)
-    if ((*it)->isStillValid()) {
-      file << (*it)->mask.getMask() << ":"
-           << (*it)->channelMask.getMask() << ":"
-           << (*it)->level << ":"
-           << (*it)->prot << ":"
-           << (*it)->aop << ":"
-           << (*it)->expirationDate << ":";
-      if ((*it)->passwd == "")
-        file << "*NONE*";
-      else
-        file << (*it)->passwd;
-      file << std::endl;
+    {
+      if ((*it)->isStillValid())
+	{
+	  file << (*it)->mask.getMask() << ":"
+	       << (*it)->channelMask.getMask() << ":"
+	       << (*it)->level << ":"
+	       << (*it)->prot << ":"
+	       << (*it)->aop << ":"
+	       << (*it)->expirationDate << ":";
+	
+	  if ((*it)->passwd == "")
+	    {
+	      file << "*NONE*";
+	    }
+	  else
+	    {
+	      file << (*it)->passwd;
+	    }
+
+	  file << std::endl;
+	}
     }
 }
 
@@ -104,11 +123,12 @@ UserList::clear()
 {
   UserListItem *uli;
 
-  while (!l.empty()) {
-    uli = (*l.begin());
-    l.erase(l.begin());
-    delete uli;
-  }
+  while (!l.empty())
+    {
+      uli = (*l.begin());
+      l.erase(l.begin());
+      delete uli;
+    }
 }
 
 void
@@ -145,11 +165,16 @@ UserList::getMaxLevel(String nuh)
 
   for (std::list<UserListItem *>::iterator it = l.begin();
        it != l.end(); it++)
-    if ((*it)->matches(nuh) && level < (*it)->level &&
-        ((*it)->expirationDate == -1 ||
-         (*it)->expirationDate > current_time) &&
-        ((*it)->passwd == "" || (*it)->identified > 0))
-      level = (*it)->level;
+    {
+      if ((*it)->matches(nuh) && level < (*it)->level 
+	  && ((*it)->expirationDate == -1 
+	      || (*it)->expirationDate > current_time) 
+	  && ((*it)->passwd == "" 
+	      || (*it)->identified > 0))
+	{
+	  level = (*it)->level;
+	}
+    }
 
   return level;
 }

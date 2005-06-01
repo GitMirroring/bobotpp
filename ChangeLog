@@ -1,5 +1,19 @@
 2005-05-31  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/UserList.C (save): Remove workaround for BUG #2
+
+	* source/Parser.C (parse001): make realNick lowercase when doing
+	the comparison to bot->nickName to prevent pushing a second copy
+	of the bot onto the userlist (closes BUG #2)
+
+	* source/Bot.C (Bot): cleaned up constructor
+	(waitForInput): replaced gh_list with scm_list_n
+
+	* source/UserList.C: Cleaned up some formatting
+
+	* source/Main.C: Formatted code more cleanly
+	(real_main): changed a few Strings to std::strings
+
 	* source/String.C (operator): Made index signed again, it's not
 	worth fixing this warning
 

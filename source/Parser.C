@@ -113,7 +113,7 @@ Parser::parse001 (ServerConnection * cnx, Person * from, String rest)
   String temp = "";
   StringTokenizer st (rest);
   String realNick = st.next_token ();
-  if ((cnx->bot->nickName).toLower () != realNick)
+  if ((cnx->bot->nickName).toLower () != realNick.toLower ())
     {
       // Yes, this can happen, and it was a very subtle bug
       cnx->bot->nickName = realNick;

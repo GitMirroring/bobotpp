@@ -84,15 +84,19 @@ Commands::AddUser(Bot *bot, String who, String maskChannel, int level,
 
   if (!Utils::wildcard_p(who)) 
     {
-    mask = bot->getUserhost("", who);
-    if (mask.length() == 0)
-      return NotFound(who);
-  }
+      mask = bot->getUserhost("", who);
+      if (mask.length() == 0)
+	{
+	  return NotFound(who);
+	}
+    }
   // Aha! This was before the brace...segfault gone
   mask = Utils::make_wildcard(mask);
 
   if (bot->userList->isInUserList(mask, maskChannel))
-    return AlreadyInUserlist(mask, maskChannel);
+    {
+      return AlreadyInUserlist(mask, maskChannel);
+    }
 
   bot->userList->addUser(mask, maskChannel, level, prot, aop, 
 			 expire, password);

@@ -209,7 +209,7 @@ void
 Interp::Startup()
 {
   bot_module = scm_c_define_module ("the-bot-module", 
-					    interp_init_helper, 0);
+				    interp_init_helper, 0);
   scm_c_call_with_current_module (bot_module,
 				  interp_post_startup_helper,
 				  bot_module);
@@ -228,8 +228,10 @@ Interp::Execute(Bot *b, String command)
   // We get the lock
   pthread_mutex_lock(&mutex);
 #endif
+  
   bot = b;
-  gh_eval_str_with_catch(command, ErrorHandler);
+  gh_eval_str_with_catch (command, ErrorHandler);
+  
 #ifdef MULTITHREAD
   // We release the lock
   pthread_mutex_unlock(&mutex);

@@ -1,5 +1,7 @@
 Known Bugs (-*- text -*-) [import these into the savannah bug tracker]
 
+
+FIXED:
 2 - A really wierd thing is happening--the bot is adding _two_ copies
     of its own record to the UserList. The "real" one is at the front
     of the list, but there is a still a "fake" one behind that one. I

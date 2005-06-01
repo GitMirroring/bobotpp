@@ -1,6 +1,6 @@
 // Main.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -20,15 +20,17 @@
 #include "config.h"
 #endif
 
-#include <unistd.h>
-#include <iostream>
 #include <cstdio>
 #include <csignal>
 #include <cstdlib>
 #include <getopt.h>
 #include <dirent.h>
+#include <unistd.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+
+#include <iostream>
+#include <string>
 
 #ifdef USESCRIPTS
 #include "Interp.H"
@@ -38,206 +40,215 @@
 
 namespace 
 {
-Bot *b;
+  Bot *b;
 
-option bot_options[] = 
-{
-  { "help", no_argument, 0, 'h' },
-  { "version", no_argument, 0, 'v' },
-  { "no-background", no_argument, 0, 'b'},
-  { "config-file", required_argument, 0, 'f'},
-  { "config-dir", required_argument, 0, 'd'},
-  { "config", required_argument, 0, 'c'},
-  { "sys-config", required_argument, 0, 's'},
-  { "user-config", required_argument, 0, 'u'},
-  { "debug", no_argument, 0, 'D' }
-};
-
-void sig_hup(int) {
-  if (b) {
-    b->userList->read();
-    b->userList->addUserFirst("bidon", "bidon", 0, 0, false, 0, "");
-    b->reconnect();
-  }
-}
-
-void print_version ()
-{
-  std::cerr << VERSION_STRING << std::endl
-	    << COPYRIGHT_STRING << std::endl
-	    <<  PACKAGE" comes with ABSOLUTELY NO WARRANTY\n"
-	    << "This is free software, and you are welcome to redistribute it\n"
-	    << "under certain conditions; See the COPYING file for details.\n";
-}
-void print_short_help (const char *name)
-{
-  std::cerr << "Usage: " 
-	    << name 
-	    << " [--help] [--version] [--no-background]\n\t"
-	    << "[--config-file file] [--config-dir dir] [--debug]\n\t"
-	    << "[--config dir-under-configpath]\n\t"
-	    << "[--sys-config dir-in-sysconfdir]\n\t"
-	    << "[--user-config dir-userdir] [--debug]\n"
-	    << "\n--help shows long help.\n";
-}
-
-void print_long_help (const char *name)
-{
-  std::cerr << "Long Help for " << PACKAGE << std::endl;
-  std::cerr << 
-    "The manual (info bobot++) will contain the best information on general\n"
-    "usage of Bobot++. Here is a detailed summary of the command line\n"
-    "arguments: (in long arg short arg format). All args are optional.\n";
-  print_short_help (name);
-  std::cerr   <<
-"[--help][-h]                Shows this help and exits\n"
-"[--version][-v]             Shows version information and exits\n"
-"[--no-background][-b]       Run bobot++ in the foreground\n"
-"[--config-file file][-f]    Use file instead of bot.conf\n"
-"[--config-dir dir][-d]      Use dir as dir to load config file from\n"
-"[--config dir][-c]          Search your config path (defaults to\n"
-"                            "
-  << getenv ("HOME")
-  << "/.bobotpp/config/ and then\n" 
-  <<
-"                            /etc/bobotpp/) for dir and\n"
-"                            then loads your config data using dir\n"
-"[--sys-config dir][-s]      Looks for config in /etc/bobotpp/dir. Note\n"
-"                            that the user dir is still searched first\n"
-"[--user-config dir][-u]     Looks for config in\n"
-"                            "
-  << getenv("HOME")
-  << "/.bobotpp/config/dir/.\n"
-  <<
-"                            Note that\n"
-"                            the system dir is still searched after this if\n"
-"                            dir is not found.\n"
-"[--debug][-D]               Makes Bobot++ print debugging info and run in\n"
-"                            the foreground"
-  << std::endl
-  << std::endl
-  << "The default configuration is read from\n"
-  << getenv("HOME")
-  << "/.bobotpp/config/default/ and then\n"
-  "/etc/bobotpp/default/ if the user config is not found.\n";
-}
-
-static void real_main(void* DONOTUSE, int argc, char **argv)
-{
-  // FIXME: User directory
-  int opt;
-  bool background = true;
-  String configFile = "bot.conf";
-  String cmd_directory = "";
-  String sys_directory = "/etc/bobotpp/";
-  String sys_subdir = "default";
-  String user_directory = String(getenv ("HOME")) + "/.bobotpp/config/";
-  String user_subdir = "default";
-  bool debug = false;
-
-  std::signal(SIGPIPE, SIG_IGN);
-  std::signal(SIGALRM, SIG_IGN);
-  std::signal(SIGHUP,  sig_hup);
-
-  // We parse the command line options
-  while ((opt = getopt_long (argc,argv,"vhbf:d:c:D", bot_options, 0)) 
-	 != -1)
-    switch (opt) {
-    case 'h':
-      print_long_help (argv[0]); 
-      exit(0);
-      break;
-    case 'v':
-      print_version ();
-      exit (0);
-      break;
-    case 'b':
-      background = false;
-      break;
-    case 'f':
-      configFile = optarg;
-      break;
-    case 'd':
-      cmd_directory = optarg;
-      break;
-    case 'c':
-      sys_subdir = optarg;
-      user_subdir = optarg;
-      break;
-    case 'u':
-      user_subdir = optarg;
-      break;
-    case 's':
-      sys_subdir = optarg;
-      break;
-    case 'D':
-      debug = true;
-      break;
-    default:
-      print_short_help (argv[0]); 
-      std::exit(1);
-    }
-
-  DIR * temp;
-  if (! (temp = opendir (String(getenv ("HOME")) + "/.bobotpp/logs")))
-    mkdir (String(getenv ("HOME")) + "/.bobotpp/logs",
-	   S_IRWXU);
-  else
-    closedir (temp);
-
-  if (!cmd_directory.length ())
+  option bot_options[] = 
     {
-      if (chdir(user_directory + user_subdir) < 0)
-	if (chdir(sys_directory + sys_subdir) < 0)
-	  {
-	    std::cerr << "Dirs don't exist! Exiting\n";
-	    std::exit (2); // no execution
-	  }
+      { "help", no_argument, 0, 'h' },
+      { "version", no_argument, 0, 'v' },
+      { "no-background", no_argument, 0, 'b'},
+      { "config-file", required_argument, 0, 'f'},
+      { "config-dir", required_argument, 0, 'd'},
+      { "config", required_argument, 0, 'c'},
+      { "sys-config", required_argument, 0, 's'},
+      { "user-config", required_argument, 0, 'u'},
+      { "debug", no_argument, 0, 'D' }
+    };
+
+  void sig_hup(int) {
+    if (b) {
+      b->userList->read();
+      b->userList->addUserFirst("bidon", "bidon", 0, 0, false, 0, "");
+      b->reconnect();
     }
-  else
-    if (chdir(cmd_directory) < 0)
-      {
-	std::perror("Error: ");
-	std::cerr << "Exiting...\n";
-	std::exit (2);
-      }
-
-  //  std::cout << COPYRIGHT_STRING <<
-  //    "\n"PACKAGE" comes with ABSOLUTELY NO WARRANTY\n"
-  //    "This is free software, and you are welcome to redistribute it\n"
-  //    "under certain conditions; See the COPYING file for details.\n";
-  print_version ();
-
-  // initialize the Parser
-  Parser::init ();
-
-  if (!debug) {
-    if (background)
-      switch (fork()) {
-      case -1:
-        std::cout << "Could not run in the background. Exiting...\n";
-        perror("fork");
-        exit(1);
-      case 0:
-        break;
-      default:
-        std::cout << "Running in the background...\n";
-        exit(0);
-      }
   }
 
+  void print_version ()
+  {
+    std::cerr << VERSION_STRING << std::endl
+	      << COPYRIGHT_STRING << std::endl
+	      <<  PACKAGE" comes with ABSOLUTELY NO WARRANTY\n"
+	      << "This is free software, and you are welcome to redistribute it\n"
+	      << "under certain conditions; See the COPYING file for details.\n";
+  }
+  void print_short_help (const char *name)
+  {
+    std::cerr << "Usage: " 
+	      << name 
+	      << " [--help] [--version] [--no-background]\n\t"
+	      << "[--config-file file] [--config-dir dir] [--debug]\n\t"
+	      << "[--config dir-under-configpath]\n\t"
+	      << "[--sys-config dir-in-sysconfdir]\n\t"
+	      << "[--user-config dir-userdir] [--debug]\n"
+	      << "\n--help shows long help.\n";
+  }
+
+  void print_long_help (const char *name)
+  {
+    std::cerr << "Long Help for " << PACKAGE << std::endl;
+    std::cerr << 
+      "The manual (info bobot++) will contain the best information on general\n"
+      "usage of Bobot++. Here is a detailed summary of the command line\n"
+      "arguments: (in long arg short arg format). All args are optional.\n";
+    print_short_help (name);
+    std::cerr   <<
+      "[--help][-h]                Shows this help and exits\n"
+      "[--version][-v]             Shows version information and exits\n"
+      "[--no-background][-b]       Run bobot++ in the foreground\n"
+      "[--config-file file][-f]    Use file instead of bot.conf\n"
+      "[--config-dir dir][-d]      Use dir as dir to load config file from\n"
+      "[--config dir][-c]          Search your config path (defaults to\n"
+      "                            "
+		<< getenv ("HOME")
+		<< "/.bobotpp/config/ and then\n" 
+		<<
+      "                            /etc/bobotpp/) for dir and\n"
+      "                            then loads your config data using dir\n"
+      "[--sys-config dir][-s]      Looks for config in /etc/bobotpp/dir. Note\n"
+      "                            that the user dir is still searched first\n"
+      "[--user-config dir][-u]     Looks for config in\n"
+      "                            "
+		<< getenv("HOME")
+		<< "/.bobotpp/config/dir/.\n"
+		<<
+      "                            Note that\n"
+      "                            the system dir is still searched after this if\n"
+      "                            dir is not found.\n"
+      "[--debug][-D]               Makes Bobot++ print debugging info and run in\n"
+      "                            the foreground"
+		<< std::endl
+		<< std::endl
+		<< "The default configuration is read from\n"
+		<< getenv("HOME")
+		<< "/.bobotpp/config/default/ and then\n"
+      "/etc/bobotpp/default/ if the user config is not found.\n";
+  }
+
+  static void real_main(void* DONOTUSE, int argc, char **argv)
+  {
+    // FIXME: User directory
+    int opt;
+    bool background = true;
+    std::string configFile = "bot.conf";
+    std::string cmd_directory = "";
+    std::string sys_directory = "/etc/bobotpp/";
+    std::string sys_subdir = "default";
+    std::string user_directory = 
+      std::string (getenv ("HOME")) + "/.bobotpp/config/";
+    String user_subdir = "default";
+    bool debug = false;
+
+    std::signal(SIGPIPE, SIG_IGN);
+    std::signal(SIGALRM, SIG_IGN);
+    std::signal(SIGHUP,  sig_hup);
+
+    // We parse the command line options
+    while ((opt = getopt_long (argc,argv,"vhbf:d:c:D", bot_options, 0)) 
+	   != -1)
+      {
+	switch (opt)
+	  {
+	  case 'h':
+	    print_long_help (argv[0]); 
+	    exit(0);
+	    break;
+	  case 'v':
+	    print_version ();
+	    exit (0);
+	    break;
+	  case 'b':
+	    background = false;
+	    break;
+	  case 'f':
+	    configFile = optarg;
+	    break;
+	  case 'd':
+	    cmd_directory = optarg;
+	    break;
+	  case 'c':
+	    sys_subdir = optarg;
+	    user_subdir = optarg;
+	    break;
+	  case 'u':
+	    user_subdir = optarg;
+	    break;
+	  case 's':
+	    sys_subdir = optarg;
+	    break;
+	  case 'D':
+	    debug = true;
+	    break;
+	  default:
+	    print_short_help (argv[0]); 
+	    std::exit(1);
+	  }
+      }
+
+    DIR * temp;
+    
+    if (! (temp = opendir (String(getenv ("HOME")) + "/.bobotpp/logs")))
+      {
+	mkdir (String(getenv ("HOME")) + "/.bobotpp/logs",
+	       S_IRWXU);
+      }
+    else
+      {
+	closedir (temp);
+      }
+
+    if (!cmd_directory.length ())
+      {
+	if (chdir((user_directory + user_subdir).c_str ()) < 0)
+	  {
+	    if (chdir ((sys_directory + sys_subdir).c_str ()) < 0)
+	      {
+		std::cerr << "Dirs don't exist! Exiting\n";
+		std::exit (2); // no execution
+	      }
+	  }
+      }
+    else
+      {
+	if (chdir (cmd_directory.c_str ()) < 0)
+	  {
+	    std::perror("Error: ");
+	    std::cerr << "Exiting...\n";
+	    std::exit (2);
+	  }
+      }
+
+    print_version ();
+
+    // initialize the Parser
+    Parser::init ();
+
+    if (!debug) {
+      if (background)
+	switch (fork()) {
+	case -1:
+	  std::cout << "Could not run in the background. Exiting...\n";
+	  perror("fork");
+	  exit(1);
+	case 0:
+	  break;
+	default:
+	  std::cout << "Running in the background...\n";
+	  exit(0);
+	}
+    }
+
 #ifdef USESCRIPTS
-  Interp::Startup();
+    Interp::Startup();
 #endif
 
-  b = new Bot(configFile, debug);
-  b->run();
-  delete b;
+    b = new Bot(configFile, debug);
+    b->run();
+    delete b;
 
 #ifdef USESCRIPTS
-  Interp::Shutdown();
+    Interp::Shutdown();
 #endif
-}
+  }
 
 } // static functions and data
 

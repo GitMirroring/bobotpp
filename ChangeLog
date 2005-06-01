@@ -1,4 +1,13 @@
+2005-06-01  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Interp.C (interp_init_helper): Added
+	bot:protection/[none|ban|kick|deop] constants to Scheme
+	(interp_init_helper): Added bot:aop/[yes|no] constants
+
 2005-05-31  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* configure.ac: Release Bobot++ 2.1.7
+	Changed version to 2.18.CVS
 
 	* source/UserList.C (save): Remove workaround for BUG #2
 

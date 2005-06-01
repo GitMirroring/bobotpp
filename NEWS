@@ -10,6 +10,11 @@ IMPORTANT NOTES:
 ====== The News =====================================================
 =====================================================================
 
+Version 2.1.8: 
+
+- Added bot:protection/[none|ban|kick|deop] and bot:aop/[yes|no]
+  constants to the Scheme scripting interface
+
 Version 2.1.7:
 - Fixed a number of small bugs and corner cases
 - Should compile without warnings (GCC 3.4)

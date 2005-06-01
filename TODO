@@ -4,6 +4,8 @@ Done:
 * Abstract DCC support so that DCC FILE may be easily implemented
 * Wrote config database class
 * Compile without warnings
+* bot:protection/[none|no-ban|no-kick|no-deop] constants
+* bot:aop/[no|yes] constants
 
 2.2:
 * Finish Texinfo manual
@@ -14,8 +16,6 @@ Done:
   (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
 * Finish adding hooks/send hooks
-* bot:protection/[none|no-ban|no-kick|no-deop] constants
-* bot:aop/[no|yes] constants
 * Add DCC_CHAT_END hook for Scheme
 
 2.4: 

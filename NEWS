@@ -11,7 +11,6 @@ IMPORTANT NOTES:
 =====================================================================
 
 Version 2.1.8: 
-
 - Added bot:protection/[none|ban|kick|deop] and bot:aop/[yes|no]
   constants to the Scheme scripting interface
 
@@ -20,7 +19,9 @@ Version 2.1.7:
 - Should compile without warnings (GCC 3.4)
 
 Version 2.1.6:
-- The String class has been removed and replaced by std::string
+- The String class implementation has been redone and replaced by one
+  based on std::string (eventually String will be gone entirely, but
+  it a lot of work)
 - Patches from Jos Hulzink <josh@stack.nl> were applied which fix a
   few major bugs in the StringTokenizer (thanks)
 

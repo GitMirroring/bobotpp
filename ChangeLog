@@ -1,3 +1,8 @@
+2005-06-06  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo: Change @vskip 0 to @vskip 0pt to make this work
+	again (thanks dsmith)
+
 2005-06-01  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/Interp.C (interp_init_helper): Added

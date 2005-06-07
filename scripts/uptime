@@ -1,4 +1,6 @@
-(use-modules (ice-9 popen))
+;;; -*- Scheme -*-
+(use-modules (ice-9 popen)
+	     (ice-9 rdelim))
 
 (define (uptime c)
   (let* ((p (open-input-pipe "/usr/bin/uptime"))

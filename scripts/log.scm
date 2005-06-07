@@ -1,6 +1,4 @@
 ;;; simple logging script
-;;; Note that this doesn't get what the bot says
-;;; and logs everything to the same file :(
 
 (use-modules (ice-9 rdelim))
 

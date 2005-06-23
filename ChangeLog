@@ -1,5 +1,8 @@
 2005-06-23  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* bobot++.texinfo (Hooks): Clarified intro text about hooks (order
+	of processing).
+
 	* source/Bot.C (run): Added call to Hooks::DISCONNECT
 	(hooks/disconnect) when the bot is disconnected from the server
 

@@ -564,7 +564,8 @@ your code to use the new functions.
 @node Adding New Commands, Hooks, Scripting, Scripting
 @section Adding New Commands
 
-Adding a new command is simple. To register a new command use @code{bot:addcommand}.  
+Adding a new command is simple. To register a new command use
+@code{bot:addcommand}.
 
 @defun bot:addcommand name func needs-channel? num-of-args min-level
 
@@ -598,17 +599,18 @@ This will display ``Hello World!'' if called as @kbd{!hello} and
 @cindex Background on Hooks
 Hooks are a powerful feature of Bobot++. Hooks are a hybrid of ircII
 and tiny fugue (a MUD bot) hooks with a little bit of extra stuff
-added in. The basic idea of a hook if that you match a text against
-regular expression and call a function if text in a message matches
-that regex. The different types of hooks provided by Bobot++
-correspond to the different classes of messages that Bobot++ can
-recieve. A Hook also has several properties, including its priority
-and whether or not it is a fallthrough hook. Higher priority hooks are
-executed before lower priority hooks and fallthrough hooks are
-executed before non-fallthrough hooks of the same priority. A
-fallthrough hook can match and processing of hooks will continue; as
-soon as the first non-fallthrough hooks matches processing of hooks
-stops.
+added in. A hook is called when a regular expression is matched
+against a message sent to or by the bot.
+
+Bobot++ uses different hook types for each IRC message type, and also
+includes a hook for accessing raw irc messages. Hooks are tagged with
+a priority and a flag that specifies whether to call the next hook
+that matches after calling the current one or to stop
+processing. 
+
+Hooks are processed from the highest to lowest priority, with
+fallthrough hooks of equal priority to non-fallthrough hooks being
+executed first.
 
 @menu
 * Creating a Hook::             
@@ -685,6 +687,10 @@ This hook gets called when someone changes thir nickname from
 @end defun
 
 @defun hooks/disconnect server
+This is called when the bot is disconnected from a server
+unintentionally. @code{hooks/signoff} is called when the bot purposefully
+disconnected. The hook function is passed the hostname of the
+server it was disconnected from.
 @end defun
 
 @defun hooks/flood nick

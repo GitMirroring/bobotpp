@@ -684,8 +684,7 @@ This hook gets called when someone changes thir nickname from
 @defun hooks/ctcp-reply nick command rest
 @end defun
 
-@defun hooks/disconnect ?
-[ Is this ever called?  I can't find it in the source ]
+@defun hooks/disconnect server
 @end defun
 
 @defun hooks/flood nick

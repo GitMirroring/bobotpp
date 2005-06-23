@@ -1,6 +1,10 @@
 2005-06-23  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/Bot.C (run): Added call to Hooks::DISCONNECT
+	(hooks/disconnect) when the bot is disconnected from the server
+
 	* bobot++.texinfo: Applied documentation patch from Dale P. Smith
+	(Hook Types): Added hooks/disconnect argument
 
 2005-06-06  Clinton Ebadi  <clinton@unknownlamer.org>
 

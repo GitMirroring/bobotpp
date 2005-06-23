@@ -636,8 +636,7 @@ write docs
 
  -- Function: hooks/ctcp-reply nick command rest
 
- -- Function: hooks/disconnect ?
-     [ Is this ever called?  I can't find it in the source ]
+ -- Function: hooks/disconnect server
 
  -- Function: hooks/flood nick
 
@@ -1106,29 +1105,29 @@ Function Index
 * hooks/action:                          Hook Types.          (line  22)
 * hooks/ctcp:                            Hook Types.          (line  36)
 * hooks/ctcp-reply:                      Hook Types.          (line  38)
-* hooks/dcc/chat-begin:                  Hook Types.          (line  80)
-* hooks/dcc/chat-message:                Hook Types.          (line  84)
+* hooks/dcc/chat-begin:                  Hook Types.          (line  79)
+* hooks/dcc/chat-message:                Hook Types.          (line  83)
 * hooks/disconnect:                      Hook Types.          (line  40)
-* hooks/flood:                           Hook Types.          (line  43)
-* hooks/invite:                          Hook Types.          (line  45)
-* hooks/join:                            Hook Types.          (line  47)
-* hooks/kick:                            Hook Types.          (line  49)
-* hooks/leave:                           Hook Types.          (line  51)
-* hooks/message:                         Hook Types.          (line  56)
-* hooks/mode:                            Hook Types.          (line  54)
+* hooks/flood:                           Hook Types.          (line  42)
+* hooks/invite:                          Hook Types.          (line  44)
+* hooks/join:                            Hook Types.          (line  46)
+* hooks/kick:                            Hook Types.          (line  48)
+* hooks/leave:                           Hook Types.          (line  50)
+* hooks/message:                         Hook Types.          (line  55)
+* hooks/mode:                            Hook Types.          (line  53)
 * hooks/nickname:                        Hook Types.          (line  30)
-* hooks/notice:                          Hook Types.          (line  58)
-* hooks/part:                            Hook Types.          (line  52)
-* hooks/public:                          Hook Types.          (line  60)
-* hooks/public-notice:                   Hook Types.          (line  62)
-* hooks/raw:                             Hook Types.          (line  64)
-* hooks/send/action:                     Hook Types.          (line  76)
-* hooks/send/ctcp:                       Hook Types.          (line  78)
-* hooks/send/message:                    Hook Types.          (line  74)
-* hooks/send/public:                     Hook Types.          (line  72)
+* hooks/notice:                          Hook Types.          (line  57)
+* hooks/part:                            Hook Types.          (line  51)
+* hooks/public:                          Hook Types.          (line  59)
+* hooks/public-notice:                   Hook Types.          (line  61)
+* hooks/raw:                             Hook Types.          (line  63)
+* hooks/send/action:                     Hook Types.          (line  75)
+* hooks/send/ctcp:                       Hook Types.          (line  77)
+* hooks/send/message:                    Hook Types.          (line  73)
+* hooks/send/public:                     Hook Types.          (line  71)
 * hooks/signoff:                         Hook Types.          (line  34)
-* hooks/timer:                           Hook Types.          (line  66)
-* hooks/topic:                           Hook Types.          (line  70)
+* hooks/timer:                           Hook Types.          (line  65)
+* hooks/topic:                           Hook Types.          (line  69)
 
 
 File: bobot++.info,  Node: Variable Index,  Prev: Function Index,  Up: Top
@@ -1172,13 +1171,13 @@ Node: Adding New Commands19150
 Node: Hooks20473
 Node: Creating a Hook21452
 Node: Hook Types22635
-Node: Scheme User Levels25478
-Node: Sending Messages26612
-Node: High Level Message Functions27228
-Node: Low Level Message Functions27851
-Node: Misc Scripting Stuff28619
-Node: Concept Index35195
-Node: Function Index35414
-Node: Variable Index45258
+Node: Scheme User Levels25422
+Node: Sending Messages26556
+Node: High Level Message Functions27172
+Node: Low Level Message Functions27795
+Node: Misc Scripting Stuff28563
+Node: Concept Index35139
+Node: Function Index35358
+Node: Variable Index45202
 
 End Tag Table

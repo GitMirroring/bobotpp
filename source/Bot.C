@@ -411,7 +411,7 @@ Bot::waitForInput()
     if (thisTime->tm_sec == 0)
       {
 	char s[6];
-	std::sprintf(s, "%2d:%2d", thisTime->tm_hour, thisTime->tm_min);
+	std::snprintf(s, 6, "%02d:%02d", thisTime->tm_hour, thisTime->tm_min);
 	
 	botInterp->RunHooks(Hook::TIMER, String(s),
 			    scm_list_n (Utils::str2scm (std::string (s)), 

@@ -1,5 +1,9 @@
 2005-06-23  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/Bot.C (waitForInput): Use %02d when formatting
+	Hooks::TIMER argument instead of %2d, and switch to snprintf to
+	enforce max length
+
 	* bobot++.texinfo (Hooks): Clarified intro text about hooks (order
 	of processing).
 

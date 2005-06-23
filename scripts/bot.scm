@@ -7,4 +7,5 @@
 (define-module (bobotpp bot))
 
 (set-module-uses! %module-public-interface
-		  (list the-bot-module))
+		  (list (module-ref (resolve-module '(guile-user) #f)
+				    'the-bot-module)))

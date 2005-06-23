@@ -1,5 +1,23 @@
 2005-06-23  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/Commands.C (Notice): Commented out check/abort if target
+	is a channel (there doesn't seem to be a reason for this to not work)
+
+	* source/Interp.C (interp_init_helper): Register bot:notice with scheme
+
+	* bobot++.texinfo (High Level Message Functions): Document bot:notice
+
+	* source/Message.H: Added operator== to Message (tests for error
+	code equality)
+
+	* source/Commands.C: Removed message type macros
+
+	* source/Message.H: Moved message type macros to Message.H
+
+	* source/ScriptCommands.C (sendNotice): Implemented sendNotice
+
+	* source/ScriptCommands.H: Uncomment sendNotice
+
 	* source/Bot.C (waitForInput): Use %02d when formatting
 	Hooks::TIMER argument instead of %2d, and switch to snprintf to
 	enforce max length

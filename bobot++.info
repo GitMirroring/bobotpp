@@ -749,6 +749,11 @@ File: bobot++.info,  Node: High Level Message Functions,  Next: Low Level Messag
      The same as if a user typed `/msg nick message' to their IRC
      client.
 
+ -- Function: bot:notice target message
+     Sends MESSAGE as a NOTICE to TARGET. TARGET may be a user (nick)
+     or a channel. This returns `#t' if the message was sent
+     successfull, `#f' otherwise.
+
 
 File: bobot++.info,  Node: Low Level Message Functions,  Prev: High Level Message Functions,  Up: Sending Messages
 
@@ -1077,6 +1082,8 @@ Function Index
                                                               (line 111)
 * bot:nick:                              Misc Scripting Stuff.
                                                               (line 114)
+* bot:notice:                            High Level Message Functions.
+                                                              (line  20)
 * bot:op:                                Misc Scripting Stuff.
                                                               (line 117)
 * bot:part:                              Misc Scripting Stuff.
@@ -1179,10 +1186,10 @@ Node: Hook Types22496
 Node: Scheme User Levels25525
 Node: Sending Messages26659
 Node: High Level Message Functions27275
-Node: Low Level Message Functions27898
-Node: Misc Scripting Stuff28666
-Node: Concept Index35242
-Node: Function Index35461
-Node: Variable Index45305
+Node: Low Level Message Functions28104
+Node: Misc Scripting Stuff28872
+Node: Concept Index35448
+Node: Function Index35667
+Node: Variable Index45655
 
 End Tag Table

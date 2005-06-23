@@ -1,4 +1,4 @@
-; -*- guile-scheme -*-
+; -*- scheme -*-
 (use-modules (ice-9 slib))
 
 (require 'coerce)

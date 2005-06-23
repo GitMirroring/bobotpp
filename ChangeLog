@@ -1,3 +1,7 @@
+2005-06-23  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo: Applied documentation patch from Dale P. Smith
+
 2005-06-06  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* bobot++.texinfo: Change @vskip 0 to @vskip 0pt to make this work

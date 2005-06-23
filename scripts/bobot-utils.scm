@@ -15,6 +15,7 @@
 			      (string-append (getenv "HOME")
 					     "/.bobotpp/scripts/")
 			      bot:sys-scripts-dir))
+
 (define-public %bot:load-extensions %load-extensions)
 
 ;;; bot:log: Write as many messages as you want to the log.  If the

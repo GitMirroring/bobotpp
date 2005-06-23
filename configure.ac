@@ -30,6 +30,7 @@ AC_ARG_ENABLE(scripting,
 [
   GUILE_PROGS
   GUILE_FLAGS
+  GUILE_SITE_DIR
   AC_DEFINE(USESCRIPTS,1)
   AC_DEFINE(MULTITHREAD,1)
 ])
@@ -60,6 +61,7 @@ dnl Checks for libraries.
 AC_CHECK_LIB(crypt, crypt, [LDFLAGS="-lcrypt $LDFLAGS]")
 AC_CHECK_LIB(socket, socket, [LDFLAGS="-lsocket $LDFLAGS]")
 AC_CHECK_LIB(nsl, connect, [LDFLAGS="-lnsl $LDFLAGS]")
+
 dnl CC++ is special (no function to check_lib on
 dnl AC_CHECK_PROG(CCGNU_FOUND, [ccgnu2-config],
 dnl			     [yes], [no])

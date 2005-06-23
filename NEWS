@@ -22,6 +22,9 @@ Version 2.1.8:
       etc.)
   + Message Sending
     * Implemented bot:notice
+  + Misc
+    * Added (bobotpp bot) module that modules may use to gain access
+      to the bobot++ functions
 
 
 Version 2.1.7:

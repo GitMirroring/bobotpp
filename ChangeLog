@@ -1,5 +1,8 @@
 2005-06-23  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* scripts/bot.scm: Added file ((bobotpp bot) module for other
+	modules to gain access to bobot++ interface)
+
 	* source/Commands.C (Notice): Commented out check/abort if target
 	is a channel (there doesn't seem to be a reason for this to not work)
 

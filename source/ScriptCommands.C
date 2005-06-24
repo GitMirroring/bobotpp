@@ -658,16 +658,10 @@ ScriptCommands::sendNotice (SCM to, SCM message)
   VERIFY_STRING (to);
   VERIFY_STRING (message);
 
-  if (Commands::Notice (Interp::bot, 
-			Utils::scm2str (to),
-			Utils::scm2str (message))
-      == Ok)
-    {
-      return SCM_BOOL_T;
-    }
-  else
-    {
-      return SCM_BOOL_F;
-    }
+  return (scm_long2num 
+	  (Commands::Notice (Interp::bot, 
+			     Utils::scm2str (to),
+			     Utils::scm2str (message)).getCode ()));
+  
 }
 #endif

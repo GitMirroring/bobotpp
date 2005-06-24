@@ -25,6 +25,8 @@ Version 2.1.8:
   + Misc
     * Added (bobotpp bot) module that modules may use to gain access
       to the bobot++ functions
+- Documentation
+  + Merged documentation patch from Dale Smith (thanks)
 
 
 Version 2.1.7:
@@ -65,7 +67,7 @@ Version 2.1.4: DCC Support Enhancements
 Version 2.1.3: Something
 - The flood rate can now be set using !setfloodrate INTEGER. The
 default is two messages per second before the bot will ignore
-you. (thanks to Björn Gustavsson for requesting this)
+you. (thanks to BjÃ¶rn Gustavsson for requesting this)
 - The flood rate may also be set from Scheme using (bot:setfloodrate
 integer)
 - A very large crash bug has been fixed. Previously, if an undefined

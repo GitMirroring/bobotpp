@@ -471,13 +471,19 @@ Commands::Msg(Bot *bot, String who, String message)
   CHECK_CONNECTION;
 
   if (who == "")
-    return EmptyAddressee;
+    {
+      return EmptyAddressee;
+    }
 
   if (Utils::channel_p(who))
-    return NotToChannel;
+    {
+      return Commands::Say (bot, who, message);
+    }
 
   if (message == "")
-    return EmptyMessage;
+    {
+      return EmptyMessage;
+    }
 
   QUEUE->sendPrivmsg(who, message);
 
@@ -599,8 +605,8 @@ Commands::Say(Bot *bot, String channel, String message)
 {
   CHECK_CONNECTION;
 
-//   if (!CHANNEL(channel))
-//     return NotOnChannel(channel);
+  if (!CHANNEL(channel))
+    return NotOnChannel(channel);
 
   QUEUE->sendPrivmsg(channel, message);
 

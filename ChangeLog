@@ -1,3 +1,11 @@
+2005-06-24  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/ScriptCommands.C (sendNotice): Returns error code instead
+	of just #t or #f
+
+	* source/Commands.C (Say): Check to make sure target is a channel
+	(Msg): Extended to send messages to channels
+
 2005-06-23  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* scripts/bot.scm: Added file ((bobotpp bot) module for other

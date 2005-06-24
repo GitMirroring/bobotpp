@@ -820,8 +820,7 @@ The same as if a user typed @code{/msg nick message} to their IRC client.
 
 @defun bot:notice target message
 Sends @var{message} as a NOTICE to @var{target}. @var{target} may be a
-user (nick) or a channel. This returns @code{#t} if the message was
-sent successfull, @code{#f} otherwise.
+user (nick) or a channel. This returns 0 on success.
 @end defun
 
 @node Low Level Message Functions,  , High Level Message Functions, Sending Messages

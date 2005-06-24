@@ -1,5 +1,7 @@
 2005-06-24  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* All: Updated FSF street address
+
 	* source/Commands.C (Msg): Move body of Say to an if inside of this
 	(Say): Just call Msg
 

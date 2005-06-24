@@ -25,6 +25,8 @@ Version 2.1.8:
   + Misc
     * Added (bobotpp bot) module that modules may use to gain access
       to the bobot++ functions
+    * bot:msg and bot:say may both send to channels and users (instead
+      of bot:msg for users and bot:say for channels)
 - Documentation
   + Merged documentation patch from Dale Smith (thanks)
 

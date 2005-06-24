@@ -477,7 +477,10 @@ Commands::Msg(Bot *bot, String who, String message)
 
   if (Utils::channel_p(who))
     {
-      return Commands::Say (bot, who, message);
+      if (!CHANNEL(who))
+	{
+	  return NotOnChannel (who);
+	}
     }
 
   if (message == "")
@@ -603,14 +606,7 @@ Commands::Reconnect(Bot *bot)
 Message
 Commands::Say(Bot *bot, String channel, String message)
 {
-  CHECK_CONNECTION;
-
-  if (!CHANNEL(channel))
-    return NotOnChannel(channel);
-
-  QUEUE->sendPrivmsg(channel, message);
-
-  return Ok;
+  return Commands::Msg (bot, channel, message);
 }
 
 

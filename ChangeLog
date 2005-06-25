@@ -1,3 +1,11 @@
+2005-06-25  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Main.C (real_main): Enable Guile debugging mode when
+	--debug is used
+
+	* source/Interp.C (interp_post_startup_helper): Return
+	SCM_UNSPECIFIED instead of 0
+
 2005-06-24  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* All: Updated FSF street address

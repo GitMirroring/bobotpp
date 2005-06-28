@@ -20,6 +20,8 @@ Version 2.1.8:
     * hooks/disconnect is now called when the bot is disconnected from the
       server unintentionally (network connection timeout, server died,
       etc.)
+    * hooks/action is now passed the user's nick instead of the full
+      address like all other hooks
   + Message Sending
     * Implemented bot:notice
     * bot:msg and bot:say may both send to channels and users (instead

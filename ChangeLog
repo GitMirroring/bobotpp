@@ -1,5 +1,8 @@
 2005-06-28  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/Parser.C (parseCTCP): Hook::ACTION is now passed
+	from->getNick () instead of from->getAddress () (consistency fix)
+
 	* source/Main.C: Merged error handling patch from dsmith
 
 	* source/Parser.C: Merged error handling

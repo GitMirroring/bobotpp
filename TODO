@@ -7,21 +7,16 @@ Done:
 * bot:protection/[none|no-ban|no-kick|no-deop] constants
 * bot:aop/[no|yes] constants
 * Utils::valid_nickname_p should have a configurable max nick length
+* More detailed script error reporting
+* Commands::sendCTCP, Commands::sendCTCPReply
 
 2.2:
 * Finish Texinfo manual
-* Register a lazy catch handler (in Interp::Startup) that prints more
-   debug info to the log (filename, line number, column number,
-   etc.). Check the mod_guile source for the lazy catch handler in it.
-* Utils::valid_nickname_p should have a configurable max nick length
-   (now that most networks allow for longer than nine character
-   nicks). This is dependant upon the new configuration system
 * Finish adding commands to Scheme for sending messages
   (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
 * Finish adding hooks/send hooks
 * Add DCC_CHAT_END hook for Scheme
-* Commands::sendCTCP, Commands::sendCTCPReply
 
 2.4: 
 * Use configuration database class

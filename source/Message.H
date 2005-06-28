@@ -56,7 +56,7 @@ struct Message {
 #define AlreadyInShitlist(m, mc) (Message(-22, (m) + " is already in shitlist on channel(s) " + (mc)))
 #define EmptyMessage (Message(-23, "Can not send an empty message"))
 #define EmptyAddressee (Message(-24, "Can not send to nobody"))
-#define NotToChannel (Message(-25, "Can not send to a channel. Use \"say\" instead."))
+#define NotToChannel (Message(-25, "Can not send to a channel."))
 #define NotConnected (Message(-26, "Not connected."))
 
 #endif

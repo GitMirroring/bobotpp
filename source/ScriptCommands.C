@@ -647,11 +647,27 @@ ScriptCommands::sendCTCP(SCM to, SCM command , SCM message)
   VERIFY_STRING(command);
   VERIFY_STRING(message);
 
-  IQUEUE->sendCTCP (Utils::scm2str (to), Utils::scm2str (command),
-		    Utils::scm2str (message));
+  Commands::CTCP (Interp::bot, Utils::scm2str (to), 
+		      Utils::scm2str (command),
+		      Utils::scm2str (message));
 
   return SCM_UNSPECIFIED;
 }
+
+SCM
+ScriptCommands::sendCTCPReply (SCM to, SCM command , SCM message)
+{
+  VERIFY_STRING(to);
+  VERIFY_STRING(command);
+  VERIFY_STRING(message);
+
+  Commands::CTCPReply (Interp::bot, Utils::scm2str (to), 
+		       Utils::scm2str (command),
+		       Utils::scm2str (message));
+
+  return SCM_UNSPECIFIED;
+}
+
 
 SCM
 ScriptCommands::sendNotice (SCM to, SCM message)

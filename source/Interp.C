@@ -200,8 +200,10 @@ interp_init_helper (void* unused)
 		      (SCMFunc)ScriptCommands::sendDCCChatMessage);
 
   // "Low Level" Message functuions
-  scm_c_define_gsubr ("bot:send-CTCP", 3, 0, 0,
+  scm_c_define_gsubr ("bot:send-ctcp", 3, 0, 0,
 		      (SCMFunc)ScriptCommands::sendCTCP);
+  scm_c_define_gsubr ("bot:send-ctcp-reply", 3, 0, 0,
+		      (SCMFunc)ScriptCommands::sendCTCPReply);
 }
 
 #undef bot_new_procedure

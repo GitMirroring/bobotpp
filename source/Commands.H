@@ -36,6 +36,8 @@ public:
   static Message AddServer(Bot *, String, String);
   static Message Ban(Bot *, String, String);
   static Message ChangeLevel(Bot *, String, String, int);
+  static Message CTCP (Bot*, std::string, std::string, std::string);
+  static Message CTCPReply (Bot*, std::string, std::string, std::string);
   static Message Cycle(Bot *, String);
   static Message Deban(Bot *, String, String);
   static Message DelServer(Bot *, int);

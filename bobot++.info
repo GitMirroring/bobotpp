@@ -765,7 +765,7 @@ before using these. If you have no idea what these do, read rfc 2812
 (IRC Client Protocol) and CTCP spec. These functions all return
 `*unspecified*' always, so don't use the return value for anything.
 
- -- Function: bot:send-CTCP to command message
+ -- Function: bot:send-ctcp to command message
      `to' is the target of your CTCP message, `command' is the CTCP
      command, and `message' is the message (or arguments) of the
      command. Make sure to `bot:ctcp-quote' the message!
@@ -1093,7 +1093,7 @@ Function Index
                                                               (line 123)
 * bot:say:                               High Level Message Functions.
                                                               (line   7)
-* bot:send-CTCP:                         Low Level Message Functions.
+* bot:send-ctcp:                         Low Level Message Functions.
                                                               (line  13)
 * bot:sent-to-me?:                       Misc Scripting Stuff.
                                                               (line 198)

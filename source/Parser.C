@@ -428,8 +428,8 @@ Parser::parseJoin (ServerConnection * cnx, Person * from, String rest)
 	{
 	  // This is a part of the antispoof code
 	  ch->getUser (n)->userkey = Utils::get_key ();
-	  cnx->queue->sendCTCP (n, "PING",
-				ch->getUser (n)->userkey + " " + c);
+	  Commands::CTCP (cnx->bot, n, "PING", 
+			  ch->getUser (n)->userkey + " " + c);
 	}
     }
 
@@ -830,29 +830,36 @@ Parser::parseCTCP (ServerConnection * cnx,
 					      SCM_UNDEFINED));
 #endif
   if (command == "PING")
-    cnx->queue->sendCTCPReply (nick, "PING", rest);
+    {
+      Commands::CTCPReply (cnx->bot, nick, "PING", rest);
+    }
   else if (command == "VERSION")
     {
-      cnx->queue->sendCTCPReply (nick, "VERSION", cnx->bot->versionString);
+      Commands::CTCPReply (cnx->bot, nick, "VERSION", 
+			   cnx->bot->versionString);
     }
   else if (command == "CLOCK")
     {
       time_t diff = time (NULL) - cnx->bot->startTime;
-      cnx->queue->sendCTCPReply (nick, "CLOCK",
-				 String ("elapsed time: ") +
-				 String ((long) (diff / 86400)) +
-				 "d" +
-				 String ((long) (diff % 86400) /
-					 3600) + "h" +
-				 String ((long) (diff % 3600) / 60) +
-				 "m" + String ((long) (diff % 60)) + "s");
+      Commands::CTCPReply (cnx->bot, nick, "CLOCK",
+			   String ("elapsed time: ") +
+			   String ((long) (diff / 86400)) +
+			   "d" +
+			   String ((long) (diff % 86400) /
+				   3600) + "h" +
+			   String ((long) (diff % 3600) / 60) +
+			   "m" + String ((long) (diff % 60)) + "s");
     }
   else if (command == "COMMAND")
-    cnx->queue->sendCTCPReply (nick,
-			       "COMMAND", String (cnx->bot->commandChar));
+    {
+      Commands::CTCPReply (cnx->bot, nick,
+			   "COMMAND", String (cnx->bot->commandChar));
+    }
   else if (command == "LAG")
-    cnx->queue->sendCTCPReply (nick, "LAG",
-			       String ((long) cnx->lag) + " second(s)");
+    {
+      Commands::CTCPReply (cnx->bot, nick, "LAG",
+			   String ((long) cnx->lag) + " second(s)");
+    }
   else if (command == "DCC")
     {
       StringTokenizer st2 (rest);

@@ -6,6 +6,7 @@ Done:
 * Compile without warnings
 * bot:protection/[none|no-ban|no-kick|no-deop] constants
 * bot:aop/[no|yes] constants
+* Utils::valid_nickname_p should have a configurable max nick length
 
 2.2:
 * Finish Texinfo manual
@@ -20,6 +21,7 @@ Done:
 * Add util functions for doing stuff like quoting CTCP messages
 * Finish adding hooks/send hooks
 * Add DCC_CHAT_END hook for Scheme
+* Commands::sendCTCP, Commands::sendCTCPReply
 
 2.4: 
 * Use configuration database class

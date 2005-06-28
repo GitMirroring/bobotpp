@@ -648,7 +648,8 @@ ScriptCommands::sendCTCP(SCM to, SCM command , SCM message)
   VERIFY_STRING(message);
 
   IQUEUE->sendCTCP (Utils::scm2str (to), Utils::scm2str (command),
-		   Utils::scm2str (message));
+		    Utils::scm2str (message));
+
   return SCM_UNSPECIFIED;
 }
 

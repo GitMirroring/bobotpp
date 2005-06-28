@@ -46,7 +46,7 @@ namespace Utils {
   bool channel_p (std::string);
   bool wildcard_p (std::string);
   bool valid_channel_name_p (std::string);
-  bool valid_nickname_p (std::string);
+  bool valid_nickname_p (const Bot *, std::string);
   bool IP_p (std::string);
   
   std::string level2str (int);

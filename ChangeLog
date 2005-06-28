@@ -1,3 +1,23 @@
+2005-06-27  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* examples/bot.conf (maxnicklength): Update example config
+
+	* source/Utils.C (valid_nickname_p): Use b->MAX_NICKLENGTH
+
+	* source/Bot.C (readConfig): Look for MAXNICKLENGTH parameter
+
+	* source/Bot.H: Added MAX_NICKLENGTH member
+
+	* source/Utils.H (valid_nickname_p): Now takes Bot* as first argument
+
+	* source/Commands.C (Msg): Send multiple PRIVMSGs when a message
+	is multiple lines
+
+	* source/UserCommands.C (SetVersion): Convert to use Commands::Notice
+
+	* source/Commands.C (Notice): Send multiple NOTICEs when a message
+	is multiple lines
+
 2005-06-25  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/Main.C (real_main): Enable Guile debugging mode when

@@ -770,6 +770,13 @@ before using these. If you have no idea what these do, read rfc 2812
      command, and `message' is the message (or arguments) of the
      command. Make sure to `bot:ctcp-quote' the message!
 
+ -- Function: bot:send-ctcp-reply to command message
+     `to' is the target of your CTCP reply, `command' is the CTCP
+     command, and `message' is the message (or arguments) of the
+     command. Make sure to `bot:ctcp-quote' the message!
+
+     This is used to reply to a ctcp that the bot has received.
+
 
 File: bobot++.info,  Node: Misc Scripting Stuff,  Prev: Sending Messages,  Up: Scripting
 
@@ -1095,6 +1102,8 @@ Function Index
                                                               (line   7)
 * bot:send-ctcp:                         Low Level Message Functions.
                                                               (line  13)
+* bot:send-ctcp-reply:                   Low Level Message Functions.
+                                                              (line  18)
 * bot:sent-to-me?:                       Misc Scripting Stuff.
                                                               (line 198)
 * bot:server:                            Misc Scripting Stuff.
@@ -1186,9 +1195,9 @@ Node: Scheme User Levels25525
 Node: Sending Messages26659
 Node: High Level Message Functions27275
 Node: Low Level Message Functions28055
-Node: Misc Scripting Stuff28823
-Node: Concept Index35399
-Node: Function Index35618
-Node: Variable Index45606
+Node: Misc Scripting Stuff29130
+Node: Concept Index35706
+Node: Function Index35925
+Node: Variable Index46056
 
 End Tag Table

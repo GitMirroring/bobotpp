@@ -1051,7 +1051,8 @@ Parser::parseScriptFunction (ServerConnection * cnx,
   struct wrapper_data wd;
   wd.func = scmFunc;
   wd.args = args_list;
-  gh_catch (SCM_BOOL_T, (scm_t_catch_body) scm_apply_wrapper,
-	    (void *) &wd, (scm_t_catch_handler) Interp::ErrorHandler, 0);
+  scm_internal_catch (SCM_BOOL_T,
+		      (scm_t_catch_body) lazy_apply_wrapper, (void *) &wd,
+		      (scm_t_catch_handler) empty_handler, 0);
 }
 #endif

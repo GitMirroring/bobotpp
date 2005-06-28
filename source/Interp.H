@@ -38,7 +38,8 @@ struct wrapper_data {
   SCM args;
 };
 
-SCM scm_apply_wrapper(void *);
+SCM lazy_apply_wrapper(void *);
+SCM empty_handler(void *, SCM, SCM);
 
 class Interp {
 public:

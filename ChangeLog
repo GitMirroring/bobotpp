@@ -1,5 +1,7 @@
 2005-06-28  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/Main.C (namespace): Added debug-scripts option
+
 	* source/Parser.C (parseCTCP): Hook::ACTION is now passed
 	from->getNick () instead of from->getAddress () (consistency fix)
 

@@ -53,6 +53,9 @@ namespace
       { "config", required_argument, 0, 'c'},
       { "sys-config", required_argument, 0, 's'},
       { "user-config", required_argument, 0, 'u'},
+#ifdef USESCRIPTS
+      { "debug-scripts", no_argument, 0, 'S' },
+#endif
       { "debug", no_argument, 0, 'D' }
     };
 
@@ -117,6 +120,9 @@ namespace
       "                            dir is not found.\n"
       "[--debug][-D]               Makes Bobot++ print debugging info and run in\n"
       "                            the foreground"
+#ifdef USESCRIPTS
+      "\n[--debug-scripts][-S]       Turns on Guile debugging evaluator"
+#endif
 		<< std::endl
 		<< std::endl
 		<< "The default configuration is read from\n"
@@ -138,13 +144,14 @@ namespace
       std::string (getenv ("HOME")) + "/.bobotpp/config/";
     String user_subdir = "default";
     bool debug = false;
+    bool script_debug = false;
 
     std::signal(SIGPIPE, SIG_IGN);
     std::signal(SIGALRM, SIG_IGN);
     std::signal(SIGHUP,  sig_hup);
 
     // We parse the command line options
-    while ((opt = getopt_long (argc,argv,"vhbf:d:c:D", bot_options, 0)) 
+    while ((opt = getopt_long (argc,argv,"vhbf:d:c:DS", bot_options, 0)) 
 	   != -1)
       {
 	switch (opt)
@@ -178,6 +185,9 @@ namespace
 	    break;
 	  case 'D':
 	    debug = true;
+	    break;
+	  case 'S':
+	    script_debug = true;
 	    break;
 	  default:
 	    print_short_help (argv[0]); 
@@ -242,7 +252,7 @@ namespace
 
 #ifdef USESCRIPTS
     Interp::Startup();
-    if (debug)
+    if (debug || script_debug)
       {
 	SCM_DEVAL_P = 1;
 	SCM_RECORD_POSITIONS_P = 1;

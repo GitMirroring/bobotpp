@@ -34,6 +34,8 @@ Version 2.1.8:
   + Debugging
     * The debugging evaluator is now enabled when --debug is passed to
       the bot
+    * New command line option: --debug-scripts enabled the debugging
+      evaluator while running everything else normally
     * Merged error handling patch from Dale Smith. This adds detailed
       errors and backtraces when --debug is passed to Bobot++.
 - Documentation

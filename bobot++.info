@@ -302,6 +302,10 @@ the following command line arguments:
    * `[--debug][-D]' Makes Bobot++ print debugging info and run in the
      foreground
 
+   * `[--debug-scripts][-S]' Enabled the Guile debugging evaluator for
+     verbose script errors and backtraces while still running the bot
+     in the background.
+
    The default configuration is read from
 `$HOME/.bobotpp/config/default/' and then `/etc/bobotpp/default/' if
 the user config is not found.
@@ -1182,22 +1186,22 @@ Node: bot.users5655
 Node: Configuration File Placement6558
 Node: Using the Bot7260
 Node: Starting the Bot7510
-Node: User Levels8853
-Node: Protection10309
-Node: Automatic Op10917
-Node: Built-In Commands11206
-Node: Scripting18185
-Node: Adding New Commands19150
-Node: Hooks20473
-Node: Creating a Hook21313
-Node: Hook Types22496
-Node: Scheme User Levels25525
-Node: Sending Messages26659
-Node: High Level Message Functions27275
-Node: Low Level Message Functions28055
-Node: Misc Scripting Stuff29130
-Node: Concept Index35706
-Node: Function Index35925
-Node: Variable Index46056
+Node: User Levels9019
+Node: Protection10475
+Node: Automatic Op11083
+Node: Built-In Commands11372
+Node: Scripting18351
+Node: Adding New Commands19316
+Node: Hooks20639
+Node: Creating a Hook21479
+Node: Hook Types22662
+Node: Scheme User Levels25691
+Node: Sending Messages26825
+Node: High Level Message Functions27441
+Node: Low Level Message Functions28221
+Node: Misc Scripting Stuff29296
+Node: Concept Index35872
+Node: Function Index36091
+Node: Variable Index46222
 
 End Tag Table

@@ -2,6 +2,9 @@
 
 	* bobot++.texinfo (Configuration): Swapped order of config file
 	placement and config files
+	(User Levels): users not found in the user list *can* execute
+	commands as bot:user-none now.
+	(Low Level Message Functions): Changed a few @code{}s to @var{}s
 
 2005-06-28  Clinton Ebadi  <clinton@unknownlamer.org>
 

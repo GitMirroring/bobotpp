@@ -1,5 +1,11 @@
 2005-06-29  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* configure.ac: Release 2.1.8
+
+	* source/Parser.C: Include Commands.H (fixes --disable-scripting build)
+
+	* source/Bot.C (Bot): Fix to make a --disable-scripting build work
+
 	* bobot++.texinfo (Configuration): Swapped order of config file
 	placement and config files
 	(User Levels): users not found in the user list *can* execute

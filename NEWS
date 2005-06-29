@@ -46,6 +46,8 @@ Version 2.1.8:
     embedded newline
   + Max nick length is now configurable via 'maxnicklength' option in
     bot.conf (defaults to 9)
+- The bot now builds with --disable-scripting again (this is my fault,
+  I haven't built without it in a long time)
 
 
 Version 2.1.7:

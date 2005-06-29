@@ -26,6 +26,7 @@
 #include "StringTokenizer.H"
 #include "Parser.H"
 #include "UserCommands.H"
+#include "Commands.H"
 #include "Macros.H"
 #include "Utils.H"
 #include "ShitList.H"
@@ -427,9 +428,9 @@ Parser::parseJoin (ServerConnection * cnx, Person * from, String rest)
 	  && !(ch->getUser (n)->mode & User::OP_MODE) && cnx->bot->iAmOp (c))
 	{
 	  // This is a part of the antispoof code
-	  ch->getUser (n)->userkey = Utils::get_key ();
+	  ch->getUser(n)->userkey = Utils::get_key ();
 	  Commands::CTCP (cnx->bot, n, "PING", 
-			  ch->getUser (n)->userkey + " " + c);
+			  ch->getUser(n)->userkey + " " + c);
 	}
     }
 

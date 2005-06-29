@@ -1,6 +1,7 @@
 2005-06-29  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* configure.ac: Release 2.1.8
+	Change version to 2.1.9CVS
 
 	* source/Parser.C: Include Commands.H (fixes --disable-scripting build)
 

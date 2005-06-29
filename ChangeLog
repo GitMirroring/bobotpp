@@ -1,4 +1,11 @@
+2005-06-29  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo (Configuration): Swapped order of config file
+	placement and config files
+
 2005-06-28  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo: @vskip Opt... => @vskip 0pt...
 
 	* source/Main.C (namespace): Added debug-scripts option
 

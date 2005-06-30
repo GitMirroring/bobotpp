@@ -1,5 +1,13 @@
 2005-06-29  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* bobot++.texinfo: Updated copyright years, changed "applies to
+	2.1.5" to 2.2
+
+	* source/Socket.C (readLine): return buf.substr (0, pos) instead
+	of using the String char * constructor (this should be faster,
+	especially for long strings since a simple copy is used instead of
+	going over each char until nul is encountered)
+
 	* configure.ac: Release 2.1.8
 	Change version to 2.1.9CVS
 

@@ -233,14 +233,14 @@ ServerQueue::sendPrivmsg(String dest, String message)
 						     str2scm
 						     (message), SCM_UNDEFINED));
     else
-      Interp::bot->botInterp->RunHooks (Hook::SEND_MESSAGE,
-					Interp::bot->nickName + " " +
-					message,
-					scm_listify (Utils::
-						     str2scm (Interp::bot->nickName),
-						     Utils::
-						     str2scm
-						     (message), SCM_UNDEFINED));
+      Interp::bot->botInterp->RunHooks 
+	(Hook::SEND_MESSAGE,
+	 Interp::bot->nickName + " " + dest +
+	 message,
+	 scm_listify (Utils::str2scm (Interp::bot->nickName),
+		      Utils::str2scm (dest),
+		      Utils::str2scm
+		      (message), SCM_UNDEFINED));
 #endif
 }
 

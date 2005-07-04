@@ -330,12 +330,13 @@ Bot::run()
 	{
 	  // Disconnected
 #ifdef USESCRIPTS
-	  // Run hooks/disconnected
+	  // Run hooks/disconnect
 	  this->botInterp->RunHooks 
 	    (Hook::DISCONNECT, 
 	     serverConnection->server->getHostName (),
 	     scm_list_n 
-	     (Utils::str2scm  (serverConnection->server->getHostName ())));
+	     (Utils::str2scm  (serverConnection->server->getHostName ()),
+	      SCM_BOOL_F));
 #endif
 	  nextServer();
 	}

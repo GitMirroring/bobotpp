@@ -1,3 +1,20 @@
+2005-07-04  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/DCCManager.C (checkInput):
+
+	* scripts/bobot-utils.scm (bot:log): Updated to use bot:logport
+	instead of bot-logport
+
+	* source/Interp.C (interp_init_helper): Add hooks/dcc/chat-end
+	constant to Scheme
+
+	* bobot++.texinfo (DCC CHAT Hooks): Document hooks/dcc/chat-end
+
+	* source/BotInterp.H: Add DCC_CHAT_END to enum
+
+	* source/DCCManager.C (checkStale): Run hooks/dcc/chat-end when
+	deleting a stale connection.
+
 2005-07-03  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* bobot++.texinfo (Hook Types): Documented all hooks

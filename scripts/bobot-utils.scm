@@ -25,8 +25,8 @@
   (for-each
    (lambda (x)
      (if (thunk? x)
-       (display (x) (bot-logport))
-       (display x (bot-logport))))
+       (display (x) (bot:logport))
+       (display x (bot:logport))))
    messages)
   (bot:flushport))
 

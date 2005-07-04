@@ -852,6 +852,14 @@ bot receives messages from the user in a DCC CHAT.
      This hook is called when a user begins a DCC CHAT with the bot.
      FROM is the user's address in the form `nick!user@host'.
 
+ -- Function: hooks/dcc/chat-end address
+     This hook is called when a DCC CHAT is purged after being idle for
+     a while, or when the user closes the DCC CHAT. As such, you cannot
+     write any more data to the DCC CHAT.
+
+     ADDRESS is the address (nick!user@host) of the person on the other
+     side of the DCC.
+
  -- Function: hooks/dcc/chat-message from message
      This hook is called when a user sends a message to the bot through
      a DCC CHAT.
@@ -1316,7 +1324,8 @@ Function Index
 * hooks/ctcp-reply:                      Received Message Hooks.
                                                               (line  43)
 * hooks/dcc/chat-begin:                  DCC CHAT Hooks.      (line  10)
-* hooks/dcc/chat-message:                DCC CHAT Hooks.      (line  14)
+* hooks/dcc/chat-end:                    DCC CHAT Hooks.      (line  14)
+* hooks/dcc/chat-message:                DCC CHAT Hooks.      (line  22)
 * hooks/disconnect:                      Received Message Hooks.
                                                               (line  54)
 * hooks/flood:                           Miscellaneous Hooks. (line   7)
@@ -1397,14 +1406,14 @@ Node: Hook Types22621
 Node: Received Message Hooks23185
 Node: Sent Message Hooks28412
 Node: DCC CHAT Hooks29809
-Node: Miscellaneous Hooks30526
-Node: Scheme User Levels30975
-Node: Sending Messages32109
-Node: High Level Message Functions32725
-Node: Low Level Message Functions33505
-Node: Misc Scripting Stuff34568
-Node: Concept Index41144
-Node: Function Index41363
-Node: Variable Index52526
+Node: Miscellaneous Hooks30849
+Node: Scheme User Levels31298
+Node: Sending Messages32432
+Node: High Level Message Functions33048
+Node: Low Level Message Functions33828
+Node: Misc Scripting Stuff34891
+Node: Concept Index41467
+Node: Function Index41686
+Node: Variable Index52922
 
 End Tag Table

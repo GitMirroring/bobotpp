@@ -168,6 +168,8 @@ interp_init_helper (void* unused)
   // dcc hooks
   scm_c_define ("hooks/dcc/chat-begin", 
 		scm_long2num (Hook::DCC_CHAT_BEGIN));
+  scm_c_define ("hooks/dcc/chat-end",
+		scm_long2num (Hook::DCC_CHAT_END));
   scm_c_define ("hooks/dcc/chat-message", 
 		scm_long2num (Hook::DCC_CHAT_MESSAGE));
 

@@ -1,4 +1,4 @@
-Done:
+Done (2.2):
 * DCC CHAT min user level
 * Lots of hooks related stuff that I never wrote down
 * Abstract DCC support so that DCC FILE may be easily implemented
@@ -69,6 +69,4 @@ Definitely 3.0:
       implement those.
 
 Maybe:
-* New config values in config db should be added before old values
-   (this is faster but breaks the way server lists work in 2.x)
 * Make it possible to use Scheme functions in the Parser itself

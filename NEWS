@@ -20,6 +20,7 @@ Version 2.1.9:
 - Documention
   + Reorganized a few sections
   + Every hook is now documented
+  + Using bot section is now much more usable
 - The code was cleaned up a bit
 
 Version 2.1.8: 

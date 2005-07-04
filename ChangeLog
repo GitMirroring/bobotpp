@@ -1,6 +1,17 @@
 2005-07-04  Clinton Ebadi  <clinton@unknownlamer.org>
 
-	* source/DCCManager.C (checkInput):
+	* bobot++.texinfo: Grammar fixes on the title page
+	(Configuration): Added more info on config files.
+	(bot.conf): Added xrefs for server syntax and channel syntax
+	(server syntax): Added more detail and moved a paragraph
+	(channel syntax): Added more details, revised the examples, and
+	moved some text around
+	(User Levels): Clarified
+	(Protection): Cleaned up
+	(Automatic Op): Improved substantially
+
+	* source/DCCManager.C (checkInput): Call hooks/dcc/chat-end if the
+	DCC CHAT has died
 
 	* scripts/bobot-utils.scm (bot:log): Updated to use bot:logport
 	instead of bot-logport

@@ -2,7 +2,7 @@ This is bobot++.info, produced by makeinfo version 4.7 from
 bobot++.texinfo.
 
    This file documents Bobot++ by Clinton Ebadi and Etienne Bernard
-(original author, no longer works on program).
+(The original author who no longer works on the program).
 
    Copyright 2002,2004,2005 Clinton Ebadi
 
@@ -16,9 +16,9 @@ Texts.
 File: bobot++.info,  Node: Top,  Next: Introduction,  Prev: (dir),  Up: (dir)
 
    This document describes Bobot++ by Clinton Ebadi and Etienne Bernard
-(original author, no longer works on program).
+(The original author who no longer works on the program).
 
-   This document applies to version 2.2 of the program named Bobot++
+   This document applies to version 2.2 of the program named Bobot++.
 
    Copyright 2002,2004,2005 Clinton Ebadi
 
@@ -105,6 +105,10 @@ File: bobot++.info,  Node: Configuration,  Next: Using the Bot,  Prev: Introduct
 Bobot++ is easy to configure. See the `examples' directory for an
 example configuration.
 
+   The main configuration file is `bot.conf'. There are several
+auxiliary configuration files (a user list, aliases file, ban list, and
+a script autoexec).
+
 * Menu:
 
 * Configuration File Placement::
@@ -118,7 +122,7 @@ File: bobot++.info,  Node: Configuration File Placement,  Next: Configuration Fi
 
 Bobot++ will look in `/etc/bobotpp/default/' for its default config if
 none is specified on the command line. Put the configuration files you
-want to be loaded by default in this directory. If you are not root or
+want to be loaded by default in this directory. If you are not root, or
 you want to have your own personal configuration, put it in
 `~/.bobotpp/config/default/'.
 
@@ -139,12 +143,7 @@ File: bobot++.info,  Node: bot.conf,  Next: bot.users,  Prev: Configuration File
 2.2.1 bot.conf
 --------------
 
-* Menu:
-
-* server syntax::
-* channel syntax::
-
-   `bot.conf' contains key value pairs separated by `='.
+`bot.conf' contains key value pairs separated by `='.
 
    `<key> = <value>'
 
@@ -155,6 +154,14 @@ of the line_.
    bot.conf is the main configuration file for a Bobot++. The available
 configuration variables are listed below in the format "VARIABLE
 <default-value>: description"
+
+   A few of the options have more complex syntax, they are documented in
+their own subsections.
+
+* Menu:
+
+* server syntax::
+* channel syntax::
 
    * NICKNAME <Bobot>: The nickname of the bot (NICK is an alias for
      NICKNAME)
@@ -169,16 +176,17 @@ configuration variables are listed below in the format "VARIABLE
 
    * USERLIST <bot.users>: Name of the file where the userlist is stored
 
-   * SHITLIST <bot.shit>: Name of the file where the shitlist is stored
+   * SHITLIST <bot.shit>: Name of the file where the shitlist (ban
+     list) is stored
 
    * LOGFILE <$LOGDIR/bot.log>: Location of the bot logfile (set this
      to `/dev/null' to disable logging).
 
-   * SERVER <None>: This specifies the server to connect to. Note that
-     this has a special syntax.
+   * SERVER <None>: This specifies the server to which the bot will
+     connect. Note that this has a special syntax *note server syntax::.
 
-   * CHANNEL <None>: This specifies a channel the bot will join when it
-     starts up. This also has a special syntax.
+   * CHANNEL <None>: This specifies the channels the bot will join when
+     it starts up. This has a special syntax *note channel syntax::.
 
 
 
@@ -187,18 +195,20 @@ File: bobot++.info,  Node: server syntax,  Next: channel syntax,  Prev: bot.conf
 2.2.1.1 server syntax
 .....................
 
-SERVER = SERVER_NAME [PORT [PASSWORD]]
+The server syntax in `bot.conf' allows you to specify an alternate port
+to connect on, and a password to send the server.
+
+   You may use more than one server line; Bobot++ will attempt to
+connect to the first one, and will connect to the next one in the list
+if it fails. The bot will continue cycling through the server list
+until it is able to connect to one. There is a command (`!cycle') to
+make the bot to cycle servers.
+
+   SERVER = SERVER_NAME [PORT [PASSWORD]]
 
    This will make Bobot++ attempt to connect to SERVER_NAME on port
 PORT with the password PASSWORD. SERVER_NAME should be the address of
-the server. PORT and PASSWORD are optional. You may use more than one
-server line; Bobot++ will attempt to connect to the first one and, if
-it fails, will connect to the next one in the list. There is also a
-command to cause the bot to cycle servers. At the present time Bobot++
-cannot connect to more than one server at a time. This is a planned
-feature of 3.0 (which is a very long way away; the current structure of
-the program would make it very difficult to add support for connecting
-to multiple servers at a time in a usable manner).
+the server. PORT and PASSWORD are optional.
 
 
 File: bobot++.info,  Node: channel syntax,  Prev: server syntax,  Up: bot.conf
@@ -206,23 +216,28 @@ File: bobot++.info,  Node: channel syntax,  Prev: server syntax,  Up: bot.conf
 2.2.1.2 channel syntax
 ......................
 
-CHANNEL = NAME:INITIAL_MODES:MODES_TO_KEEP:CHANNEL_KEY
+The channel syntax in `bot.conf' allows you to specify the initial
+modes the bot should set on a channel, the modes the bot should
+maintain, and a key if the channel needs it.
 
    You may have any number of channel lines. When Bobot++ starts it will
-attempt to join and gain ops in every channel listed. It will join NAME
-and set the channel modes to INITIAL_MODES (e.g. "nt") if it is able to
-gain operator status. It will then maintain MODES_TO_KEEP. If the
-channel requires a key to enter simply set CHANNEL_KEY. Every argument
-except for NAME is optional.
+attempt to join and gain operator status in every channel listed.
+
+   CHANNEL = NAME:INITIAL_MODES:MODES_TO_KEEP:CHANNEL_KEY
+
+   The bot will join NAME and set the channel modes to INITIAL_MODES
+(e.g. "nt") if it is able to gain operator status. It will then
+maintain MODES_TO_KEEP. If the channel requires a key to enter simply
+set CHANNEL_KEY. Every argument except for NAME is optional.
 
    A few example lines:
 
-   `CHANNEL = #foo:nt:nt:bar'
+     CHANNEL = #foo:nt:nt:bar
 
    The bot will join `#foo' with the channel key `bar' and will then
 maintain the modes `nt'.
 
-   `CHANNEL = #bar:::'
+     CHANNEL = #bar:::
 
    The bot will join `#bar' and will not set any modes nor will it
 attempt to maintain any modes.
@@ -278,7 +293,7 @@ File: bobot++.info,  Node: Starting the Bot,  Next: User Levels,  Prev: Using th
 ====================
 
 The bot is usually installed with the binary name `bobotpp'. It accepts
-the following command line arguments:
+the following command line arguments.
 
    * `[--help][-h]' - Shows detailed help and exits
 
@@ -322,9 +337,9 @@ File: bobot++.info,  Node: User Levels,  Next: Protection,  Prev: Starting the B
 
 There are several user levels available in Bobot++ to provide gradated
 access to commands. `!adduser' and `bot.users' use the numeric code;
-Scheme uses the textual name for the level. By default (if no catch-all
-setting is found in *Note bot.users::.) a user has access to commands
-with the level `bot:user-none'.
+Scheme uses the textual name for the level. By default (if the user is
+not found in the userlist) a user has access to commands with the level
+`bot:user-none'.
 
   0. `bot:user-none' - No *built-in* commands may be executed _by
      default_ (commands may be added from Scheme that can be executed
@@ -355,18 +370,19 @@ File: bobot++.info,  Node: Protection,  Next: Automatic Op,  Prev: User Levels, 
 ==============
 
 A user added via Scheme, the `bot.users' file, or `!adduser' may be
-protected from being deoped, kicked, or banned. There are currently no
-symbolic levels in Scheme; just use the numeric code.
+protected from being deoped, kicked, or banned. The user list and IRC
+commands use the numeric codes, Scheme uses the symbolic names.
 
-  0. No protection
+  0. `bot:protection/none' No protection
 
-  1. No ban. If a user is banned the bot will unban him..
+  1. `bot:protection/no-ban' No ban. If a user is banned the bot will
+     unban him..
 
-  2. No kick. The user may still be kicked but the bot will kickban the
-     user who kicked the protected user.
+  2. `bot:protection/no-kick' No kick. The user may still be kicked but
+     the bot will kickban the user who kicked the protected user.
 
-  3. No deop. The bot will ensure that the user always maintains
-     operator status.
+  3. `bot:protection/no-deop' No deop. The bot will ensure that the
+     user always maintains operator status.
 
 
 File: bobot++.info,  Node: Automatic Op,  Next: Built-In Commands,  Prev: Protection,  Up: Using the Bot
@@ -375,8 +391,12 @@ File: bobot++.info,  Node: Automatic Op,  Next: Built-In Commands,  Prev: Protec
 ================
 
 A user may be automatically given operator status upon entering a
-channel. Set the AOP field to "0" to disable auto-op or "1" to enable
-auto-op.
+channel. Scheme uses the symbolic name, the user list (`bot.users') and
+IRC commands use the numeric value.
+
+  0. `bot:aop/no' Do not automatically op the user
+
+  1. `bot:aop/yes' Do automatically op the user
 
 
 File: bobot++.info,  Node: Built-In Commands,  Prev: Automatic Op,  Up: Using the Bot
@@ -1383,37 +1403,37 @@ Variable Index
 
 
 Tag Table:
-Node: Top527
-Node: Introduction1925
-Node: Configuration2117
-Node: Configuration File Placement2404
-Node: Configuration Files2904
-Node: bot.conf3097
-Node: server syntax4535
-Node: channel syntax5399
-Node: bot.users6242
-Node: Using the Bot7145
-Node: Starting the Bot7395
-Node: User Levels8904
-Node: Protection10306
-Node: Automatic Op10914
-Node: Built-In Commands11203
-Node: Scripting18182
-Node: Adding New Commands19254
-Node: Hooks20575
-Node: Creating a Hook21415
-Node: Hook Types22621
-Node: Received Message Hooks23185
-Node: Sent Message Hooks28412
-Node: DCC CHAT Hooks29809
-Node: Miscellaneous Hooks30849
-Node: Scheme User Levels31298
-Node: Sending Messages32432
-Node: High Level Message Functions33048
-Node: Low Level Message Functions33828
-Node: Misc Scripting Stuff34891
-Node: Concept Index41467
-Node: Function Index41686
-Node: Variable Index52922
+Node: Top538
+Node: Introduction1948
+Node: Configuration2140
+Node: Configuration File Placement2584
+Node: Configuration Files3085
+Node: bot.conf3278
+Node: server syntax4885
+Node: channel syntax5683
+Node: bot.users6727
+Node: Using the Bot7630
+Node: Starting the Bot7880
+Node: User Levels9389
+Node: Protection10777
+Node: Automatic Op11495
+Node: Built-In Commands11914
+Node: Scripting18893
+Node: Adding New Commands19965
+Node: Hooks21286
+Node: Creating a Hook22126
+Node: Hook Types23332
+Node: Received Message Hooks23896
+Node: Sent Message Hooks29123
+Node: DCC CHAT Hooks30520
+Node: Miscellaneous Hooks31560
+Node: Scheme User Levels32009
+Node: Sending Messages33143
+Node: High Level Message Functions33759
+Node: Low Level Message Functions34539
+Node: Misc Scripting Stuff35602
+Node: Concept Index42178
+Node: Function Index42397
+Node: Variable Index53633
 
 End Tag Table

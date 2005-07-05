@@ -14,7 +14,8 @@
 
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+// 02110-1301, USA.
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -43,18 +44,26 @@ ServerQueue::addItem(ServerQueueItem *sqi)
 {
   std::list<ServerQueueItem *>::iterator it, it2;
 
-  for (it = serverQueue.begin(); it != serverQueue.end(); ++it) {
-    if ((*it)->priority > sqi->priority)
-      break;
-  }
-  it2 = it; --it2;
-  if (it2 != serverQueue.end() && *it2) {
-    // All right, we try to merge this item to the previous
-    if ((*it2)->merge(sqi)) {
-      delete sqi;
-      return;
+  for (it = serverQueue.begin(); it != serverQueue.end(); ++it)
+    {
+      if ((*it)->priority > sqi->priority)
+	{
+	  break;
+	}
     }
-  }
+
+  it2 = it; 
+  --it2;
+  if (it2 != serverQueue.end() && *it2) 
+    {
+      // All right, we try to merge this item to the previous
+      if ((*it2)->merge(sqi)) 
+	{
+	  delete sqi;
+	  return;
+	}
+    }
+
   serverQueue.insert(it, sqi);
 }
 
@@ -71,17 +80,25 @@ ServerQueue::flush()
 {
   // Called every second, we decrement the penalty
   if (penalty > 0)
-    penalty--;
+    {
+      penalty--;
+    }
 
-  while (!serverQueue.empty() && (penalty < 5)) {
-    ServerQueueItem * sqi = (*serverQueue.begin());
-    penalty += sqi->penalty + sqi->getLine().length()/100 + 1;
-    bool res = sendLine(sqi->getLine());
-    serverQueue.erase(serverQueue.begin());
-    delete sqi;
-    if (!res)
-      return false;
-  }
+  while (!serverQueue.empty() && (penalty < 5)) 
+    {
+      ServerQueueItem * sqi = (*serverQueue.begin());
+      penalty += sqi->penalty + sqi->getLine().length()/100 + 1;
+
+      bool res = sendLine(sqi->getLine());
+      serverQueue.erase(serverQueue.begin());
+      delete sqi;
+
+      if (!res)
+	{
+	  return false;
+	}
+    }
+
   return true;
 }
 
@@ -108,18 +125,18 @@ ServerQueue::sendCTCP(String to, String command,
     }
   else
     Interp::bot->botInterp->RunHooks (Hook::SEND_CTCP,
-				   MNICK + " " + to + " " +
-				   command + " " + message,
-				   scm_listify (Utils::
-					      str2scm (MNICK),
-					      Utils::
-					      str2scm (to),
-					      Utils::
-					      str2scm
-					      (command),
-					      Utils::
-					      str2scm (message),
-						SCM_UNDEFINED));
+				      MNICK + " " + to + " " +
+				      command + " " + message,
+				      scm_listify (Utils::
+						   str2scm (MNICK),
+						   Utils::
+						   str2scm (to),
+						   Utils::
+						   str2scm
+						   (command),
+						   Utils::
+						   str2scm (message),
+						   SCM_UNDEFINED));
 #endif
 
 }
@@ -225,13 +242,12 @@ ServerQueue::sendPrivmsg(String dest, String message)
       Interp::bot->botInterp->RunHooks (Hook::SEND_PUBLIC,
 					Interp::bot->nickName + " " + dest +
 					" " + message,
-					scm_listify (Utils::
-						     str2scm (Interp::bot->nickName),
-						     Utils::
-						     str2scm (dest),
-						     Utils::
-						     str2scm
-						     (message), SCM_UNDEFINED));
+					scm_listify 
+					(Utils::str2scm 
+					 (Interp::bot->nickName),
+					 Utils::str2scm (dest),
+					 Utils::str2scm (message), 
+					 SCM_UNDEFINED));
     else
       Interp::bot->botInterp->RunHooks 
 	(Hook::SEND_MESSAGE,

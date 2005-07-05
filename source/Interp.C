@@ -208,7 +208,7 @@ interp_init_helper (void* unused)
   bot_new_procedure ("bot:nick", (SCMFunc)ScriptCommands::Nick, 1, 0, 0);
 
   scm_c_define_gsubr ("bot:notice", 2, 0, 0, 
-		      (SCMFunc)ScriptCommands::sendNotice);
+		      (SCMFunc)ScriptCommands::Notice);
 
   bot_new_procedure ("bot:op", (SCMFunc)ScriptCommands::Op, 2, 0, 0);
   bot_new_procedure ("bot:part", (SCMFunc)ScriptCommands::Part, 1, 0, 0);
@@ -252,9 +252,9 @@ interp_init_helper (void* unused)
 		      (SCMFunc)ScriptCommands::sendDCCChatMessage);
 
   // "Low Level" Message functuions
-  scm_c_define_gsubr ("bot:send-ctcp", 3, 0, 0,
+  scm_c_define_gsubr ("bot:ctcp", 3, 0, 0,
 		      (SCMFunc)ScriptCommands::sendCTCP);
-  scm_c_define_gsubr ("bot:send-ctcp-reply", 3, 0, 0,
+  scm_c_define_gsubr ("bot:ctcp-reply", 3, 0, 0,
 		      (SCMFunc)ScriptCommands::sendCTCPReply);
 }
 

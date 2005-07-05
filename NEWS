@@ -17,6 +17,8 @@ Version 2.1.9:
   + The deprecated scripting procedure and hook names are now in a
     `begin-deprecated' block. If your guile is built without
     deprecated feature support, they will not be available.
+  + RENAME: bot:send-ctcp was renamed to bot:ctcp
+  + RENAME: bot:send-ctcp-reply was renamed to bot:ctcp-reply
 - Documention
   + Reorganized a few sections
   + Every hook is now documented

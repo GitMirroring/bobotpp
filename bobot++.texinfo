@@ -685,7 +685,7 @@ avoid a conflict with other hooks.
 The following sections document the different hooks Bobot++ exposes.
 
 The general format of each hook description is as if it were a
-function to be defined, but these describe the function to be passwd
+function to be defined, but these describe the function to be passed
 to @code{bot:add-hook}.  Do @emph{not} name your functions these
 names.
 
@@ -1037,13 +1037,13 @@ before using these. If you have no idea what these do, read rfc 2812
 @code{*unspecified*} always, so don't use the return value for
 anything.
 
-@defun bot:send-ctcp to command message
+@defun bot:ctcp to command message
 @var{to} is the target of your CTCP message, @var{command} is the
 CTCP command, and @var{message} is the message (or arguments) of the
 command. Make sure to @code{bot:ctcp-quote} the message!
 @end defun
 
-@defun bot:send-ctcp-reply to command message
+@defun bot:ctcp-reply to command message
 @var{to} is the target of your CTCP reply, @var{command} is the
 CTCP command, and @var{message} is the message (or arguments) of the
 command. Make sure to @code{bot:ctcp-quote} the message!

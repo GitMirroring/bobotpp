@@ -364,6 +364,19 @@ ScriptCommands::Nick(SCM nick)
 }
 
 SCM
+ScriptCommands::Notice (SCM to, SCM message)
+{
+  VERIFY_STRING (to);
+  VERIFY_STRING (message);
+
+  return (scm_long2num 
+	  (Commands::Notice (Interp::bot, 
+			     Utils::scm2str (to),
+			     Utils::scm2str (message)).getCode ()));
+  
+}
+
+SCM
 ScriptCommands::Op(SCM channel, SCM who)
 {
   VERIFY_STRING(channel);
@@ -670,16 +683,4 @@ ScriptCommands::sendCTCPReply (SCM to, SCM command , SCM message)
 }
 
 
-SCM
-ScriptCommands::sendNotice (SCM to, SCM message)
-{
-  VERIFY_STRING (to);
-  VERIFY_STRING (message);
-
-  return (scm_long2num 
-	  (Commands::Notice (Interp::bot, 
-			     Utils::scm2str (to),
-			     Utils::scm2str (message)).getCode ()));
-  
-}
 #endif

@@ -1,3 +1,19 @@
+2005-07-05  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo (Low Level Message Functions): Updated docs to
+	reflect new names for ctcp functions
+
+	* source/Interp.C (interp_init_helper): Register
+	ScriptCommands::Notice instead of sendNotice
+	(interp_init_helper): Renamed bot:send-ctcp to bot:ctcp
+	(interp_init_helper): Renamed bot:send-ctcp-reply to bot:ctcp-reply
+
+	* source/ScriptCommands.C (Notice): Renamed from sentNotice
+
+	* source/ScriptCommands.H: Renamed sendNotice to Notice
+
+	* bobot++.texinfo (Hook Types): Spelling fix
+
 2005-07-04  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* scripts/bobot-utils.scm (_deprecated-fun): Set

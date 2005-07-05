@@ -130,12 +130,16 @@
  (define-macro (_deprecated-fun old-name new-name)
    `(define-public ,old-name
       (lambda args
-	(issue-deprecation-warning
-	 (string-append
-	  (symbol->string ',old-name)
-	  " is a deprecated function. Please use "
-	  (symbol->string ',new-name) " instead."))
-	(apply ,new-name args))))
+	(let ((old-error
+	       (set-current-error-port (bot:logport))))
+	  (issue-deprecation-warning
+	   (string-append
+	    (symbol->string ',old-name)
+	    " is a deprecated function. Please use "
+	    (symbol->string ',new-name) " instead."))
+	  (bot:flushport)
+	  (set-current-error-port old-error))
+	  (apply ,new-name args))))
      
  (_deprecated-fun bot-load bot:load)
  (_deprecated-fun bot-action bot:action)

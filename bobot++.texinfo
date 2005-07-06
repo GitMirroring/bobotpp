@@ -1269,6 +1269,16 @@ the bot will change @var{channel}'s topic to @var{topic}.
 Makes the bot unlock topic on @var{channel}.
 @end defun
 
+@defun bot:who target
+Sends a WHO command to @var{target}. @var{target} may be either a
+channel or a user.
+@end defun
+
+@defun bot:whois nick
+Sends a WHOIS command to @var{nick}. @var{nick} @strong{must} be a
+nickname, you cannot send a WHOIS to a channel.
+@end defun
+
 @c (0, 0, 0)
 @defun bot:getnickname
 [ Gets the bot's nickname? ]

@@ -14,7 +14,8 @@
 
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+// 02110-1301, USA.
 
 #include "Macros.H"
 #include "Message.H"
@@ -875,3 +876,31 @@ Commands::Unlock(Bot *bot, String channel)
 
   return Ok;
 }
+
+Message
+Commands::Who (Bot *bot, String target)
+{
+  CHECK_CONNECTION;
+
+  QUEUE->sendWho (target);
+
+  return Ok;
+}
+
+Message
+Commands::Whois (Bot *bot, String nick)
+{
+  CHECK_CONNECTION;
+
+  if (!Utils::valid_nickname_p (bot, nick))
+    {
+      return InvalidNick (nick);
+    }
+  else
+    {
+      QUEUE->sendWhois (nick);
+      return Ok;
+    }
+}
+
+  

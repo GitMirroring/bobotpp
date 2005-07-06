@@ -14,7 +14,8 @@
 
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+// 02110-1301, USA.
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -1450,7 +1451,7 @@ UserCommands::UserList(ServerConnection *cnx, Person *from,
 
 void
 UserCommands::Who(ServerConnection *cnx, Person *from,
-                    String channel, String rest)
+		  String channel, String rest)
 {
   String nick = from->getNick();
   User * u = cnx->bot->channelList->getChannel(channel)->getUser(nick);

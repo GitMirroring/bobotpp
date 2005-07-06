@@ -1,6 +1,6 @@
 // Interp.C  -*- C++ -*-
 // Copyright (c) 1998 Etienne BERNARD
-// Copyright (C) 2002 Clinton Ebadi
+// Copyright (C) 2002,2005 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -185,6 +185,10 @@ interp_init_helper (void* unused)
   bot_new_procedure ("bot:change-command-level", 
 		     (SCMFunc)ScriptCommands::ChangeCommandLevel,
 		     2, 0, 0);
+  scm_c_define_gsubr ("bot:ctcp", 3, 0, 0,
+		      (SCMFunc)ScriptCommands::CTCP);
+  scm_c_define_gsubr ("bot:ctcp-reply", 3, 0, 0,
+		      (SCMFunc)ScriptCommands::CTCPReply);
   bot_new_procedure ("bot:cycle", (SCMFunc)ScriptCommands::Action, 1, 0, 0);
   bot_new_procedure ("bot:deban", (SCMFunc)ScriptCommands::Deban, 2, 0, 0);
   bot_new_procedure ("bot:delserver", (SCMFunc)ScriptCommands::DelServer, 
@@ -224,6 +228,8 @@ interp_init_helper (void* unused)
   bot_new_procedure ("bot:tkban", (SCMFunc)ScriptCommands::TKBan, 3, 1, 0);
   bot_new_procedure ("bot:topic", (SCMFunc)ScriptCommands::Topic, 2, 0, 0);
   bot_new_procedure ("bot:unlock", (SCMFunc)ScriptCommands::Unlock, 1, 0, 0);
+  scm_c_define_gsubr ("bot:who", 1, 0, 0, (SCMFunc)ScriptCommands::Who);
+  scm_c_define_gsubr ("bot:whois", 1, 0, 0, (SCMFunc)ScriptCommands::Whois);
 
   bot_new_procedure ("bot:getnickname", (SCMFunc)ScriptCommands::getNickname, 
 		     0, 0, 0);
@@ -250,12 +256,6 @@ interp_init_helper (void* unused)
 
   scm_c_define_gsubr ("bot:dcc-chat-send", 2, 0, 0,
 		      (SCMFunc)ScriptCommands::sendDCCChatMessage);
-
-  // "Low Level" Message functuions
-  scm_c_define_gsubr ("bot:ctcp", 3, 0, 0,
-		      (SCMFunc)ScriptCommands::sendCTCP);
-  scm_c_define_gsubr ("bot:ctcp-reply", 3, 0, 0,
-		      (SCMFunc)ScriptCommands::sendCTCPReply);
 }
 
 #undef bot_new_procedure

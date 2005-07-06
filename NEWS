@@ -19,6 +19,8 @@ Version 2.1.9:
     deprecated feature support, they will not be available.
   + RENAME: bot:send-ctcp was renamed to bot:ctcp
   + RENAME: bot:send-ctcp-reply was renamed to bot:ctcp-reply
+  + Added bot:who function
+  + Added bot:whois function
 - Documention
   + Reorganized a few sections
   + Every hook is now documented

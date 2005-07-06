@@ -980,12 +980,12 @@ before using these. If you have no idea what these do, read rfc 2812
 (IRC Client Protocol) and CTCP spec. These functions all return
 `*unspecified*' always, so don't use the return value for anything.
 
- -- Function: bot:send-ctcp to command message
+ -- Function: bot:ctcp to command message
      TO is the target of your CTCP message, COMMAND is the CTCP
      command, and MESSAGE is the message (or arguments) of the command.
      Make sure to `bot:ctcp-quote' the message!
 
- -- Function: bot:send-ctcp-reply to command message
+ -- Function: bot:ctcp-reply to command message
      TO is the target of your CTCP reply, COMMAND is the CTCP command,
      and MESSAGE is the message (or arguments) of the command. Make
      sure to `bot:ctcp-quote' the message!
@@ -1139,6 +1139,14 @@ thunk). When the bot exits your thunk will be called.
  -- Function: bot:unlock channel
      Makes the bot unlock topic on CHANNEL.
 
+ -- Function: bot:who target
+     Sends a WHO command to TARGET. TARGET may be either a channel or a
+     user.
+
+ -- Function: bot:whois nick
+     Sends a WHOIS command to NICK. NICK *must* be a nickname, you
+     cannot send a WHOIS to a channel.
+
  -- Function: bot:getnickname
      [ Gets the bot's nickname? ]
 
@@ -1220,7 +1228,7 @@ Function Index
 * Menu:
 
 * %bot:load-extensions:                  Misc Scripting Stuff.
-                                                              (line 206)
+                                                              (line 214)
 * bot:action:                            High Level Message Functions.
                                                               (line  13)
 * bot:addcommand:                        Adding New Commands. (line  11)
@@ -1230,29 +1238,33 @@ Function Index
 * bot:addshit:                           Misc Scripting Stuff.
                                                               (line  38)
 * bot:addtimer:                          Misc Scripting Stuff.
-                                                              (line 167)
+                                                              (line 175)
 * bot:adduser:                           Misc Scripting Stuff.
                                                               (line  22)
 * bot:ban:                               Misc Scripting Stuff.
                                                               (line  49)
 * bot:change-command-level:              Misc Scripting Stuff.
                                                               (line  54)
+* bot:ctcp:                              Low Level Message Functions.
+                                                              (line  13)
 * bot:ctcp-quote:                        Misc Scripting Stuff.
-                                                              (line 200)
+                                                              (line 208)
+* bot:ctcp-reply:                        Low Level Message Functions.
+                                                              (line  18)
 * bot:cycle:                             Misc Scripting Stuff.
                                                               (line  60)
 * bot:dcc-chat-send:                     Misc Scripting Stuff.
-                                                              (line 171)
+                                                              (line 179)
 * bot:deban:                             Misc Scripting Stuff.
                                                               (line  63)
 * bot:delcommand:                        Misc Scripting Stuff.
-                                                              (line 164)
+                                                              (line 172)
 * bot:delserver:                         Misc Scripting Stuff.
                                                               (line  67)
 * bot:delshit:                           Misc Scripting Stuff.
                                                               (line  74)
 * bot:deltimer:                          Misc Scripting Stuff.
-                                                              (line 169)
+                                                              (line 177)
 * bot:deluser:                           Misc Scripting Stuff.
                                                               (line  71)
 * bot:deop:                              Misc Scripting Stuff.
@@ -1262,15 +1274,15 @@ Function Index
 * bot:do:                                Misc Scripting Stuff.
                                                               (line  83)
 * bot:flush:                             Misc Scripting Stuff.
-                                                              (line 155)
+                                                              (line 163)
 * bot:flushport:                         Misc Scripting Stuff.
-                                                              (line 158)
+                                                              (line 166)
 * bot:getnickname:                       Misc Scripting Stuff.
-                                                              (line 148)
+                                                              (line 156)
 * bot:getserver:                         Misc Scripting Stuff.
-                                                              (line 151)
+                                                              (line 159)
 * bot:getserverlist:                     Misc Scripting Stuff.
-                                                              (line 153)
+                                                              (line 161)
 * bot:invite:                            Misc Scripting Stuff.
                                                               (line  85)
 * bot:join:                              Misc Scripting Stuff.
@@ -1282,19 +1294,19 @@ Function Index
 * bot:kickban:                           Misc Scripting Stuff.
                                                               (line  98)
 * bot:load:                              Misc Scripting Stuff.
-                                                              (line 184)
+                                                              (line 192)
 * bot:load-module:                       Misc Scripting Stuff.
-                                                              (line 186)
+                                                              (line 194)
 * bot:lock:                              Misc Scripting Stuff.
                                                               (line 102)
 * bot:log:                               Misc Scripting Stuff.
-                                                              (line 179)
+                                                              (line 187)
 * bot:logport:                           Misc Scripting Stuff.
                                                               (line 105)
 * bot:match-not-channel:                 Misc Scripting Stuff.
-                                                              (line 190)
+                                                              (line 198)
 * bot:match-to-me:                       Misc Scripting Stuff.
-                                                              (line 194)
+                                                              (line 202)
 * bot:mode:                              Misc Scripting Stuff.
                                                               (line 108)
 * bot:msg:                               High Level Message Functions.
@@ -1310,17 +1322,13 @@ Function Index
 * bot:part:                              Misc Scripting Stuff.
                                                               (line 120)
 * bot:random:                            Misc Scripting Stuff.
-                                                              (line 161)
+                                                              (line 169)
 * bot:reconnect:                         Misc Scripting Stuff.
                                                               (line 123)
 * bot:say:                               High Level Message Functions.
                                                               (line   7)
-* bot:send-ctcp:                         Low Level Message Functions.
-                                                              (line  13)
-* bot:send-ctcp-reply:                   Low Level Message Functions.
-                                                              (line  18)
 * bot:sent-to-me?:                       Misc Scripting Stuff.
-                                                              (line 198)
+                                                              (line 206)
 * bot:server:                            Misc Scripting Stuff.
                                                               (line 126)
 * bot:setfloodrate:                      Misc Scripting Stuff.
@@ -1336,7 +1344,11 @@ Function Index
 * bot:unlock:                            Misc Scripting Stuff.
                                                               (line 145)
 * bot:use-module:                        Misc Scripting Stuff.
-                                                              (line 188)
+                                                              (line 196)
+* bot:who:                               Misc Scripting Stuff.
+                                                              (line 148)
+* bot:whois:                             Misc Scripting Stuff.
+                                                              (line 152)
 * hooks/action:                          Received Message Hooks.
                                                               (line   9)
 * hooks/ctcp:                            Received Message Hooks.
@@ -1391,7 +1403,7 @@ Variable Index
 * Menu:
 
 * %bot:loadpath:                         Misc Scripting Stuff.
-                                                              (line 204)
+                                                              (line 212)
 * exit-hook:                             Misc Scripting Stuff.
                                                               (line   9)
 * user-friend:                           Scheme User Levels.  (line   6)
@@ -1431,9 +1443,9 @@ Node: Scheme User Levels32009
 Node: Sending Messages33143
 Node: High Level Message Functions33759
 Node: Low Level Message Functions34539
-Node: Misc Scripting Stuff35602
-Node: Concept Index42178
-Node: Function Index42397
-Node: Variable Index53633
+Node: Misc Scripting Stuff35592
+Node: Concept Index42417
+Node: Function Index42636
+Node: Variable Index54144
 
 End Tag Table

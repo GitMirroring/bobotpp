@@ -10,13 +10,12 @@ Done (2.2):
 * More detailed script error reporting
 * Commands::sendCTCP, Commands::sendCTCPReply
 * Add DCC_CHAT_END hook for Scheme
+* Finish adding commands to Scheme for sending messages
+* Finish adding hooks/send hooks
 
 2.2:
 * Finish Texinfo manual
-* Finish adding commands to Scheme for sending messages
-  (e.g. bot:send-CTCP to send a CTCP message)
 * Add util functions for doing stuff like quoting CTCP messages
-* Finish adding hooks/send hooks
 
 2.4: 
 * Use configuration database class

@@ -1,3 +1,30 @@
+2005-07-06  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo (Misc Scripting Stuff): Documented bot:who and
+	bot:whois
+
+	* source/Interp.C (interp_init_helper): Add bot:who and bot:whois
+	bindings to Scheme
+
+	* source/ScriptCommands.C (Who): Implemented Who method
+	Removed IQUEUE macro (no longer needed)
+	(Whois): Implemented Whois method
+
+	* source/ScriptCommands.H: Added Who and Whois methods
+
+	* source/Commands.C (Who): Implemented Who
+	(Whois): Implemented Whois
+
+	* source/Commands.H: Add Who and Whois tethods
+
+	* source/Interp.C: Updated copyright notice
+	(interp_init_helper): Remove send from CTCP/CTCPReply method names
+
+	* source/Interp.H: Updated copyright notice
+
+	* source/ScriptCommands.C (CTCP): Renamed from sendCTCP
+	(CTCPReply): Renamed from sendCTCPReply
+
 2005-07-05  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* bobot++.texinfo (Low Level Message Functions): Updated docs to

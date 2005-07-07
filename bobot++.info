@@ -49,6 +49,8 @@ Configuration Files
 
 * bot.conf::
 * bot.users::
+* bot.init::
+* bot.autoexec::
 * bot.shit::
 
 bot.conf
@@ -59,11 +61,15 @@ bot.conf
 Using Bobot++
 
 * Starting the Bot::
+* Concepts::
+* Built-In Commands::
+
+Concepts
+
 * User Levels::
 * Protection::
 * Automatic Op::
 * Shit Levels::
-* Built-In Commands::
 
 Scripting
 
@@ -141,6 +147,8 @@ File: bobot++.info,  Node: Configuration Files,  Prev: Configuration File Placem
 
 * bot.conf::
 * bot.users::
+* bot.init::
+* bot.autoexec::
 * bot.shit::
 
 
@@ -187,6 +195,13 @@ their own subsections.
      (REALNAME is an alias for IRCNAME)
 
    * USERLIST <bot.users>: Name of the file where the userlist is stored
+
+   * AUTOEXECFILE <bot.autoexec>: Name of the file containing Scheme
+     code to be executed when the bot starts (only used if the bot is
+     compiled with scripting support)
+
+   * INITFILE <bot.init>: Name of the file containing the default
+     command aliases
 
    * SHITLIST <bot.shit>: Name of the file where the shitlist (ban
      list) is stored
@@ -255,15 +270,16 @@ maintain the modes `nt'.
 attempt to maintain any modes.
 
 
-File: bobot++.info,  Node: bot.users,  Next: bot.shit,  Prev: bot.conf,  Up: Configuration Files
+File: bobot++.info,  Node: bot.users,  Next: bot.init,  Prev: bot.conf,  Up: Configuration Files
 
 2.2.2 bot.users (User List)
 ---------------------------
 
 `bot.users' is the default file name of the userlist. It may be changed
-in `bot.conf'. You must add an entry for yourself manually. You will
-probably want to add other entries using the IRC command interface as
-it is more intuitive than editing the file by hand.
+in `bot.conf' via the USERLIST option. *You must add an entry for
+yourself manually.* You will probably want to add other entries using
+the IRC command interface as it is more intuitive than editing the file
+by hand.
 
    The file contains lines with the format:
 
@@ -293,14 +309,45 @@ it is more intuitive than editing the file by hand.
 
 
 
-File: bobot++.info,  Node: bot.shit,  Prev: bot.users,  Up: Configuration Files
+File: bobot++.info,  Node: bot.init,  Next: bot.autoexec,  Prev: bot.users,  Up: Configuration Files
 
-2.2.3 bot.shit (Ban/Shit List)
+2.2.3 bot.init (Command Aliases)
+--------------------------------
+
+This file stores a list of IRC command aliases. The filename may be
+changed in `bot.conf' via the INITFILE option. You use this file to set
+up aliases for IRC commands, e.g. to make `!a' call `!adduser'. This
+way you can save typing for commonly used commands.
+
+   The format of a line in the file is: ALIAS COMMAND
+
+   This will make ALIAS call COMMAND. e.g. `t topic' will make `!t New
+Topic' set the current channel's topic to "New Topic," just as if you
+had used `!topic New Topic'.
+
+
+File: bobot++.info,  Node: bot.autoexec,  Next: bot.shit,  Prev: bot.init,  Up: Configuration Files
+
+2.2.4 bot.autoexec (Scheme Init File)
+-------------------------------------
+
+This file is only used when Bobot++ is compiled with scripting support.
+The name of the autoexec file can be changed in `bot.conf' via the
+AUTOEXECFILE option.
+
+   The contents of this file are evaluated by Guile when the bot
+starts. You can use this to do things like loading a few default
+modules when the bot starts.
+
+
+File: bobot++.info,  Node: bot.shit,  Prev: bot.autoexec,  Up: Configuration Files
+
+2.2.5 bot.shit (Ban/Shit List)
 ------------------------------
 
-This file stores the ban list. The name may be changed in `bot.conf'.
-You will most likely want to use the IRC command interface to edit this
-file instead of editing it directly.
+This file stores the ban list. The name may be changed in `bot.conf'
+via the SHITLIST option. You will most likely want to use the IRC
+command interface to edit this file instead of editing it directly.
 
    The file contains lines in the form:
 
@@ -332,19 +379,17 @@ File: bobot++.info,  Node: Using the Bot,  Next: Scripting,  Prev: Configuration
 3 Using Bobot++
 ***************
 
-FIXME: stuff here...
+Using Bobot++ is easy. This chapter covers starting the bot, a few
+Bobot++ specific concepts, and using the built-in commands of the bot.
 
 * Menu:
 
 * Starting the Bot::
-* User Levels::
-* Protection::
-* Automatic Op::
-* Shit Levels::
+* Concepts::
 * Built-In Commands::
 
 
-File: bobot++.info,  Node: Starting the Bot,  Next: User Levels,  Prev: Using the Bot,  Up: Using the Bot
+File: bobot++.info,  Node: Starting the Bot,  Next: Concepts,  Prev: Using the Bot,  Up: Using the Bot
 
 3.1 Starting the Bot
 ====================
@@ -387,10 +432,26 @@ the user config is not found.
    The bot defaults to running in the background as a daemon.
 
 
-File: bobot++.info,  Node: User Levels,  Next: Protection,  Prev: Starting the Bot,  Up: Using the Bot
+File: bobot++.info,  Node: Concepts,  Next: Built-In Commands,  Prev: Starting the Bot,  Up: Using the Bot
 
-3.2 User Levels
-===============
+3.2 Concepts
+============
+
+There are a few general concepts that a user of Bobot++ should know
+about.
+
+* Menu:
+
+* User Levels::
+* Protection::
+* Automatic Op::
+* Shit Levels::
+
+
+File: bobot++.info,  Node: User Levels,  Next: Protection,  Prev: Concepts,  Up: Concepts
+
+3.2.1 User Levels
+-----------------
 
 There are several user levels available in Bobot++ to provide gradated
 access to commands. `!adduser' and `bot.users' use the numeric code;
@@ -421,10 +482,10 @@ not found in the userlist) a user has access to commands with the level
 
 
 
-File: bobot++.info,  Node: Protection,  Next: Automatic Op,  Prev: User Levels,  Up: Using the Bot
+File: bobot++.info,  Node: Protection,  Next: Automatic Op,  Prev: User Levels,  Up: Concepts
 
-3.3 Protection
-==============
+3.2.2 Protection
+----------------
 
 A user added via Scheme, the `bot.users' file, or `!adduser' may be
 protected from being deoped, kicked, or banned. The user list and IRC
@@ -442,10 +503,10 @@ commands use the numeric codes, Scheme uses the symbolic names.
      user always maintains operator status.
 
 
-File: bobot++.info,  Node: Automatic Op,  Next: Shit Levels,  Prev: Protection,  Up: Using the Bot
+File: bobot++.info,  Node: Automatic Op,  Next: Shit Levels,  Prev: Protection,  Up: Concepts
 
-3.4 Automatic Op
-================
+3.2.3 Automatic Op
+------------------
 
 A user may be automatically given operator status upon entering a
 channel. Scheme uses the symbolic name, the user list (`bot.users') and
@@ -456,10 +517,10 @@ IRC commands use the numeric value.
   1. `bot:aop/yes' Do automatically op the user
 
 
-File: bobot++.info,  Node: Shit Levels,  Next: Built-In Commands,  Prev: Automatic Op,  Up: Using the Bot
+File: bobot++.info,  Node: Shit Levels,  Prev: Automatic Op,  Up: Concepts
 
-3.5 Shit Levels
-===============
+3.2.4 Shit Levels
+-----------------
 
 The shit list and shit list related commands use different levels to
 define how much the bot hates a user. Scheme uses the symbolic names,
@@ -478,9 +539,9 @@ the shit list and IRC commands use the numbers.
      the channel, and will prevent other users from debanning him.
 
 
-File: bobot++.info,  Node: Built-In Commands,  Prev: Shit Levels,  Up: Using the Bot
+File: bobot++.info,  Node: Built-In Commands,  Prev: Concepts,  Up: Using the Bot
 
-3.6 Built-In Commands
+3.3 Built-In Commands
 =====================
 
 Bobot++ has many built-in commands that make it useful without
@@ -1488,37 +1549,40 @@ Variable Index
 
 Tag Table:
 Node: Top538
-Node: Introduction1954
-Node: Configuration2266
-Node: Configuration File Placement2710
-Node: Configuration Files3211
-Node: bot.conf3417
-Node: server syntax5337
-Node: channel syntax6135
-Node: bot.users7179
-Node: bot.shit8614
-Node: Using the Bot9839
-Node: Starting the Bot10105
-Node: User Levels11614
-Node: Protection13002
-Node: Automatic Op13720
-Node: Shit Levels14133
-Node: Built-In Commands14884
-Node: Scripting21862
-Node: Adding New Commands22911
-Node: Hooks24222
-Node: Creating a Hook25060
-Node: Hook Types26266
-Node: Received Message Hooks26830
-Node: Sent Message Hooks32057
-Node: DCC CHAT Hooks33941
-Node: Miscellaneous Hooks34981
-Node: Sending Messages35430
-Node: High Level Message Functions35962
-Node: Low Level Message Functions37026
-Node: Misc Scripting Stuff38079
-Node: Concept Index44904
-Node: Function Index45123
-Node: Variable Index56777
+Node: Introduction2008
+Node: Configuration2320
+Node: Configuration File Placement2764
+Node: Configuration Files3265
+Node: bot.conf3501
+Node: server syntax5687
+Node: channel syntax6485
+Node: bot.users7529
+Node: bot.init8990
+Node: bot.autoexec9649
+Node: bot.shit10150
+Node: Using the Bot11402
+Node: Starting the Bot11734
+Node: Concepts13240
+Node: User Levels13527
+Node: Protection14906
+Node: Automatic Op15623
+Node: Shit Levels16035
+Node: Built-In Commands16759
+Node: Scripting23734
+Node: Adding New Commands24783
+Node: Hooks26094
+Node: Creating a Hook26932
+Node: Hook Types28138
+Node: Received Message Hooks28702
+Node: Sent Message Hooks33929
+Node: DCC CHAT Hooks35813
+Node: Miscellaneous Hooks36853
+Node: Sending Messages37302
+Node: High Level Message Functions37834
+Node: Low Level Message Functions38898
+Node: Misc Scripting Stuff39951
+Node: Concept Index46776
+Node: Function Index46995
+Node: Variable Index58649
 
 End Tag Table

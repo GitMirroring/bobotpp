@@ -75,6 +75,8 @@ Configuration Files
 
 * bot.conf::                    
 * bot.users::                   
+* bot.init::                    
+* bot.autoexec::                
 * bot.shit::                    
 
 bot.conf
@@ -85,11 +87,15 @@ bot.conf
 Using Bobot++
 
 * Starting the Bot::            
+* Concepts::                    
+* Built-In Commands::           
+
+Concepts
+
 * User Levels::                 
 * Protection::                  
 * Automatic Op::                
 * Shit Levels::                 
-* Built-In Commands::           
 
 Scripting
 
@@ -157,6 +163,8 @@ in @file{~/.bobotpp/config/default/}.
 @menu
 * bot.conf::                    
 * bot.users::                   
+* bot.init::                    
+* bot.autoexec::                
 * bot.shit::                    
 @end menu
 
@@ -199,6 +207,11 @@ the bot (@var{command} is an alias for @var{cmdchar})
 the bot (@var{realname} is an alias for @var{ircname})
 @item @var{userlist} <bot.users>: Name of the file where the userlist is
 stored
+@item @var{autoexecfile} <bot.autoexec>: Name of the file containing
+Scheme code to be executed when the bot starts (only used if the bot
+is compiled with scripting support)
+@item @var{initfile} <bot.init>: Name of the file containing the
+default command aliases
 @item @var{shitlist} <bot.shit>: Name of the file where the shitlist
 (ban list) is stored
 @item @var{logfile} <$LOGDIR/bot.log>: Location of the bot logfile
@@ -266,14 +279,14 @@ then maintain the modes @code{nt}.
 The bot will join @code{#bar} and will not set any modes nor will it
 attempt to maintain any modes.
 
-@node bot.users, bot.shit, bot.conf, Configuration Files
+@node bot.users, bot.init, bot.conf, Configuration Files
 @subsection bot.users (User List)
 
 @file{bot.users} is the default file name of the userlist. It may be
-changed in @file{bot.conf}. You must add an entry for yourself
-manually. You will probably want to add other entries using the IRC
-command interface as it is more intuitive than editing the file by
-hand.
+changed in @file{bot.conf} via the @var{userlist} option. @strong{You
+must add an entry for yourself manually.} You will probably want to
+add other entries using the IRC command interface as it is more
+intuitive than editing the file by hand.
 
 The file contains lines with the format:
 
@@ -305,12 +318,39 @@ to authenticate. This can be set to @code{*NONE*} to not have a password.
 
 @end itemize
 
-@node bot.shit,  , bot.users, Configuration Files
+@node bot.init, bot.autoexec, bot.users, Configuration Files
+@subsection bot.init (Command Aliases)
+
+This file stores a list of IRC command aliases. The filename may be
+changed in @file{bot.conf} via the @var{initfile} option. You use this
+file to set up aliases for IRC commands, e.g. to make @code{!a} call
+@code{!adduser}. This way you can save typing for commonly used commands.
+
+The format of a line in the file is:
+@var{alias} @var{command}
+
+This will make @var{alias} call @var{command}. e.g. @samp{t topic}
+will make @code{!t New Topic} set the current channel's topic to ``New
+Topic,'' just as if you had used @code{!topic New Topic}.
+
+@node bot.autoexec, bot.shit, bot.init, Configuration Files
+@subsection bot.autoexec (Scheme Init File)
+
+This file is only used when Bobot++ is compiled with scripting
+support. The name of the autoexec file can be changed in
+@file{bot.conf} via the @var{autoexecfile} option.
+
+The contents of this file are evaluated by Guile when the bot
+starts. You can use this to do things like loading a few default
+modules when the bot starts.
+
+@node bot.shit,  , bot.autoexec, Configuration Files
 @subsection bot.shit (Ban/Shit List)
 
 This file stores the ban list. The name may be changed in
-@file{bot.conf}. You will most likely want to use the IRC command
-interface to edit this file instead of editing it directly.
+@file{bot.conf} via the @var{shitlist} option. You will most likely
+want to use the IRC command interface to edit this file instead of
+editing it directly.
 
 The file contains lines in the form:
 
@@ -342,18 +382,16 @@ kicked or banned from the channel.
 @node Using the Bot, Scripting, Configuration, Top
 @chapter Using Bobot++
 
-FIXME: stuff here...
+Using Bobot++ is easy. This chapter covers starting the bot, a few
+Bobot++ specific concepts, and using the built-in commands of the bot.
 
 @menu
 * Starting the Bot::            
-* User Levels::                 
-* Protection::                  
-* Automatic Op::                
-* Shit Levels::                 
+* Concepts::                    
 * Built-In Commands::           
 @end menu
 
-@node Starting the Bot, User Levels, Using the Bot, Using the Bot
+@node Starting the Bot, Concepts, Using the Bot, Using the Bot
 @section Starting the Bot
 
 The bot is usually installed with the binary name @file{bobotpp}. It
@@ -387,8 +425,21 @@ The default configuration is read from
 
 The bot defaults to running in the background as a daemon.
 
-@node User Levels, Protection, Starting the Bot, Using the Bot
-@section User Levels
+@node Concepts, Built-In Commands, Starting the Bot, Using the Bot
+@section Concepts
+
+There are a few general concepts that a user of Bobot++ should know
+about.
+
+@menu
+* User Levels::                 
+* Protection::                  
+* Automatic Op::                
+* Shit Levels::                 
+@end menu
+
+@node User Levels, Protection, Concepts, Concepts
+@subsection User Levels
 
 There are several user levels available in Bobot++ to provide gradated
 access to commands. @command{!adduser} and @file{bot.users} use the
@@ -421,8 +472,8 @@ access to every feature of the bot.
 
 @end enumerate
 
-@node Protection, Automatic Op, User Levels, Using the Bot
-@section Protection
+@node Protection, Automatic Op, User Levels, Concepts
+@subsection Protection
 
 A user added via Scheme, the @file{bot.users} file, or
 @command{!adduser} may be protected from being deoped, kicked, or
@@ -438,8 +489,8 @@ the user who kicked the protected user.
 operator status.
 @end enumerate
 
-@node Automatic Op, Shit Levels, Protection, Using the Bot
-@section Automatic Op
+@node Automatic Op, Shit Levels, Protection, Concepts
+@subsection Automatic Op
 
 A user may be automatically given operator status upon entering a
 channel. Scheme uses the symbolic name, the user list
@@ -450,8 +501,8 @@ channel. Scheme uses the symbolic name, the user list
 @item @code{bot:aop/yes} Do automatically op the user
 @end enumerate
 
-@node Shit Levels, Built-In Commands, Automatic Op, Using the Bot
-@section Shit Levels
+@node Shit Levels,  , Automatic Op, Concepts
+@subsection Shit Levels
 
 The shit list and shit list related commands use different levels to
 define how much the bot hates a user. Scheme uses the symbolic names,
@@ -468,7 +519,7 @@ joins the channel
 joins the channel, and will prevent other users from debanning him.
 @end enumerate
 
-@node Built-In Commands,  , Shit Levels, Using the Bot
+@node Built-In Commands,  , Concepts, Using the Bot
 @section Built-In Commands
 
 Bobot++ has many built-in commands that make it useful without

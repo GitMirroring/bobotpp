@@ -33,6 +33,7 @@ Version 2.1.9:
   + Reorganized a few sections
   + Every hook is now documented
   + Using bot section is now much more usable
+  + Every config file is now documented
 - The code was cleaned up a bit
 
 Version 2.1.8: 

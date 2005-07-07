@@ -9,6 +9,15 @@
 	sections
 	(bot.users): Expanded section
 	(bot.shit): Added section
+	(bot.conf): Document initfile option
+	(bot.shit): More detail
+	(bot.users): More detail
+	(bot.init): Added section
+	(bot.conf): Documented autoexecfile option
+	(bot.autoexec): Added section
+	(Using the Bot): Added some intro text
+	(Concepts): New section, all of the level sections are now
+	subsections of this
 
 	* source/Interp.C (interp_init_helper): Added bot:shit/none
 	/no-ban, /no-kick, and /no-deop constants to Scheme

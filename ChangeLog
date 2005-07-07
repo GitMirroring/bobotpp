@@ -19,6 +19,14 @@
 	(Concepts): New section, all of the level sections are now
 	subsections of this
 	Merged small doc patch from dsmith
+	(Channel Control): Added Section
+	(User List Commands): Added Section
+	(Spylist): Added Section
+	(Message Commands): Added Section
+	(Miscellaneous Commands): Added Section
+	(Shit List Commands): Added Section
+	(Channel Info): Added Section
+	(Built-In Commands): Completely Reorganized section
 
 	* source/Interp.C (interp_init_helper): Added bot:shit/none
 	/no-ban, /no-kick, and /no-deop constants to Scheme

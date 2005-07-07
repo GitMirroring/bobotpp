@@ -73,8 +73,17 @@ Concepts
 
 Built-In Commands
 
+* Bot Control Commands::
 * Message Commands::
+* Channel Control::
+* Spylist Commands::
 * User List Commands::
+* Server List Commands::
+* Shit List Commands::
+* Channel Info::
+* Scripting Commands::
+* Authentication Commands::
+* Miscellaneous Commands::
 
 Scripting
 
@@ -564,13 +573,39 @@ first argument to the command when private messaging the bot a command.
 
 * Menu:
 
+* Bot Control Commands::
 * Message Commands::
+* Channel Control::
+* Spylist Commands::
 * User List Commands::
+* Server List Commands::
+* Shit List Commands::
+* Channel Info::
+* Scripting Commands::
+* Authentication Commands::
+* Miscellaneous Commands::
 
 
-File: bobot++.info,  Node: Message Commands,  Next: User List Commands,  Prev: Built-In Commands,  Up: Built-In Commands
+File: bobot++.info,  Node: Bot Control Commands,  Next: Message Commands,  Prev: Built-In Commands,  Up: Built-In Commands
 
-3.3.1 Message Commands
+3.3.1 Bot Control Commands
+--------------------------
+
+COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
+               CHANNEL     TO USE      
+`cycle'        Yes                     Makes the bot leave and join
+                                       CHANNEL.
+`die'                                  Makes the bot stop immediately.
+`join'                                 Makes the bot join CHANNEL.
+`nick'                                 Makes the bot use nickname NICK.
+`save'                                 Saves the userlist.
+`setfloodrate'                         
+`setversion'                           
+
+
+File: bobot++.info,  Node: Message Commands,  Next: Channel Control,  Prev: Bot Control Commands,  Up: Built-In Commands
+
+3.3.2 Message Commands
 ----------------------
 
 COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
@@ -583,52 +618,21 @@ COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
                                        CHANNEL.
 
 
-File: bobot++.info,  Node: User List Commands,  Prev: Message Commands,  Up: Built-In Commands
+File: bobot++.info,  Node: Channel Control,  Next: Spylist Commands,  Prev: Message Commands,  Up: Built-In Commands
 
-3.3.2 User List Commands
-------------------------
+3.3.3 Channel Control
+---------------------
 
 COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
                CHANNEL     TO USE      
-`adduser'                              
-`addserver'                            Adds the server specified by HOST
-                                       NAME or IP ADDRESS to the server
-                                       list.
-`addshit'                              
-`alias'                                Makes an alias, and adds the
-                                       function NEW NAME, that will do
-                                       exactly the same command as OLD
-                                       NAME.
 `ban'                                  Bans MASK or NICK from CHANNEL. You
                                        need to be a trusted user to ban
                                        with a MASK.
-`banlist'                              
-`channels'                             Prints the channel(s) where the bot
-                                       is currently.
-`cycle'        Yes                     Makes the bot leave and join
-                                       CHANNEL.
-`dcclist'                              Gives the list of all DCC Chat
-                                       connections.
 `deban'        Yes                     Debans MASK or NICK from CHANNEL.
                                        You need to be a trusted user to
                                        deban with a MASK.
-`delserver'                            Deletes server from server list
-                                       whose number in the server list is
-                                       SERVER NUMBER.
-`deluser'                              Removes NICK or MASK from the
-                                       userlist.
-`delshit'                              Removes NICK or MASK from the
-                                       shitlist.
 `deop'         Yes                     Deops MASK or NICK on CHANNEL.
-`die'                                  Makes the bot stop immediately.
-`execute'                              *Only available if scripting
-                                       support is enabled*
-`help'                                 
-`ident'                                Identifies you on the bot. Note
-                                       that you should not use this
-                                       command in public ...
 `invite'       Yes                     Invites NICK on CHANNEL.
-`join'                                 Makes the bot join CHANNEL.
 `keep'         Yes                     Sets the MODES that the bot will
                                        keep for CHANNEL.
 `kick'         Yes                     Kicks MASK or NICK out of CHANNEL,
@@ -637,39 +641,11 @@ COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
 `kickban'      Yes                     Bans then kicks MASK or NICK out of
                                        CHANNEL, because of REASON. You need
                                        to be a trusted user to use a MASK.
-`load'                                 Reloads the userlist from disk.
-`loadscript'                           *Only available if scripting
-                                       support is enabled*
 `lock'                                 Locks topic on CHANNEL.
 `mode'         Yes                     Sends MODE STRING as mode for
                                        CHANNEL.
-`names'        Yes                     Shows the nicknames and status of
-                                       users on CHANNEL.
-`nextserver'                           Makes the bot connect to the next
-                                       server in its server list.
-`nick'                                 Makes the bot use nickname NICK.
-`nslookup'                             Does a nameserver query about NICK
-                                       host, HOST or IP ADDRESS.
 `op'           Yes                     Ops NICK on CHANNEL.
 `part'         Yes                     Makes the bot leave CHANNEL.
-`password'                             Changes your password on the bot.
-                                       Use `NONE' as password if you want
-                                       to clear it. Do not use this
-                                       command in public!
-`reconnect'                            Makes the bot reconnect to its
-                                       current server.
-`rspymessage'                          Removes you from the spy list.
-`save'                                 Saves the userlist.
-`server'                               Select the server to connect to.
-                                       SERVER NUMBER is the number of the
-                                       server in the serverlist.
-`serverlist'                           Shows the bot's serverlist.
-`setfloodrate'                         
-`setversion'                           
-`shitlist'                             Shows the bot's shitlist.
-`spylist'                              Shows the bot's spylist.
-`spymessage'                           Adds you to the spylist
-`stats'        Yes                     Gives CHANNEL's statistics.
 `tban'         Yes                     Bans NICK or MASK from CHANNEL for
                                        TIME seconds.
 `tkban'        Yes                     Bans NICK or MASK from CHANNEL for
@@ -681,7 +657,130 @@ COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
                                        TOPIC.
 `unlock'       Yes                     Makes the bot unlock topic on
                                        CHANNEL
+
+
+File: bobot++.info,  Node: Spylist Commands,  Next: User List Commands,  Prev: Channel Control,  Up: Built-In Commands
+
+3.3.4 Spylist Commands
+----------------------
+
+COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
+               CHANNEL     TO USE      
+`spylist'                              Shows the bot's spylist.
+`spymessage'                           Adds you to the spylist
+`rspymessage'                          Removes you from the spy list.
+
+
+File: bobot++.info,  Node: User List Commands,  Next: Server List Commands,  Prev: Spylist Commands,  Up: Built-In Commands
+
+3.3.5 User List Commands
+------------------------
+
+COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
+               CHANNEL     TO USE      
+`adduser'                              
+`deluser'                              Removes NICK or MASK from the
+                                       userlist.
 `userlist'                             Shows the bot's userlist
+
+
+File: bobot++.info,  Node: Server List Commands,  Next: Shit List Commands,  Prev: User List Commands,  Up: Built-In Commands
+
+3.3.6 Server List Commands
+--------------------------
+
+COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
+               CHANNEL     TO USE      
+`addserver'                            Adds the server specified by HOST
+                                       NAME or IP ADDRESS to the server
+                                       list.
+`delserver'                            Deletes server from server list
+                                       whose number in the server list is
+                                       SERVER NUMBER.
+`nextserver'                           Makes the bot connect to the next
+                                       server in its server list.
+`reconnect'                            Makes the bot reconnect to its
+                                       current server.
+`server'                               Select the server to connect to.
+                                       SERVER NUMBER is the number of the
+                                       server in the serverlist.
+`serverlist'                           Shows the bot's serverlist.
+
+
+File: bobot++.info,  Node: Shit List Commands,  Next: Channel Info,  Prev: Server List Commands,  Up: Built-In Commands
+
+3.3.7 Shit List Commands
+------------------------
+
+COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
+               CHANNEL     TO USE      
+`addshit'                              
+`delshit'                              Removes NICK or MASK from the
+                                       shitlist
+`shitlist'                             Shows the bot's shitlist.
+
+
+File: bobot++.info,  Node: Channel Info,  Next: Scripting Commands,  Prev: Shit List Commands,  Up: Built-In Commands
+
+3.3.8 Channel Info
+------------------
+
+COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
+               CHANNEL     TO USE      
+`banlist'                              
+`channels'                             Prints the channel(s) where the bot
+                                       is currently.
+`names'        Yes                     Shows the nicknames and status of
+                                       users on CHANNEL.
+`stats'        Yes                     Gives CHANNEL's statistics.
+
+
+File: bobot++.info,  Node: Scripting Commands,  Next: Authentication Commands,  Prev: Channel Info,  Up: Built-In Commands
+
+3.3.9 Scripting Commands
+------------------------
+
+COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
+               CHANNEL     TO USE      
+`execute'                              *Only available if scripting
+                                       support is enabled*
+`load'                                 Reloads the userlist from disk.
+`loadscript'                           *Only available if scripting
+                                       support is enabled*
+
+
+File: bobot++.info,  Node: Authentication Commands,  Next: Miscellaneous Commands,  Prev: Scripting Commands,  Up: Built-In Commands
+
+3.3.10 Authentication Commands
+------------------------------
+
+COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
+               CHANNEL     TO USE      
+`ident'                                Identifies you on the bot. Note
+                                       that you should not use this
+                                       command in public ...
+`password'                             Changes your password on the bot.
+                                       Use `NONE' as password if you want
+                                       to clear it. Do not use this
+                                       command in public!
+
+
+File: bobot++.info,  Node: Miscellaneous Commands,  Prev: Authentication Commands,  Up: Built-In Commands
+
+3.3.11 Miscellaneous Commands
+-----------------------------
+
+COMMAND        NEEDS       MIN LEVEL   DESCRIPTION
+               CHANNEL     TO USE      
+`alias'                                Makes an alias, and adds the
+                                       function NEW NAME, that will do
+                                       exactly the same command as OLD
+                                       NAME.
+`dcclist'                              Gives the list of all DCC Chat
+                                       connections.
+`help'                                 
+`nslookup'                             Does a nameserver query about NICK
+                                       host, HOST or IP ADDRESS.
 `who'          Yes                     Show your level on CHANNEL
 `whois'        Yes                     Shows information about NICK on
                                        CHANNEL
@@ -1549,44 +1648,53 @@ Variable Index
 
 Tag Table:
 Node: Top538
-Node: Introduction2176
-Node: Configuration2488
-Node: Configuration File Placement2932
-Node: Configuration Files3433
-Node: bot.conf3669
-Node: server syntax5855
-Node: channel syntax6653
-Node: bot.users7697
-Node: bot.init9158
-Node: bot.autoexec9817
-Node: bot.shit10318
-Node: Using the Bot11570
-Node: Starting the Bot11902
-Node: Concepts13408
-Node: User Levels13695
-Node: Protection15074
-Node: Automatic Op15791
-Node: Shit Levels16203
-Node: Built-In Commands16927
-Node: Message Commands17461
-Node: User List Commands18065
-Node: Scripting24368
-Node: Adding New Commands25457
-Node: Hooks26768
-Node: Creating a Hook27606
-Node: Hook Types28812
-Node: Received Message Hooks29376
-Node: Sent Message Hooks34603
-Node: DCC CHAT Hooks36487
-Node: Miscellaneous Hooks37527
-Node: Sending Messages37976
-Node: High Level Message Functions38508
-Node: Low Level Message Functions39572
-Node: Misc Scripting Stuff40625
-Node: Scheme Commands41123
-Node: Query Functions45779
-Node: Concept Index48005
-Node: Function Index48224
-Node: Variable Index56476
+Node: Introduction2385
+Node: Configuration2697
+Node: Configuration File Placement3141
+Node: Configuration Files3642
+Node: bot.conf3878
+Node: server syntax6064
+Node: channel syntax6862
+Node: bot.users7906
+Node: bot.init9367
+Node: bot.autoexec10026
+Node: bot.shit10527
+Node: Using the Bot11779
+Node: Starting the Bot12111
+Node: Concepts13617
+Node: User Levels13904
+Node: Protection15283
+Node: Automatic Op16000
+Node: Shit Levels16412
+Node: Built-In Commands17136
+Node: Bot Control Commands17879
+Node: Message Commands18617
+Node: Channel Control19221
+Node: Spylist Commands21599
+Node: User List Commands22057
+Node: Server List Commands22549
+Node: Shit List Commands23756
+Node: Channel Info24244
+Node: Scripting Commands24861
+Node: Authentication Commands25455
+Node: Miscellaneous Commands26219
+Node: Scripting27221
+Node: Adding New Commands28310
+Node: Hooks29621
+Node: Creating a Hook30459
+Node: Hook Types31665
+Node: Received Message Hooks32229
+Node: Sent Message Hooks37456
+Node: DCC CHAT Hooks39340
+Node: Miscellaneous Hooks40380
+Node: Sending Messages40829
+Node: High Level Message Functions41361
+Node: Low Level Message Functions42425
+Node: Misc Scripting Stuff43478
+Node: Scheme Commands43976
+Node: Query Functions48632
+Node: Concept Index50858
+Node: Function Index51077
+Node: Variable Index59329
 
 End Tag Table

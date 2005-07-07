@@ -18,6 +18,7 @@
 	(Using the Bot): Added some intro text
 	(Concepts): New section, all of the level sections are now
 	subsections of this
+	Merged small doc patch from dsmith
 
 	* source/Interp.C (interp_init_helper): Added bot:shit/none
 	/no-ban, /no-kick, and /no-deop constants to Scheme

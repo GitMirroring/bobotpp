@@ -97,12 +97,19 @@ Concepts
 * Automatic Op::                
 * Shit Levels::                 
 
+Built-In Commands
+
+* Message Commands::            
+* User List Commands::          
+
 Scripting
 
 * Adding New Commands::         
 * Hooks::                       
 * Sending Messages::            
 * Misc Scripting Stuff::        
+* Scheme Commands::             
+* Query Functions::             
 
 Hooks
 
@@ -120,6 +127,11 @@ Sending Messages
 
 * High Level Message Functions::  
 * Low Level Message Functions::  
+
+Misc. Scripting Stuff
+
+* Scheme Commands::             
+* Query Functions::             
 
 @end detailmenu
 @end menu
@@ -529,12 +541,38 @@ to use whatever you defined the command char to be in
 specify the channel as the first argument to the command when private
 messaging the bot a command.
 
+@menu
+* Message Commands::            
+* User List Commands::          
+@end menu
+
+@node Message Commands, User List Commands, Built-In Commands, Built-In Commands
+@subsection Message Commands
+
 @multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use} @tab @sc{Description}
+@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
+@tab @sc{Description}
 
 @item @command{action} @option{do} @tab Yes @tab @var{USER} @tab
 Causes the bot to perform the action @option{do} in the current
 channel.
+
+@item @command{do} @tab @tab @tab
+
+@item @command{msg} @tab @tab @tab
+
+@item @command{say} @tab Yes @tab @tab Makes the bot say @var{message}
+on @var{channel}.
+
+@end multitable
+
+
+@node User List Commands,  , Message Commands, Built-In Commands
+@subsection User List Commands
+
+@multitable @columnfractions 0.20 0.15 0.15 0.50
+@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use} @tab @sc{Description}
+
 
 @item @command{adduser} @tab @tab @tab
 
@@ -580,7 +618,7 @@ on @var{channel}.
 
 @item @command{die} @tab @tab @tab Makes the bot stop immediately.
 
-@item @command{do} @tab @tab @tab
+
 
 @item @command{execute} @tab @tab @tab @strong{Only available if
 scripting support is enabled}
@@ -616,7 +654,7 @@ scripting support is enabled}
 @item @command{mode} @tab Yes @tab @tab Sends @var{mode string} as
 mode for @var{channel}.
 
-@item @command{msg} @tab @tab @tab
+
 
 @item @command{names} @tab Yes @tab @tab Shows the nicknames and
 status of users on @var{channel}.
@@ -645,8 +683,7 @@ list.
 
 @item @command{save} @tab @tab @tab Saves the userlist.
 
-@item @command{say} @tab Yes @tab @tab Makes the bot say @var{message}
-on @var{channel}.
+
 
 @item @command{server} @tab @tab @tab Select the server to connect
 to. @var{server number} is the number of the server in the serverlist.
@@ -714,6 +751,8 @@ are strings unless otherwise specified.
 * Hooks::                       
 * Sending Messages::            
 * Misc Scripting Stuff::        
+* Scheme Commands::             
+* Query Functions::             
 @end menu
 
 @node Adding New Commands, Hooks, Scripting, Scripting
@@ -1174,7 +1213,7 @@ command. Make sure to @code{bot:ctcp-quote} the message!
 This is used to reply to a ctcp that the bot has received.
 @end defun
 
-@node Misc Scripting Stuff,  , Sending Messages, Scripting
+@node Misc Scripting Stuff, Scheme Commands, Sending Messages, Scripting
 @section Misc. Scripting Stuff
 
 These are a few useful things that I thought people writing scripts
@@ -1186,16 +1225,17 @@ If you want to execute code when the bot exits, just do
 argumentless procedure (a thunk). When the bot exits your thunk will
 be called.
 
-@quotation
-[ I didn't know where to put any of these, so I just stuck them in
-here.
 
-There probably needs to be several sections added, like dealing with
-users (kicking, added, etc), dealing with the bot (channels, nickname
-of the bot, etc), server issues (serverlist), useful tools (nslookup,
-whois), and do on. ]
-@end quotation
+@menu
+* Scheme Commands::             
+* Query Functions::             
+@end menu
 
+@node Scheme Commands, Query Functions, Misc Scripting Stuff, Scripting
+@section Scheme Commands
+
+These scheme functions are the same as the commands.
+They allow you to execute bot commands from scheme scripts.
 
 @defun bot:adduser nick-or-mask cbannel-mask level prot auto-op
 Adds an user to the userlist, for a @code{nick!user@@host} matching the
@@ -1322,11 +1362,6 @@ You need to be a trusted user to use a @var{mask}.
 Locks topic on @var{channel}.
 @end defun
 
-@c (0, 0, 0)
-@defun bot:logport
-[ Probably returns the log port? ]
-@end defun
-
 @c (2, 0, 0)
 @defun bot:mode channel mode-string
 Sends @var{mode-string} as mode for @var{channel}.
@@ -1402,6 +1437,35 @@ Sends a WHOIS command to @var{nick}. @var{nick} @strong{must} be a
 nickname, you cannot send a WHOIS to a channel.
 @end defun
 
+
+
+@c (1, 0, 0)
+@defun bot:delcommand
+[ Probably deletes a command added with @code{bot:addcommand} ? ]
+@end defun
+
+
+
+@node Query Functions,  , Scheme Commands, Scripting
+@section Query Functions
+
+@quotation
+[ I didn't know where to put any of these, so I just stuck them in
+here.
+
+There probably needs to be several sections added, like dealing with
+users (kicking, added, etc), dealing with the bot (channels, nickname
+of the bot, etc), server issues (serverlist), useful tools (nslookup,
+whois), and do on. ]
+@end quotation
+
+These functions allow scripts to get various bits of information.
+
+@c (0, 0, 0)
+@defun bot:logport
+[ Probably returns the log port? ]
+@end defun
+
 @c (0, 0, 0)
 @defun bot:getnickname
 [ Gets the bot's nickname? ]
@@ -1428,11 +1492,6 @@ nickname, you cannot send a WHOIS to a channel.
 @c (1, 0, 0)
 @defun bot:random ?
 [ Returns a random number?  What range?  Why? ]
-@end defun
-
-@c (1, 0, 0)
-@defun bot:delcommand
-[ Probably deletes a command added with @code{bot:addcommand} ? ]
 @end defun
 
 @c (2, 0, 0)
@@ -1469,12 +1528,12 @@ thunk it will be executed and it's output will be written to the log.
 @end defun
 
 @defun bot:match-not-channel regex
-match-not-channel adds a prefix regex to your @var{regex} so it
+@code{bot:match-not-channel} adds a prefix regex to your @var{regex} so it
 doesn't match the sender or channel in a PUBLIC message
 @end defun
 
 @defun bot:match-to-me regex
-match-to-me matches text that was addressed to the bot with a
+@code{bot:match-to-me} matches text that was addressed to the bot with a
 ':',  ',',  or nothing after the bot name.
 @end defun
 

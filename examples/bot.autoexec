@@ -1,4 +1,4 @@
-; -*- guile-scheme -*-
+;;; -*- scheme -*-
 
 ;;; Loads all bot-modules listed in scripts.load
 (let ((scripts (open-file "scripts.load" "r")))

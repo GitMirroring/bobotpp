@@ -1,3 +1,8 @@
+2005-07-21  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo: Removed all multitables and replaced them with
+	lists
+
 2005-07-07  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* bobot++.texinfo (Shit Levels): Added section

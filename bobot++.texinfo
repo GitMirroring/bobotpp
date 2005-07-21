@@ -92,6 +92,13 @@ Using Bobot++
 
 Concepts
 
+* User List::                   
+* Shit List::                   
+* Spy List::                    
+* Levels::                      
+
+Levels
+
 * User Levels::                 
 * Protection::                  
 * Automatic Op::                
@@ -453,14 +460,33 @@ There are a few general concepts that a user of Bobot++ should know
 about.
 
 @menu
+* User List::                   
+* Shit List::                   
+* Spy List::                    
+* Levels::                      
+@end menu
+
+@node User List, Shit List, Concepts, Concepts
+@subsection User List
+
+@node Shit List, Spy List, User List, Concepts
+@subsection Shit List
+
+@node Spy List, Levels, Shit List, Concepts
+@subsection Spy List
+
+@node Levels,  , Spy List, Concepts
+@subsection Levels
+
+@menu
 * User Levels::                 
 * Protection::                  
 * Automatic Op::                
 * Shit Levels::                 
 @end menu
 
-@node User Levels, Protection, Concepts, Concepts
-@subsection User Levels
+@node User Levels, Protection, Levels, Levels
+@subsubsection User Levels
 
 There are several user levels available in Bobot++ to provide gradated
 access to commands. @command{!adduser} and @file{bot.users} use the
@@ -493,8 +519,8 @@ access to every feature of the bot.
 
 @end enumerate
 
-@node Protection, Automatic Op, User Levels, Concepts
-@subsection Protection
+@node Protection, Automatic Op, User Levels, Levels
+@subsubsection Protection
 
 A user added via Scheme, the @file{bot.users} file, or
 @command{!adduser} may be protected from being deoped, kicked, or
@@ -510,8 +536,8 @@ the user who kicked the protected user.
 operator status.
 @end enumerate
 
-@node Automatic Op, Shit Levels, Protection, Concepts
-@subsection Automatic Op
+@node Automatic Op, Shit Levels, Protection, Levels
+@subsubsection Automatic Op
 
 A user may be automatically given operator status upon entering a
 channel. Scheme uses the symbolic name, the user list
@@ -522,8 +548,8 @@ channel. Scheme uses the symbolic name, the user list
 @item @code{bot:aop/yes} Do automatically op the user
 @end enumerate
 
-@node Shit Levels,  , Automatic Op, Concepts
-@subsection Shit Levels
+@node Shit Levels,  , Automatic Op, Levels
+@subsubsection Shit Levels
 
 The shit list and shit list related commands use different levels to
 define how much the bot hates a user. Scheme uses the symbolic names,
@@ -546,9 +572,15 @@ joins the channel, and will prevent other users from debanning him.
 Bobot++ has many built-in commands that make it useful without
 scripting support. The reference leaves off the command char; remember
 to use whatever you defined the command char to be in
-@file{bot.conf}. If a command needs the channel name then you must
-specify the channel as the first argument to the command when private
-messaging the bot a command.
+@file{bot.conf}. 
+
+If a command needs the channel name then you must specify the channel
+as the first argument to the command when private messaging the bot a
+command.
+
+The following sub sections are internally organized with commands that
+need a channel in one list, and commands that do not need a channel in
+another list.
 
 @menu
 * Bot Control Commands::        
@@ -566,251 +598,232 @@ messaging the bot a command.
 
 @node Bot Control Commands, Message Commands, Built-In Commands, Built-In Commands
 @subsection Bot Control Commands
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
 
-@item @command{cycle} @tab Yes @tab @tab Makes the bot leave and join
+@itemize
+
+@item @command{cycle}  Yes   Makes the bot leave and join
 @var{channel}.
 
-@item @command{die} @tab @tab @tab Makes the bot stop immediately.
+@item @command{die}    Makes the bot stop immediately.
 
-@item @command{join} @tab @tab @tab Makes the bot join @var{channel}.
+@item @command{join}    Makes the bot join @var{channel}.
 
-@item @command{nick} @tab @tab @tab Makes the bot use nickname @var{nick}.
+@item @command{nick}    Makes the bot use nickname @var{nick}.
 
-@item @command{save} @tab @tab @tab Saves the userlist.
+@item @command{save}    Saves the userlist.
 
-@item @command{setfloodrate} @tab @tab @tab
+@item @command{setfloodrate}   
 
-@item @command{setversion} @tab @tab @tab
+@item @command{setversion}   
 
-@end multitable
+@end itemize
 
 @node Message Commands, Channel Control, Bot Control Commands, Built-In Commands
 @subsection Message Commands
 
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
+@itemize
 
-@item @command{action} @option{do} @tab Yes @tab @var{USER} @tab
+@item @command{action} @option{do}  Yes  @var{USER} 
 Causes the bot to perform the action @option{do} in the current
 channel.
 
-@item @command{do} @tab @tab @tab
+@item @command{do}   
 
-@item @command{msg} @tab @tab @tab
+@item @command{msg}   
 
-@item @command{say} @tab Yes @tab @tab Makes the bot say @var{message}
+@item @command{say}  Yes   Makes the bot say @var{message}
 on @var{channel}.
 
-@end multitable
+@end itemize
 
 @node Channel Control, Spylist Commands, Message Commands, Built-In Commands
 @subsection Channel Control
 
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
+@itemize
 
-@item @command{ban} @tab @tab @tab Bans @var{mask} or @var{nick} from
+@item @command{ban}    Bans @var{mask} or @var{nick} from
 @var{channel}. You need to be a trusted user to ban with a
 @var{mask}.
 
-@item @command{deban} @tab Yes @tab @tab Debans @var{mask} or
+@item @command{deban}  Yes   Debans @var{mask} or
 @var{nick} from @var{channel}. You need to be a trusted user to deban
 with a @var{mask}.
 
-@item @command{deop} @tab Yes @tab @tab Deops @var{mask} or @var{nick}
+@item @command{deop}  Yes   Deops @var{mask} or @var{nick}
 on @var{channel}.
 
-@item @command{invite} @tab Yes @tab @tab Invites @var{nick} on
+@item @command{invite}  Yes   Invites @var{nick} on
 @var{channel}.
 
-@item @command{keep} @tab Yes @tab @tab Sets the @var{modes} that the
+@item @command{keep}  Yes   Sets the @var{modes} that the
 bot will keep for @var{channel}.
 
-@item @command{kick} @tab Yes @tab @tab Kicks @var{mask} or @var{nick}
+@item @command{kick}  Yes   Kicks @var{mask} or @var{nick}
 out of @var{channel}, because of @var{reason}. You need to be a
 trusted user to use a @var{mask}. 
 
-@item @command{kickban} @tab Yes @tab @tab Bans then kicks @var{mask}
+@item @command{kickban}  Yes   Bans then kicks @var{mask}
 or @var{nick} out of @var{channel}, because of @var{reason}. You need
 to be a trusted user to use a @var{mask}.
 
-@item @command{lock} @tab @tab @tab Locks topic on @var{channel}.
+@item @command{lock}    Locks topic on @var{channel}.
 
-@item @command{mode} @tab Yes @tab @tab Sends @var{mode string} as
+@item @command{mode}  Yes   Sends @var{mode string} as
 mode for @var{channel}.
 
-@item @command{op} @tab Yes @tab @tab Ops @var{nick} on @var{channel}.
+@item @command{op}  Yes   Ops @var{nick} on @var{channel}.
 
-@item @command{part} @tab Yes @tab @tab Makes the bot leave @var{channel}.
+@item @command{part}  Yes   Makes the bot leave @var{channel}.
 
-@item @command{tban} @tab Yes @tab @tab Bans @var{nick} or @var{mask}
+@item @command{tban}  Yes   Bans @var{nick} or @var{mask}
 from @var{channel} for @var{time} seconds.
 
-@item @command{tkban} @tab Yes @tab @tab Bans @var{nick} or @var{mask}
+@item @command{tkban}  Yes   Bans @var{nick} or @var{mask}
 from @var{channel} for @var{time} seconds, then kicks him/them because
 of @var{reason}.
 
-@item @command{topic} @tab Yes @tab @tab If no @var{topic}is given,
+@item @command{topic}  Yes   If no @var{topic}is given,
 prints @var{channel}'s topic. Otherwise, the bot will change
 @var{channel}'s topic to @var{topic}.
 
-@item @command{unlock} @tab Yes @tab @tab Makes the bot unlock topic
+@item @command{unlock}  Yes   Makes the bot unlock topic
 on @var{channel}
 
-@end multitable
+@end itemize
 
 @node Spylist Commands, User List Commands, Channel Control, Built-In Commands
 @subsection Spylist Commands
 
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
+@itemize
 
-@item @command{spylist} @tab @tab @tab Shows the bot's spylist.
+@item @command{spylist}    Shows the bot's spylist.
 
-@item @command{spymessage} @tab @tab @tab Adds you to the spylist
+@item @command{spymessage}    Adds you to the spylist
 
-@item @command{rspymessage} @tab @tab @tab Removes you from the spy
+@item @command{rspymessage}    Removes you from the spy
 list.
 
-@end multitable
+@end itemize
 
 
 @node User List Commands, Server List Commands, Spylist Commands, Built-In Commands
 @subsection User List Commands
 
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
+@itemize 
+@item @command{adduser}   
 
-@item @command{adduser} @tab @tab @tab
-
-@item @command{deluser} @tab @tab @tab Removes @var{nick} or
+@item @command{deluser}    Removes @var{nick} or
 @var{mask} from the userlist.
 
 
-@item @command{userlist} @tab @tab @tab Shows the bot's userlist
-@end multitable
+@item @command{userlist}    Shows the bot's userlist
+@end itemize
 
 @node Server List Commands, Shit List Commands, User List Commands, Built-In Commands
 @subsection Server List Commands
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
 
-@item @command{addserver} @tab @tab @tab Adds the server specified by
+@itemize 
+
+@item @command{addserver}    Adds the server specified by
 @var{host name} or @var{ip address} to the server list.
 
-@item @command{delserver} @tab @tab @tab Deletes server from server
+@item @command{delserver}    Deletes server from server
 list whose number in the server list is @var{server number}.
 
-@item @command{nextserver} @tab @tab @tab Makes the bot connect to the
+@item @command{nextserver}    Makes the bot connect to the
 next server in its server list.
 
-@item @command{reconnect} @tab @tab @tab Makes the bot reconnect to
+@item @command{reconnect}    Makes the bot reconnect to
 its current server.
 
-@item @command{server} @tab @tab @tab Select the server to connect
+@item @command{server}    Select the server to connect
 to. @var{server number} is the number of the server in the serverlist.
 
-@item @command{serverlist} @tab @tab @tab Shows the bot's serverlist.
+@item @command{serverlist}    Shows the bot's serverlist.
 
-@end multitable
+@end itemize
 
 @node Shit List Commands, Channel Info, Server List Commands, Built-In Commands
 @subsection Shit List Commands
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
 
-@item @command{addshit} @tab @tab @tab
+@itemize 
 
-@item @command{delshit} @tab @tab @tab Removes @var{nick} or
+@item @command{addshit}   
+
+@item @command{delshit}    Removes @var{nick} or
 @var{mask} from the shitlist
 
-@item @command{shitlist} @tab @tab @tab Shows the bot's shitlist.
+@item @command{shitlist}    Shows the bot's shitlist.
 
-@end multitable
+@end itemize
 
 @node Channel Info, Scripting Commands, Shit List Commands, Built-In Commands
 @subsection Channel Info
 
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
+@itemize
 
-@item @command{banlist} @tab @tab @tab
+@item @command{banlist}   
 
-@item @command{channels} @tab @tab @tab Prints the channel(s) where
+@item @command{channels}    Prints the channel(s) where
 the bot is currently.
 
-@item @command{names} @tab Yes @tab @tab Shows the nicknames and
+@item @command{names}  Yes   Shows the nicknames and
 status of users on @var{channel}.
 
-@item @command{stats} @tab Yes @tab @tab Gives @var{channel}'s statistics.
-@end multitable
+@item @command{stats}  Yes   Gives @var{channel}'s statistics.
+@end itemize
 
 @node Scripting Commands, Authentication Commands, Channel Info, Built-In Commands
 @subsection Scripting Commands
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
 
-@item @command{execute} @tab @tab @tab @strong{Only available if scripting support is enabled}
+@itemize
 
-@item @command{load} @tab @tab @tab Reloads the userlist from disk.
+@item @command{execute}    @strong{Only available if scripting support is enabled}
 
-@item @command{loadscript} @tab @tab @tab @strong{Only available if scripting support is enabled}
+@item @command{load}    Reloads the userlist from disk.
 
-@end multitable
+@item @command{loadscript}    @strong{Only available if scripting support is enabled}
+
+@end itemize
 
 @node Authentication Commands, Miscellaneous Commands, Scripting Commands, Built-In Commands
 @subsection Authentication Commands
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
 
-@item @command{ident} @tab @tab @tab Identifies you on the bot. Note
+@itemize
+
+@item @command{ident}    Identifies you on the bot. Note
 that you should not use this command in public @dots{}
 
-@item @command{password} @tab @tab @tab Changes your password on the
+@item @command{password}    Changes your password on the
 bot. Use @code{NONE} as password if you want to clear it. Do not use this
 command in public!
 
-@end multitable
+@end itemize
 
 @node Miscellaneous Commands,  , Authentication Commands, Built-In Commands
 @subsection Miscellaneous Commands
-@multitable @columnfractions 0.20 0.15 0.15 0.50
-@item @sc{command} @tab @sc{Needs Channel} @tab @sc{Min Level to Use}
-@tab @sc{Description}
 
-@item @command{alias} @tab @tab @tab Makes an alias, and adds the
+@itemize 
+
+@item @command{alias}    Makes an alias, and adds the
 function @var{new name}, that will do exactly the same command as
 @var{old name}.
 
-@item @command{dcclist} @tab @tab @tab Gives the list of all DCC Chat
+@item @command{dcclist}    Gives the list of all DCC Chat
 connections.
 
-@item @command{help} @tab @tab @tab
+@item @command{help}   
 
-
-
-@item @command{nslookup} @tab @tab @tab Does a nameserver query about
+@item @command{nslookup}    Does a nameserver query about
 @var{nick} host, @var{host} or @var{ip address}.
 
 
-@item @command{who} @tab Yes @tab @tab Show your level on @var{channel}
+@item @command{who}  Yes   Show your level on @var{channel}
 
-@item @command{whois} @tab Yes @tab @tab Shows information about
+@item @command{whois}  Yes   Shows information about
 @var{nick} on @var{channel}
 
-@end multitable
+@end itemize
 
 @node Scripting, Concept Index, Using the Bot, Top
 @chapter Scripting

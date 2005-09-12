@@ -14,7 +14,7 @@ Done (2.2):
 
 2.2:
 * Finish Texinfo manual
-* Implement ctcp-unquote
+* Implement ctcp-dequote
 * Finish adding commands to Scheme for sending messages
 * Finish adding hooks/send hooks
 

@@ -609,11 +609,8 @@ to use whatever you defined the command char to be in `bot.conf'.
 
    If a command needs the channel name then you must specify the channel
 as the first argument to the command when private messaging the bot a
-command.
-
-   The following sub sections are internally organized with commands
-that need a channel in one list, and commands that do not need a
-channel in another list.
+command. If, however, you are using the command in a channel you may
+omit the channel argument, and the bot will use the current channel.
 
 * Menu:
 
@@ -635,20 +632,28 @@ File: bobot++.info,  Node: Bot Control Commands,  Next: Message Commands,  Prev:
 3.3.1 Bot Control Commands
 --------------------------
 
-   * `cycle'  Yes   Makes the bot leave and join CHANNEL.
+These commands are used to control the behaviour of the bot.
 
-   * `die'    Makes the bot stop immediately.
+ -- Command: cycle channel
+     Makes the bot leave and join CHANNEL.
 
-   * `join'    Makes the bot join CHANNEL.
+ -- Command: die
+     Makes the bot stop immediately.
 
-   * `nick'    Makes the bot use nickname NICK.
+ -- Command: join channel
+     Makes the bot join CHANNEL.
 
-   * `save'    Saves the userlist.
+ -- Command: nick newnick
+     Makes the bot use nickname NEW-NICK.
 
-   * `setfloodrate'
+ -- Command: setfloodrate messages-per-second
+     Sets the flood rate to MESSAGES-PER-SECOND.  The bot will consider
+     users sending more than MESSAGES-PER-SECOND messges in a second to
+     be flooding and will ignore them.
 
-   * `setversion'
-
+ -- Command: setversion version-info
+     Sets the string returned when someone requestions the version info
+     of the bot.
 
 
 File: bobot++.info,  Node: Message Commands,  Next: Channel Control,  Prev: Bot Control Commands,  Up: Built-In Commands
@@ -656,15 +661,20 @@ File: bobot++.info,  Node: Message Commands,  Next: Channel Control,  Prev: Bot 
 3.3.2 Message Commands
 ----------------------
 
-   * `action' `do'  Yes  USER Causes the bot to perform the action `do'
-     in the current channel.
+These commands cause the bot to send messages (e.g. sending a message
+to a channel or performing an action). For all commands TARGET may be
+either a user or a channel.
 
-   * `do'
+ -- Command: action target do
+     Makes the bot to perform the action DO in a message sent to TARGET.
 
-   * `msg'
+ -- Command: do command
+     Sends a raw irc command. COMMAND is the IRC command you wish to
+     send (e.g. `PRIVMSG #foo Hello!').
 
-   * `say'  Yes   Makes the bot say MESSAGE on CHANNEL.
-
+ -- Command: msg target message
+ -- Command: say target message
+     Makes the bot say MESSAGE to TARGET.
 
 
 File: bobot++.info,  Node: Channel Control,  Next: Spylist Commands,  Prev: Message Commands,  Up: Built-In Commands
@@ -672,36 +682,44 @@ File: bobot++.info,  Node: Channel Control,  Next: Spylist Commands,  Prev: Mess
 3.3.3 Channel Control
 ---------------------
 
-   * `ban'    Bans MASK or NICK from CHANNEL. You need to be a trusted
-     user to ban with a MASK.
+ -- Command: ban channel mask
+     Bans MASK from CHANNEL. You must be a trusted user to ban using a
+     host mask, but a normal user may ban individual nicks.
 
-   * `deban'  Yes   Debans MASK or NICK from CHANNEL. You need to be a
-     trusted user to deban with a MASK.
+ -- Command: deban channel mask
+     Debans MASK from CHANNEL. You need to be a trusted user to deban
+     with a MASK.
 
-   * `deop'  Yes   Deops MASK or NICK on CHANNEL.
+ -- Command: deop channel mask
+     Deops MASK on CHANNEL.
 
-   * `invite'  Yes   Invites NICK on CHANNEL.
+ -- Command: invite nick channel
+     Invites NICK to CHANNEL.
 
-   * `keep'  Yes   Sets the MODES that the bot will keep for CHANNEL.
+ -- Command: keep channel modes
+     Sets the MODES that the bot will keep for CHANNEL.
 
-   * `kick'  Yes   Kicks MASK or NICK out of CHANNEL, because of
-     REASON. You need to be a trusted user to use a MASK.
+ -- Command: kick channel mask reason
+ -- Command: kickban channel mask reason
+     Kicks MASK out of CHANNEL, because of REASON. `kickban' also bans
+     MASK.You need to be a trusted user to use a mask.
 
-   * `kickban'  Yes   Bans then kicks MASK or NICK out of CHANNEL,
-     because of REASON. You need to be a trusted user to use a MASK.
+ -- Command: lock channel
+     Locks topic on CHANNEL
 
-   * `lock'    Locks topic on CHANNEL.
+ -- Command: mode channel modes
+     Sets mode of CHANNEL to the mode string MODES.
 
-   * `mode'  Yes   Sends MODE STRING as mode for CHANNEL.
+ -- Command: op channel nick
+     Ops NICK on CHANNEL
 
-   * `op'  Yes   Ops NICK on CHANNEL.
+ -- Command: part channel
+     Makes the bot leave CHANNEL.
 
-   * `part'  Yes   Makes the bot leave CHANNEL.
-
-   * `tban'  Yes   Bans NICK or MASK from CHANNEL for TIME seconds.
-
-   * `tkban'  Yes   Bans NICK or MASK from CHANNEL for TIME seconds,
-     then kicks him/them because of REASON.
+ -- Command: tban channel mask time
+ -- Command: tkban channel mask time
+     Bans MASK from CHANNEL for TIME seconds. `tkban' also kicks the
+     user. You must be a trusted user to use a mask.
 
    * `topic'  Yes   If no TOPICis given, prints CHANNEL's topic.
      Otherwise, the bot will change CHANNEL's topic to TOPIC.
@@ -728,11 +746,15 @@ File: bobot++.info,  Node: User List Commands,  Next: Server List Commands,  Pre
 3.3.5 User List Commands
 ------------------------
 
-   * `adduser'
+ -- Command: adduser mask
+     Adds the user
 
-   * `deluser'    Removes NICK or MASK from the userlist.
+   `deluser'    Removes NICK or MASK from the userlist.
 
-   * `userlist'    Shows the bot's userlist
+ -- Command: save
+     Saves the userlist.
+
+   `userlist'    Shows the bot's userlist
 
 
 File: bobot++.info,  Node: Server List Commands,  Next: Shit List Commands,  Prev: User List Commands,  Up: Built-In Commands
@@ -1260,12 +1282,6 @@ File: bobot++.info,  Node: High Level Message Functions,  Next: Low Level Messag
 4.3.1 "High Level" Message Functions
 ------------------------------------
 
- -- Function: bot:say channel message
-     Send a public or private MESSAGE to CHANNEL.
-
-     Sends a normal text message, as if a user had typed it in.  The
-     DEST can be a nickname or a channel.
-
  -- Function: bot:action channel message
      Send an "action" type  MESSAGE to CHANNEL
 
@@ -1566,8 +1582,11 @@ Function Index
 * Menu:
 
 * %bot:load-extensions:                  Query Functions.     (line  75)
+* action:                                Message Commands.    (line  11)
+* adduser:                               User List Commands.  (line   7)
+* ban:                                   Channel Control.     (line   7)
 * bot:action:                            High Level Message Functions.
-                                                              (line  13)
+                                                              (line   7)
 * bot:addcommand:                        Adding New Commands. (line  11)
 * bot:addhook:                           Creating a Hook.     (line   9)
 * bot:addserver:                         Scheme Commands.     (line  22)
@@ -1611,17 +1630,17 @@ Function Index
 * bot:match-to-me:                       Query Functions.     (line  63)
 * bot:mode:                              Scheme Commands.     (line  93)
 * bot:msg:                               High Level Message Functions.
-                                                              (line  16)
+                                                              (line  10)
 * bot:nextserver:                        Scheme Commands.     (line  96)
 * bot:nick:                              Scheme Commands.     (line  99)
 * bot:notice:                            High Level Message Functions.
-                                                              (line  27)
+                                                              (line  21)
 * bot:op:                                Scheme Commands.     (line 102)
 * bot:part:                              Scheme Commands.     (line 105)
 * bot:random:                            Query Functions.     (line  33)
 * bot:reconnect:                         Scheme Commands.     (line 108)
 * bot:say:                               High Level Message Functions.
-                                                              (line   7)
+                                                              (line  11)
 * bot:sent-to-me?:                       Query Functions.     (line  67)
 * bot:server:                            Scheme Commands.     (line 111)
 * bot:setfloodrate:                      Scheme Commands.     (line 115)
@@ -1633,6 +1652,13 @@ Function Index
 * bot:use-module:                        Query Functions.     (line  57)
 * bot:who:                               Scheme Commands.     (line 133)
 * bot:whois:                             Scheme Commands.     (line 137)
+* cycle:                                 Bot Control Commands.
+                                                              (line   9)
+* deban:                                 Channel Control.     (line  11)
+* deop:                                  Channel Control.     (line  15)
+* die:                                   Bot Control Commands.
+                                                              (line  12)
+* do:                                    Message Commands.    (line  14)
 * hooks/action:                          Received Message Hooks.
                                                               (line   9)
 * hooks/ctcp:                            Received Message Hooks.
@@ -1678,6 +1704,27 @@ Function Index
 * hooks/timer:                           Miscellaneous Hooks. (line  12)
 * hooks/topic:                           Received Message Hooks.
                                                               (line 153)
+* invite:                                Channel Control.     (line  18)
+* join:                                  Bot Control Commands.
+                                                              (line  15)
+* keep:                                  Channel Control.     (line  21)
+* kick:                                  Channel Control.     (line  24)
+* kickban:                               Channel Control.     (line  25)
+* lock:                                  Channel Control.     (line  29)
+* mode:                                  Channel Control.     (line  32)
+* msg:                                   Message Commands.    (line  18)
+* nick:                                  Bot Control Commands.
+                                                              (line  18)
+* op:                                    Channel Control.     (line  35)
+* part:                                  Channel Control.     (line  38)
+* save:                                  User List Commands.  (line  12)
+* say:                                   Message Commands.    (line  19)
+* setfloodrate:                          Bot Control Commands.
+                                                              (line  21)
+* setversion:                            Bot Control Commands.
+                                                              (line  26)
+* tban:                                  Channel Control.     (line  41)
+* tkban:                                 Channel Control.     (line  42)
 
 
 File: bobot++.info,  Node: Variable Index,  Prev: Function Index,  Up: Top
@@ -1718,34 +1765,34 @@ Node: Protection15866
 Node: Automatic Op16585
 Node: Shit Levels16999
 Node: Built-In Commands17725
-Node: Bot Control Commands18632
-Node: Message Commands19089
-Node: Channel Control19443
-Node: Spylist Commands20811
-Node: User List Commands21125
-Node: Server List Commands21423
-Node: Shit List Commands22138
-Node: Channel Info22433
-Node: Scripting Commands22801
-Node: Authentication Commands23166
-Node: Miscellaneous Commands23618
-Node: Scripting24179
-Node: Adding New Commands25268
-Node: Hooks26579
-Node: Creating a Hook27417
-Node: Hook Types28623
-Node: Received Message Hooks29187
-Node: Sent Message Hooks34414
-Node: DCC CHAT Hooks36298
-Node: Miscellaneous Hooks37338
-Node: Sending Messages37787
-Node: High Level Message Functions38319
-Node: Low Level Message Functions39383
-Node: Misc Scripting Stuff40436
-Node: Scheme Commands40934
-Node: Query Functions45590
-Node: Concept Index47816
-Node: Function Index48035
-Node: Variable Index56287
+Node: Bot Control Commands18601
+Node: Message Commands19456
+Node: Channel Control20141
+Node: Spylist Commands21649
+Node: User List Commands21963
+Node: Server List Commands22331
+Node: Shit List Commands23046
+Node: Channel Info23341
+Node: Scripting Commands23709
+Node: Authentication Commands24074
+Node: Miscellaneous Commands24526
+Node: Scripting25087
+Node: Adding New Commands26176
+Node: Hooks27487
+Node: Creating a Hook28325
+Node: Hook Types29531
+Node: Received Message Hooks30095
+Node: Sent Message Hooks35322
+Node: DCC CHAT Hooks37206
+Node: Miscellaneous Hooks38246
+Node: Sending Messages38695
+Node: High Level Message Functions39227
+Node: Low Level Message Functions40090
+Node: Misc Scripting Stuff41143
+Node: Scheme Commands41641
+Node: Query Functions46297
+Node: Concept Index48523
+Node: Function Index48742
+Node: Variable Index59197
 
 End Tag Table

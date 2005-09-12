@@ -1,3 +1,17 @@
+2005-09-12  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo (High Level Message Functions): Removed
+	duplicate bot:say entry
+	(Channel Control): Converted section to new format, and documented
+	more commands
+
+2005-08-07  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* bobot++.texinfo (Bot Control Commands): Convert to @deffn and
+	documented commands
+	(Built-In Commands): Clarified when the channel argument must be
+	provided
+
 2005-07-21  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* bobot++.texinfo: Removed all multitables and replaced them with

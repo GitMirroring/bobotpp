@@ -293,6 +293,10 @@ Interp::Startup()
   bot_module = scm_c_define_module ("the-bot-module", 
 				    interp_init_helper, 0);
 
+}
+
+void Interp::Startup2 ()
+{
   scm_c_call_with_current_module (bot_module,
 				  interp_post_startup_helper,
 				  bot_module);

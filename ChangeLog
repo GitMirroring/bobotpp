@@ -1,7 +1,15 @@
 2006-02-03  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* source/Interp.C (Startup): Removed loading of bobot-utils.scm
+	(Startup2): Load bobot-utils.scm here
+
+	* source/Interp.H: Added Startup2 method
+
+	* source/Bot.C (Bot): Call Interp::Startup2
+
 	* source/Main.C (main): Moved Interp::Startup call to after the
 	Bot is created 
+	(main): Moved Interp::Startup back
 
 2005-09-12  Clinton Ebadi  <clinton@unknownlamer.org>
 

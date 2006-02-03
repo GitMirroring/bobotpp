@@ -250,7 +250,6 @@ namespace
 	    }
       }
 
-    b = new Bot(configFile, debug);
 #ifdef USESCRIPTS
     Interp::Startup();
     if (debug || script_debug)
@@ -261,6 +260,7 @@ namespace
 	SCM_RESET_DEBUG_MODE;
       }
 #endif
+    b = new Bot(configFile, debug);
     b->run();
     delete b;
 

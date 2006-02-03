@@ -1,4 +1,4 @@
-This is bobot++.info, produced by makeinfo version 4.7 from
+This is bobot++.info, produced by makeinfo version 4.8 from
 bobot++.texinfo.
 
    This file documents Bobot++ by Clinton Ebadi and Etienne Bernard
@@ -687,8 +687,8 @@ File: bobot++.info,  Node: Channel Control,  Next: Spylist Commands,  Prev: Mess
      host mask, but a normal user may ban individual nicks.
 
  -- Command: deban channel mask
-     Debans MASK from CHANNEL. You need to be a trusted user to deban
-     with a MASK.
+     Debans MASK from CHANNEL. You must be a trusted user to deban with
+     a MASK.
 
  -- Command: deop channel mask
      Deops MASK on CHANNEL.
@@ -702,7 +702,7 @@ File: bobot++.info,  Node: Channel Control,  Next: Spylist Commands,  Prev: Mess
  -- Command: kick channel mask reason
  -- Command: kickban channel mask reason
      Kicks MASK out of CHANNEL, because of REASON. `kickban' also bans
-     MASK.You need to be a trusted user to use a mask.
+     MASK.You must be a trusted user to use a mask.
 
  -- Command: lock channel
      Locks topic on CHANNEL
@@ -721,11 +721,12 @@ File: bobot++.info,  Node: Channel Control,  Next: Spylist Commands,  Prev: Mess
      Bans MASK from CHANNEL for TIME seconds. `tkban' also kicks the
      user. You must be a trusted user to use a mask.
 
-   * `topic'  Yes   If no TOPICis given, prints CHANNEL's topic.
-     Otherwise, the bot will change CHANNEL's topic to TOPIC.
+ -- Command: topic channel [topic]
+     Sets the topic in CHANNEL to TOPIC. If TOPIC is not supplied the
+     current topic is sent as a notice to the user calling the command.
 
-   * `unlock'  Yes   Makes the bot unlock topic on CHANNEL
-
+ -- Command: unlock channel
+     Unlocks the topic on CHANNEL
 
 
 File: bobot++.info,  Node: Spylist Commands,  Next: User List Commands,  Prev: Channel Control,  Up: Built-In Commands
@@ -1379,8 +1380,8 @@ execute bot commands from scheme scripts.
 
 
  -- Function: bot:ban channel mask-or-nick
-     Bans MASK or NICK from CHANNEL. You need to be a trusted user to
-     ban with a MASK.
+     Bans MASK or NICK from CHANNEL. You must be a trusted user to ban
+     with a MASK.
 
  -- Function: bot:change-command-level nick-or-mask channel-mask
           new-level
@@ -1393,7 +1394,7 @@ execute bot commands from scheme scripts.
      Makes the bot leave and join CHANNEL.
 
  -- Function: bot:deban channel mask-or-nick
-     Debans MASK or NICK from CHANNEL. You need to be a trusted user to
+     Debans MASK or NICK from CHANNEL. You must be a trusted user to
      deban with a MASK.
 
  -- Function: bot:delserver server-number
@@ -1424,12 +1425,12 @@ execute bot commands from scheme scripts.
      Sets the MODES that the bot will keep for CHANNEL.  See also STATS.
 
  -- Function: bot:kick channel mask-or-nick [reason]
-     Kicks MASK or NICK out of CHANNEL, because of REASON.  You need to
-     be a trusted user to use a MASK.
+     Kicks MASK or NICK out of CHANNEL, because of REASON.  You must be
+     a trusted user to use a MASK.
 
  -- Function: bot:kickban channel mask-or-nick [reason]
      Bans then kicks MASK or NICK out of CHANNEL, because of REASON.
-     You need to be a trusted user to use a MASK.
+     You must be a trusted user to use a MASK.
 
  -- Function: bot:lock channel
      Locks topic on CHANNEL.
@@ -1725,6 +1726,8 @@ Function Index
                                                               (line  26)
 * tban:                                  Channel Control.     (line  41)
 * tkban:                                 Channel Control.     (line  42)
+* topic:                                 Channel Control.     (line  46)
+* unlock:                                Channel Control.     (line  50)
 
 
 File: bobot++.info,  Node: Variable Index,  Prev: Function Index,  Up: Top
@@ -1768,31 +1771,31 @@ Node: Built-In Commands17725
 Node: Bot Control Commands18601
 Node: Message Commands19456
 Node: Channel Control20141
-Node: Spylist Commands21649
-Node: User List Commands21963
-Node: Server List Commands22331
-Node: Shit List Commands23046
-Node: Channel Info23341
-Node: Scripting Commands23709
-Node: Authentication Commands24074
-Node: Miscellaneous Commands24526
-Node: Scripting25087
-Node: Adding New Commands26176
-Node: Hooks27487
-Node: Creating a Hook28325
-Node: Hook Types29531
-Node: Received Message Hooks30095
-Node: Sent Message Hooks35322
-Node: DCC CHAT Hooks37206
-Node: Miscellaneous Hooks38246
-Node: Sending Messages38695
-Node: High Level Message Functions39227
-Node: Low Level Message Functions40090
-Node: Misc Scripting Stuff41143
-Node: Scheme Commands41641
-Node: Query Functions46297
-Node: Concept Index48523
-Node: Function Index48742
-Node: Variable Index59197
+Node: Spylist Commands21695
+Node: User List Commands22009
+Node: Server List Commands22377
+Node: Shit List Commands23092
+Node: Channel Info23387
+Node: Scripting Commands23755
+Node: Authentication Commands24120
+Node: Miscellaneous Commands24572
+Node: Scripting25133
+Node: Adding New Commands26222
+Node: Hooks27533
+Node: Creating a Hook28371
+Node: Hook Types29577
+Node: Received Message Hooks30141
+Node: Sent Message Hooks35368
+Node: DCC CHAT Hooks37252
+Node: Miscellaneous Hooks38292
+Node: Sending Messages38741
+Node: High Level Message Functions39273
+Node: Low Level Message Functions40136
+Node: Misc Scripting Stuff41189
+Node: Scheme Commands41687
+Node: Query Functions46331
+Node: Concept Index48557
+Node: Function Index48776
+Node: Variable Index59377
 
 End Tag Table

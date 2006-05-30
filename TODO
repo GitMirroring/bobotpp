@@ -12,7 +12,7 @@ Done (2.2):
 * Add DCC_CHAT_END hook for Scheme
 * Implement ctcp-quote
 
-2.2:
+2.2.1:
 * Finish Texinfo manual
 * Implement ctcp-dequote
 * Finish adding commands to Scheme for sending messages

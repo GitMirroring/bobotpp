@@ -6,11 +6,24 @@ IMPORTANT NOTES:
   version 1.98, you must have Guile 1.5.6+ or 1.6.x in order to
   compile scripting support.
 
+  As of version 2.2.0 no new updates are promised. I am splitting out
+  the Parser and a few other well written bits and using them from
+  Scheme to implement most of the Bobot++ functionality in pure
+  Scheme. The time spent maintaining this not terribly good C++ (a
+  good bit of which is my fault due to my inexperience when I began
+  maintaing Bobot++) is a waste to me now. I would rather be hacking
+  on a Lisp program instead.
+
+  I will still accept patches, and may fix bugs if I have time (and
+  people report them). I may finish the manual since the scripting
+  section is all that remains, and that will apply to the new bot as
+  well.
+
 =====================================================================
 ====== The News =====================================================
 =====================================================================
 
-Version 2.1.9:
+Version 2.2.0 (2006-05-24):
 - Scripting
   + Hooks  
     * hooks/disconnect now takes an additonal argument that specifies

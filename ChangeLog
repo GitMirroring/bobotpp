@@ -1,3 +1,9 @@
+2006-06-28  Clinton Ebadi  <clinton@unknownlamer.org>
+
+	* source/Bot.C (set_log_dir): Create directory if it doesn't exist
+	(readConfig): Catch case of a line consisting of spaces and don't
+	print and error message
+
 2006-02-03  Clinton Ebadi  <clinton@unknownlamer.org>
 
 	* source/Interp.C (Startup): Removed loading of bobot-utils.scm

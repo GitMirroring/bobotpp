@@ -23,6 +23,11 @@ IMPORTANT NOTES:
 ====== The News =====================================================
 =====================================================================
 
+Version 2.2.1 (2006-06-28):
+- If the log directory does not exist the bot creates it
+- If there are lines with only whitespace on them in the config file
+  and error message is no longer printed to the log
+
 Version 2.2.0 (2006-05-24):
 - Scripting
   + Hooks  

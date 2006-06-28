@@ -23,8 +23,10 @@
 #include <cstring>
 #include <cstdlib>
 #include <cstdio>
+#include <dirent.h>
 #include <sys/time.h>
 #include <sys/types.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 #include "Bot.H"
@@ -305,6 +307,10 @@ Bot::readConfig()
                                          st2.next_token()));
       }
     }
+    else if (command == "")
+      {
+	// do nothing
+      }
     else {
       logLine(String("Syntax error in file ") + configFileName +
               ", line " + String((long)line));
@@ -733,4 +739,15 @@ void
 Bot::set_log_dir (String dir)
 {
   logs_dir = dir;
+
+  DIR *temp = opendir (logs_dir);
+
+  if (!temp)
+    {
+      mkdir (logs_dir, S_IRWXU);
+    }
+  else
+    {
+      closedir (temp);
+    }
 }

@@ -36,8 +36,9 @@ extern "C"
 BotInterp::BotInterp(Bot *b, String fn)
   : bot(b), counter(0)
 {
-  logPort = scm_open_file(Utils::str2scm (fn),
-                          Utils::str2scm ("a"));
+  logPort = scm_open_file (Utils::str2scm (fn),
+                           Utils::str2scm ("a"));
+
   scm_gc_protect_object(logPort);
 }
 

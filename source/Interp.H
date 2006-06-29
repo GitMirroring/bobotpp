@@ -49,7 +49,7 @@ private:
 #endif
 public:
   static void Startup();
-  static void Startup2 ();
+  static void Startup2 (Bot *b);
   static void Shutdown();
   static void Execute(Bot *, String);
   static void LoadScript(Bot *, String);

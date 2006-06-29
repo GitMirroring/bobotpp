@@ -79,19 +79,20 @@
 ;;; match-not-channel adds a prefix regex to your regex so it doesn't
 ;;; match the sender or channel in a PUBLIC message
 (define-public (bot:match-not-channel regex)
-  (string-append "^[[:graph:]]* [&#+!][^ ,\a]+ [[:graph:][:space:]]*"
+  (string-append "^[[:graph:]]*[&#+!][^ ,\a]+ [[:graph:][:space:]]*"
 		 regex))
 
 ;;; match-to-me matches text that was addressed to the bot with a
 ;;; ':',',', or nothing after the bot name
+
+;(define-public (bot:match-to-me r) r)
 (define-public (bot:match-to-me regex)
   (string-append (bot:match-not-channel (bot:getnickname))
 		 "[[:space:][:graph:]]*" regex))
 
-(define-public bot:sent-to-me?
+(define-public (bot:sent-to-me? message)
   (let ((to-me (make-regexp (bot:match-to-me ""))))
-    (lambda (message)
-      (if (regexp-exec to-me message) #t #f))))
+    (if (regexp-exec to-me message) #t #f)))
 
 ;;;; string-utils
 (define-public str-app string-append) ; shorter

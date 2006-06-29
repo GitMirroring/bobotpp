@@ -295,8 +295,10 @@ Interp::Startup()
 
 }
 
-void Interp::Startup2 ()
+void Interp::Startup2 (Bot *b)
 {
+  bot = b;
+
   scm_c_call_with_current_module (bot_module,
 				  interp_post_startup_helper,
 				  bot_module);

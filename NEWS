@@ -23,6 +23,10 @@ IMPORTANT NOTES:
 ====== The News =====================================================
 =====================================================================
 
+Version 2.2.2 (2006-06-28):
+- No longer segfaults when loading bobot-utils.scm
+- bot:match-to-me produces a valid regexp again
+
 Version 2.2.1 (2006-06-28):
 - If the log directory does not exist the bot creates it
 - If there are lines with only whitespace on them in the config file

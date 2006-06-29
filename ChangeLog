@@ -1,6 +1,15 @@
 2006-06-28  Clinton Ebadi  <clinton@unknownlamer.org>
 
+	* scripts/uname: redelim -> rdelim
+
 	* Release: 2.2.2
+
+	* AUTHORS: Added Stelz to the Help by section
+
+	* source/Bot.C (readConfig): If a logfile starting in / is found
+	the logdir should be set to all but the last part of the filename,
+	and the logfile set to the last part to avoid breaking script
+	logging
 
 	* scripts/bobot-utils.scm (bot:match-not-channel): Removed space
 	in regex so it works on freenode again

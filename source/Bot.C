@@ -276,8 +276,20 @@ Bot::readConfig()
 	  {
 	    if (parameters[(unsigned int)0] == '/')
 	      {
-		set_log_dir ("/");
-		set_log_file (parameters.subString (1));
+		StringTokenizer log_st (parameters);
+		std::string log_dir = "/";
+
+		for (unsigned int m = log_st.count_tokens ('/');
+		     --m;
+		     m > 0)
+		  {
+		    log_dir += log_st.next_token ('/') + "/";
+		  }
+
+		std::cerr << "==" << log_dir << std::endl;
+
+		set_log_dir (log_dir);
+		set_log_file (log_st.rest ());
 	      }
 	    else
 	      set_log_file (parameters);

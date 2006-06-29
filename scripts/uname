@@ -1,6 +1,6 @@
 ;;; -*- scheme -*-
 (use-modules (ice-9 popen)
-	     (ice-9 redelim))
+	     (ice-9 rdelim))
 
 (define (uname c)
   (let* ((p (open-input-pipe "/bin/uname -a"))

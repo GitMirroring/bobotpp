@@ -5,8 +5,11 @@ eb on IRCNet
 
 Current Maintainer (1.98 and above):
 Clinton Ebadi <clinton@unknownlamer.org>
-unknown_lamer on OpenProjects and OFTC
+unknown_lamer on Freenode and OFTC
 
 Patches by:
 Jos Hulzink
 Dale Smith (Documentation, Detailed Error Reporting)
+
+Help by:
+Stelz (for finding all of the corner cases I never run into)

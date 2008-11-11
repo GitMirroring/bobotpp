@@ -1,6 +1,6 @@
 // BotInterp.C  -*- C++ -*-
 // Copyright (c) 1998 Etienne BERNARD
-// Copyright (C) 2002,2005 Clinton Ebadi
+// Copyright (C) 2002,2005,2008 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -74,9 +74,10 @@ BotInterp::AddHook(int hooktype, SCM regex, SCM function, int pri, bool fall,
   if (scm_string_p(regex) == SCM_BOOL_F)
     return false;
   String rx = Utils::to_upper (Utils::scm2str (regex));
-  SCM r = scm_make_regexp(regex,
-                          scm_listify (gh_lookup("regexp/icase"),
-                                  SCM_UNDEFINED));
+  // fixme: really ought to use scm_c_module_lookup with bot module
+  SCM r = scm_make_regexp (regex,
+			   scm_list_n (scm_variable_ref (scm_c_lookup ("regexp/icase")),
+				       SCM_UNDEFINED));
   scm_gc_protect_object(r);
   scm_gc_protect_object(function);
   // First, we check if an hook doesn't exist yet
@@ -136,13 +137,13 @@ BotInterp::AddTimer(int delay, SCM function)
   scm_gc_protect_object(function);
   Timer *t = new Timer(c, when, function);
   timersList.push_back(t);
-  return scm_long2num (c);
+  return scm_from_int (c);
 }
 
 bool
 BotInterp::DelTimer(SCM timer)
 {
-  int count = scm_num2long(timer, SCM_ARG1, "BotInterp::DelTimer");
+  int count = scm_to_int (timer);
   std::list<Timer *>::iterator it = timersList.begin();
   std::list<Timer *>::iterator it2 = timersList.end();
 
@@ -165,7 +166,7 @@ BotInterp::RunTimers(int now)
   std::list<Timer *>::iterator it3;
 
   struct wrapper_data wd;
-  wd.args = scm_listify (SCM_UNDEFINED);
+  wd.args = scm_list_n (SCM_UNDEFINED);
 
   while (it != it2) {
     if ((*it)->when <= now) {

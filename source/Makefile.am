@@ -77,7 +77,8 @@ bobotpp_SOURCES = BanEntry.C \
 
 ## what is up with telnet stuff?
 
-bobotpp_LDADD = @GUILE_LDFLAGS@
+##bobotpp_LDFLAGS = @GUILE_LDFLAGS@
+##bototpp_CXXFLAGS = @GUILE_CFLAGS@
 
 #bobot-scheme.scm: bobot-scheme.scm.in
 #	sed -e 's|\!pkgdatadir\!|@datadir@\/bobotpp|g' bobot-scheme.scm.in > bobot-scheme.scm

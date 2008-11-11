@@ -26,12 +26,13 @@
 #include <string>
 #include <cctype>
 #include <cstdlib>
+#include <cstring>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <netdb.h>
-#include <cstdlib>
+
 #ifndef _X_OPEN_SOURCE
 #define _X_OPEN_SOURCE
 #endif
@@ -41,6 +42,7 @@
 #ifndef __USE_XOPEN
 #define __USE_XOPEN
 #endif
+
 #include <unistd.h>
 
 #include "Commands.H"
@@ -995,7 +997,7 @@ UserCommands::NsLookup(ServerConnection *cnx, Person *from,
   } else {
     host = gethostbyname((const char *)target);
     if (host) {
-      memcpy((char *)&iaddr, (char *)host->h_addr,
+      std::memcpy((char *)&iaddr, (char *)host->h_addr,
             host->h_length);
       from->sendNotice(target + " \002has\002 " +
                         inet_ntoa(iaddr) + " \002for IP address.\002");

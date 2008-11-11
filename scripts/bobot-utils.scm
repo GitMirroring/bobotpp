@@ -35,17 +35,19 @@
     (cond ((not (null? load-path))
 	   (if (not
 		(let ext-loop ((extensions %bot:load-extensions))
-		  (if (not (null? extensions))
-		      (if (catch 'system-error
-				 (lambda ()
-				   (load
-				    (string-append (car load-path)
-						   file
-						   (car extensions))))
-				 (lambda args
-				   #f ))
-			  #t
-			  (ext-loop (cdr extensions))))))
+		  (cond ((not (null? extensions))
+			 (if (catch 'system-error
+				    (lambda ()
+				      (load
+				       (string-append (car load-path)
+						      file
+						      (car extensions)))
+				      #t)
+				    (lambda args
+				      #f ))
+			     #t
+			     (ext-loop (cdr extensions))))
+			(else #f))))
 	       (path-loop (cdr load-path))))
 	  (else
 	   (begin (bot:log "ERROR: File " file " Not Found!\n") #f)))))

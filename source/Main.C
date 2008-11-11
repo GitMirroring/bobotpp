@@ -254,10 +254,9 @@ namespace
     Interp::Startup();
     if (debug || script_debug)
       {
-	SCM_DEVAL_P = 1;
-	SCM_RECORD_POSITIONS_P = 1;
-	SCM_BACKTRACE_P = 1;
-	SCM_RESET_DEBUG_MODE;
+	scm_c_eval_string("(debug-enable 'debug)" 
+                          "(debug-enable 'backtrace)"
+                          "(read-enable 'positions)");
       }
 #endif
     b = new Bot(configFile, debug);

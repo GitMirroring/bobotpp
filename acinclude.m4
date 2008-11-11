@@ -108,4 +108,4 @@ EOF
   fi
 ])
 
-m4_include([guile.m4])
+include([guile.m4])

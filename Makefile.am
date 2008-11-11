@@ -1,4 +1,4 @@
 SUBDIRS = source scripts
 
-EXTRA_DIST = examples scripts doc SCRIPTING
+EXTRA_DIST = examples scripts doc
 info_TEXINFOS = bobot++.texinfo

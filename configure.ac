@@ -24,17 +24,20 @@ AC_ARG_ENABLE(scripting,
   else 
     GUILE_PROGS
     GUILE_FLAGS
+    GUILE_SITE_DIR
     AC_DEFINE(USESCRIPTS,1,[Do we have Guile script support?])
     AC_DEFINE(MULTITHREAD,1,[Is the bot Multithreaded?])
   fi
 ],
 [
+  enable_scripting=yes
   GUILE_PROGS
   GUILE_FLAGS
   GUILE_SITE_DIR
   AC_DEFINE(USESCRIPTS,1)
   AC_DEFINE(MULTITHREAD,1)
 ])
+AM_CONDITIONAL([SCRIPTING], [test x$enable_scripting = xyes])
 
 AC_SUBST(CXXFLAGS, "$GUILE_CFLAGS $CXXFLAGS")
 AC_SUBST(LDFLAGS, "$GUILE_LDFLAGS $LDFLAGS")

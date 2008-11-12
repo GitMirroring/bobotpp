@@ -21,7 +21,7 @@
 #include "config.h"
 #endif
 
-//#include <limits>
+#include <limits>
 #include "ServerQueue.H"
 #include "Utils.H"
 
@@ -35,7 +35,7 @@ ServerQueue::ServerQueue(Socket * s, bool d)
 
 ServerQueue::~ServerQueue()
 {
-  penalty = INT_MIN;
+  penalty = std::numeric_limits<int>::min ();
   flush();
 }
 

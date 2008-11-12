@@ -20,6 +20,10 @@
 
 #include <map>
 #include <list>
+
+#include <sys/types.h>
+#include <unistd.h>
+
 #include "DCCPerson.H"
 #include "DCCConnection.H"
 #include "UserCommands.H"

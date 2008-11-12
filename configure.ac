@@ -39,20 +39,6 @@ AC_ARG_ENABLE(scripting,
 AC_SUBST(CXXFLAGS, "$GUILE_CFLAGS $CXXFLAGS")
 AC_SUBST(LDFLAGS, "$GUILE_LDFLAGS $LDFLAGS")
 
-dnl Removed this from the source tree
-dnl AC_ARG_ENABLE(telnetserver,
-dnl [  --enable-telnetserver   Use the Telnet server],
-dnl [
-dnl   if test $enableval = "yes"; then
-dnl     TSERVER_DEFINES="-DTSERVER"
-dnl     TSERVER_SOURCES=""
-dnl     TSERVER_INCLUDES=""
-dnl   fi
-dnl   AC_SUBST(TSERVER_DEFINES)
-dnl   AC_SUBST(TSERVER_SOURCES)
-dnl   AC_SUBST(TSERVER_INCLUDES)
-dnl ])
-
 dnl Checks for programs.
 AC_PROG_CXX
 
@@ -65,16 +51,6 @@ dnl Checks for libraries.
 AC_CHECK_LIB(crypt, crypt, [LDFLAGS="-lcrypt $LDFLAGS]")
 AC_CHECK_LIB(socket, socket, [LDFLAGS="-lsocket $LDFLAGS]")
 AC_CHECK_LIB(nsl, connect, [LDFLAGS="-lnsl $LDFLAGS]")
-
-dnl CC++ is special (no function to check_lib on
-dnl AC_CHECK_PROG(CCGNU_FOUND, [ccgnu2-config],
-dnl			     [yes], [no])
-dnl if test x$CCGNU_FOUND = "xyes";
-dnl then 
-dnl   LDFLAGS="$(ccgnu2-config --libs) $LDFLAGS"
-dnl else
-dnl   AC_MSG_ERROR([Please install CommonC++2 1.0 or greater])
-dnl fi
 
 dnl Checks for header files.
 AC_HEADER_STDC

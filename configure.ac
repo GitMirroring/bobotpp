@@ -99,4 +99,4 @@ else
 fi
 
 dnl Generates the makefiles
-AC_OUTPUT(source/Makefile scripts/Makefile Makefile)
+AC_OUTPUT(documentation/Makefile source/Makefile scripts/Makefile Makefile)

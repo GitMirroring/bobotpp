@@ -107,5 +107,3 @@ EOF
     AC_DEFINE(HAVE_STL_CLEAR,1, [STL Objects have a clear method])
   fi
 ])
-
-include([guile.m4])

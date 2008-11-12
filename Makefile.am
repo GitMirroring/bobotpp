@@ -1,4 +1,5 @@
-SUBDIRS = source scripts
+SUBDIRS = documentation source scripts
 
-EXTRA_DIST = examples scripts doc
-info_TEXINFOS = bobot++.texinfo
+EXTRA_DIST = examples m4 scripts
+
+ACLOCAL_AMFLAGS = -I m4

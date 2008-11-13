@@ -38,10 +38,11 @@ class BotMutex
 {
 #ifdef MULTITHREAD
   pthread_mutex_t mutex;
+  pthread_mutexattr_t attrs;
 #endif
 
 public:
-  BotMutex ();
+  BotMutex (bool recursive = false);
   ~BotMutex ();
 
   void lock ();

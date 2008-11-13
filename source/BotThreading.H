@@ -23,7 +23,12 @@
 // structures without forcing pthreads or locking overhead on the
 // usual single threaded standalone bot
 
+#ifndef BOT_THREADING_H
+#define BOT_THREADING_H
+
+#ifdef HAVE_CONFIG_H
 #include "config.h"
+#endif
 
 #ifdef MULTITHREAD
 #include <pthread.h>
@@ -54,4 +59,4 @@ public:
   ~BotLock ();
 };
 
-
+#endif

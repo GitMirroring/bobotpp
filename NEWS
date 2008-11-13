@@ -23,6 +23,8 @@ IMPORTANT NOTES:
 ====== The News =====================================================
 =====================================================================
 
+Version 2.3.0:
+
 Version 2.2.3 (2008-11-12):
 - Building with Guile in a non-standard location now works
 - Building without Guile now works again

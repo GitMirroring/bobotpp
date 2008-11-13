@@ -22,6 +22,7 @@
 
 #include <list>
 
+#include "BotThreading.H"
 #include "String.H"
 #include "Queue.H"
 #include "ServerQueueItem.H"
@@ -56,6 +57,7 @@ class ServerQueue : public Queue {
 
   std::list<ServerQueueItem *> serverQueue;
   int penalty;
+  BotMutex queue_mutex;
 
 public:
   ServerQueue(Socket *, bool);

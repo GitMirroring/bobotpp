@@ -35,6 +35,8 @@ public:
   virtual bool merge(ServerQueueItem *) { return false; }
   virtual String getLine() = 0;
 
+  bool operator< (const ServerQueueItem & item);
+
   friend class ServerQueue;
 
 private:

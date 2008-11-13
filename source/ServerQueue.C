@@ -46,7 +46,7 @@ ServerQueue::addItem(ServerQueueItem *sqi)
 
   for (it = serverQueue.begin(); it != serverQueue.end(); ++it)
     {
-      if ((*it)->priority > sqi->priority)
+      if (**it < *sqi)
 	{
 	  break;
 	}

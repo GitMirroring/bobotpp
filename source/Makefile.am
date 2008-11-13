@@ -4,6 +4,7 @@ bobotpp_SOURCES = BanEntry.C \
 	Bot.C \
 	BotConfig.C \
 	BotInterp.C \
+	BotThreading.C \
 	Channel.C \
 	ChannelList.C \
 	Commands.C \
@@ -40,6 +41,7 @@ bobotpp_SOURCES = BanEntry.C \
 	Bot.H \
 	BotConfig.H \
 	BotInterp.H \
+	BotThreading.H \
 	Channel.H \
 	ChannelList.H \
 	Commands.H \

@@ -2,7 +2,7 @@ THIS IS BOBOT++ VERSION 2.2 (this file is also -*- text -*-)
 
 === REQUIREMENTS (Compile) === 
 
-Guile Scheme (http://www.gnu.org/software/guile/) Version 1.6 is used
+Guile Scheme (http://www.gnu.org/software/guile/) Version 1.8+ is used
 for scripting. It is optional and may be disabled by passing
 `--disable-scripting' to configure.
 

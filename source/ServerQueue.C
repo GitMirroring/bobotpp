@@ -22,6 +22,9 @@
 #endif
 
 #include <limits>
+
+#include "Interp.H"
+#include "BotInterp.H"
 #include "ServerQueue.H"
 #include "Utils.H"
 

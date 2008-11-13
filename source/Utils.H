@@ -27,7 +27,7 @@
 #include <ctime>
 #include <string>
 
-#include "Bot.H"
+class Bot;
 
 #ifdef USESCRIPTS
 #include <libguile.h>

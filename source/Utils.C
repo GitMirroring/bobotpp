@@ -25,6 +25,7 @@
 #include <string>
 #include <sstream>
 
+#include "Bot.H"
 #include "Utils.H"
 #include "StringTokenizer.H"
 

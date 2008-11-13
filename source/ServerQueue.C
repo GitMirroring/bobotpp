@@ -25,6 +25,8 @@
 #include "ServerQueue.H"
 #include "Utils.H"
 
+int ServerQueue::max_penalty = 20;
+
 ServerQueue::ServerQueue(Socket * s, bool d)
   : Queue(s,d), penalty(0)
 {
@@ -90,10 +92,10 @@ ServerQueue::flush()
       penalty--;
     }
 
-  while (!serverQueue.empty() && (penalty < 5)) 
+  while (!serverQueue.empty() && (penalty < max_penalty)) 
     {
       ServerQueueItem * sqi = serverQueue.front ();
-      penalty += sqi->penalty + sqi->getLine().length()/100 + 1;
+      penalty += sqi->penalty + sqi->getLine().length()/100;
 
       bool res = sendLine(sqi->getLine());
 

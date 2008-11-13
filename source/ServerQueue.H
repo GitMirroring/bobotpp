@@ -59,6 +59,8 @@ class ServerQueue : public Queue {
   int penalty;
   BotMutex queue_mutex;
 
+  static int max_penalty;
+
 public:
   ServerQueue(Socket *, bool);
   ~ServerQueue();

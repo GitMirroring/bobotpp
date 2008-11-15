@@ -25,6 +25,8 @@
 #endif
 
 #include <ctime>
+#include <algorithm>
+#include <list>
 #include <string>
 
 class Bot;
@@ -80,6 +82,18 @@ namespace Utils {
     typedef T* second_argument_type;
     typedef bool result_type;
   };
+
+  template<typename T, typename C> 
+  void push_sorted (std::list<T> & storage, T item, C compare)
+  {
+    typename std::list<T>::iterator it = 
+      std::find_if (storage.begin (), storage.end (), 
+		    std::bind1st (compare, item));
+    if (it != storage.end ())
+      storage.insert (it, item);
+    else
+      storage.push_back (item);
+  }
 }
 
 #endif

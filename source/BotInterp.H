@@ -53,34 +53,7 @@ struct Hook {
     : type(t), priority (p), fallthru (ft), regex_str(rs), 
       name (n), regex(r), function(f)  { }
 
-  bool operator< (const Hook &h) const
-  {
-    if (priority < h.priority)
-      {
-	return true;
-      }
-    else if (priority > h.priority)
-      {
-	return false;
-      }
-    else if (fallthru && h.fallthru)
-      {
-	return false;
-      }
-    else if (fallthru && !h.fallthru)
-      {
-	return false;
-      }
-    else if (!fallthru && h.fallthru)
-      {
-	return true;
-      }
-    else
-      {
-	// NOTE: This should never be reached
-	return false;
-      }
-  }
+  bool operator< (const Hook & h) const;
 
   enum {
     ACTION, NICKNAME, SIGNOFF, CTCP, CTCP_REPLY,

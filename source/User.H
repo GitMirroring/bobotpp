@@ -19,13 +19,13 @@
 #define USER_H
 
 #include "UserList.H"
-#include "UserListItem.H"
 
 class Bot;
-class Parser;
 class Channel;
 class Commands;
+class Parser;
 class UserCommands;
+class UserListItem;
 
 class User {
 

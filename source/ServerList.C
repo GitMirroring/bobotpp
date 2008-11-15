@@ -18,6 +18,8 @@
 
 #include "ServerList.H"
 
+#include "Server.H"
+
 ServerList::ServerList()
   : it(v.end()), current(0), currentNumber(0)
 { }

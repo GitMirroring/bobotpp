@@ -20,14 +20,19 @@
 #include "config.h"
 #endif
 
-#include <cctype>
-#include <cstdlib>
+#include "Utils.H"
+
 #include <string>
 #include <sstream>
 
+#include <cctype>
+#include <cstdlib>
+
 #include "Bot.H"
-#include "Utils.H"
+#include "ChannelList.H"
 #include "StringTokenizer.H"
+#include "User.H"
+#include "UserList.H"
 
 std::string
 Utils::get_nick (std::string nuh)

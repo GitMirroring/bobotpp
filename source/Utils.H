@@ -24,10 +24,11 @@
 #include "config.h"
 #endif
 
-#include <ctime>
 #include <algorithm>
 #include <list>
 #include <string>
+
+#include <ctime>
 
 class Bot;
 

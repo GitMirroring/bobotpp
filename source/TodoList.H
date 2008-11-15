@@ -19,9 +19,10 @@
 #ifndef TODOLIST_H
 #define TODOLIST_H
 
-#include <set>
-#include <ctime>
 #include <functional>
+#include <set>
+
+#include <ctime>
 
 #include "String.H"
 

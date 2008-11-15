@@ -17,11 +17,28 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
 // 02110-1301, USA.
 
+#include "Commands.H"
+
+#include "BanEntry.H"
+#include "Bot.H"
+#include "ChannelList.H"
 #include "Macros.H"
 #include "Message.H"
-#include "Commands.H"
-#include "Utils.H"
+#include "Server.H"
+#include "ServerConnection.H"
+#include "ServerList.H"
+#include "ServerQueueItem.H"
+#include "ShitEntry.H"
+#include "ShitList.H"
 #include "StringTokenizer.H"
+#include "TodoList.H"
+#include "User.H"
+#include "UserList.H"
+#include "Utils.H"
+
+#ifdef USESCRIPTS
+#include "BotInterp.H"
+#endif
 
 
 #define CHECK_CONNECTION if (!bot->serverConnection) return NotConnected

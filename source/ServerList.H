@@ -25,12 +25,12 @@
 
 #include <vector>
 
-#include "Server.H"
+class Server;
+class UserCommands;
 
 #ifdef USESCRIPTS
 class ScriptCommands;
 #endif
-class UserCommands;
 
 class ServerList {
   std::vector<Server *> v;

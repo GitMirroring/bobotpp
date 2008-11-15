@@ -17,9 +17,11 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
 // 02110-1301, USA.
 
-#include "Bot.H"
-#include "Utils.H"
 #include "Person.H"
+
+#include "Bot.H"
+#include "ServerConnection.H"
+#include "Utils.H"
 
 Person::Person(Bot *b, String a)
   : bot(b), address(a)

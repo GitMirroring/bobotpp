@@ -26,13 +26,15 @@
 
 #ifdef USESCRIPTS
 
+#include <libguile.h>
+
 #ifdef MULTITHREAD
 #include <pthread.h>
 #endif
 
-#include "Bot.H"
-#include "ScriptCommands.H"
-#include <libguile.h>
+#include "String.H"
+
+class Bot;
 
 struct wrapper_data {
   SCM func;

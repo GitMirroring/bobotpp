@@ -21,12 +21,21 @@
 #include "config.h"
 #endif
 
+#include "Channel.H"
+
 #include <cstdlib>
 
+#include "BanEntry.H"
+#include "Bot.H"
 #include "Macros.H"
-#include "Utils.H"
-#include "Channel.H"
+#include "Person.H"
+#include "ServerConnection.H"
+#include "ShitEntry.H"
+#include "ShitList.H"
 #include "StringTokenizer.H"
+#include "User.H"
+#include "Utils.H"
+
 #ifdef USESCRIPTS
 #include "Interp.H"
 #endif

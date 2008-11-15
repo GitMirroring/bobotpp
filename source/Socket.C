@@ -18,7 +18,7 @@
 // 02110-1301, USA.
 
 #include "Socket.H"
-#include "Bot.H"
+
 #include <string>
 
 #include <sys/types.h>
@@ -30,6 +30,8 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <errno.h>
+
+#include "Bot.H"
 
 Socket::Socket()
   : remotePort(0), remoteAddress(0),

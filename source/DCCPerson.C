@@ -18,6 +18,8 @@
 
 #include "DCCPerson.H"
 
+#include "DCCConnection.H"
+
 DCCPerson::DCCPerson(DCCConnection *cnx)
   : Person(cnx->get_bot(), cnx->get_nuh()), dcc(cnx)
 { }

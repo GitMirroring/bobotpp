@@ -21,12 +21,18 @@
 #include "config.h"
 #endif
 
+#include "ServerQueue.H"
+
 #include <limits>
 
-#include "Interp.H"
-#include "BotInterp.H"
-#include "ServerQueue.H"
+#include "Bot.H"
+#include "ServerQueueItem.H"
 #include "Utils.H"
+
+#ifdef USESCRIPTS
+#include "BotInterp.H"
+#include "Interp.H"
+#endif
 
 int ServerQueue::max_penalty = 20;
 

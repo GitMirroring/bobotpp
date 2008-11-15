@@ -22,12 +22,8 @@
 
 #include <ctime>
 
-#include "Connection.H"
 #include "Bot.H"
-#include "DCCPerson.H"
-
-class DCCPerson;
-class UserCommands;
+#include "Connection.H"
 
 class DCCConnection : public Connection {
 protected:

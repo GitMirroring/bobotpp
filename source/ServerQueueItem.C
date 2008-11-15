@@ -17,9 +17,10 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
 // 02110-1301, USA.
 
-#include "StringTokenizer.H"
-#include "ServerQueue.H"
 #include "ServerQueueItem.H"
+
+#include "ServerQueue.H"
+#include "StringTokenizer.H"
 
 ServerQueueItem::ServerQueueItem(int pr, int pen, int t)
   : priority(pr), penalty(pen), type(t)

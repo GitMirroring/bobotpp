@@ -17,13 +17,15 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 #include "String.H"
-#include "Utils.H"
+
+#include <sstream>
+#include <iostream>
 
 #include <cstdlib>
 #include <cstring>
 #include <cctype>
-#include <sstream>
-#include <iostream>
+
+#include "Utils.H"
 
 String::String()
 {

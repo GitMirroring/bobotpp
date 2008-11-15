@@ -21,11 +21,12 @@
 #define SHITLIST_H
 
 #include <list>
+
 #include <ctime>
 
 #include "String.H"
-#include "ShitEntry.H"
 
+class ShitEntry;
 class UserCommands;
 
 class ShitList {

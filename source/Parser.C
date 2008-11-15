@@ -21,17 +21,37 @@
 #include "config.h"
 #endif
 
+#include "Parser.H"
+
 #include <cstdlib>
+
 #include <sys/types.h>
 #include <netinet/in.h>
 
-#include "StringTokenizer.H"
-#include "Parser.H"
-#include "UserCommands.H"
+#ifdef USESCRIPTS
+#include <libguile.h>
+#include "BotInterp.H"
+#include "Interp.H"
+#endif
+
+#include "Bot.H"
+#include "Channel.H"
+#include "ChannelList.H"
 #include "Commands.H"
 #include "Macros.H"
-#include "Utils.H"
+#include "Message.H"
+#include "Person.H"
+#include "Server.H"
+#include "ServerConnection.H"
+#include "ServerList.H"
+#include "ShitEntry.H"
 #include "ShitList.H"
+#include "StringTokenizer.H"
+#include "UserCommands.H"
+#include "User.H"
+#include "UserList.H"
+#include "Utils.H"
+
 
 typedef void (*fptr) (ServerConnection *, Person *, String);
 std::map < std::string, fptr, std::less < std::string > > Parser::functions;

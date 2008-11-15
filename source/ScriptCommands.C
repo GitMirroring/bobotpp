@@ -23,18 +23,24 @@
 
 #ifdef USESCRIPTS
 
-#include "Utils.H"
+#include "ScriptCommands.H"
+
+#include <libguile.h>
+
+#include "Bot.H"
+#include "BotInterp.H"
+#include "Commands.H"
+#include "DCCManager.H"
+#include "DCCPerson.H"
+#include "Interp.H"
+#include "Message.H"
+#include "Parser.H"
 #include "Server.H"
+#include "ServerConnection.H"
 #include "ServerList.H"
 #include "ServerQueue.H"
-#include "ScriptCommands.H"
-#include "Interp.H"
-#include "DCCPerson.H"
-#include "DCCManager.H"
-#include "Parser.H"
-#include "Commands.H"
-#include "Message.H"
-#include <libguile.h>
+#include "User.H"
+#include "Utils.H"
 
 #define VERIFY_STRING(par) if (!scm_is_string((par))) \
                              return scm_from_int(-17)

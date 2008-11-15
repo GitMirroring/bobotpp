@@ -23,9 +23,12 @@
 
 #include <algorithm>
 
-#include "Utils.H"
-#include "Bot.H"
 #include "BotInterp.H"
+
+#include "Bot.H"
+#include "Interp.H"
+#include "Utils.H"
+
 
 #ifdef USESCRIPTS
 

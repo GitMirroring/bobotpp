@@ -23,9 +23,11 @@
 #include <list>
 
 #include "BotThreading.H"
-#include "String.H"
 #include "Queue.H"
-#include "ServerQueueItem.H"
+#include "String.H"
+
+class ServerQueueItem;
+class Socket;
 
 enum {
   QUIT_PRIORITY, USERMODE_PRIORITY, CHANNELMODE_PRIORITY,

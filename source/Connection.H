@@ -18,8 +18,8 @@
 #ifndef CONNECTION_H
 #define CONNECTION_H
 
-#include "String.H"
 #include "Socket.H"
+#include "String.H"
 
 class Connection {
 public:

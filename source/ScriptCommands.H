@@ -27,7 +27,6 @@
 #ifdef USESCRIPTS
 
 #include <libguile.h>
-#include "Commands.H"
 
 class ScriptCommands {
 public:

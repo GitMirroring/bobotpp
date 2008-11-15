@@ -21,12 +21,16 @@
 #include "config.h"
 #endif
 
+#include "UserCommands.H"
+
 #include <fstream>
 #include <map>
 #include <string>
+
 #include <cctype>
 #include <cstdlib>
 #include <cstring>
+
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
@@ -45,16 +49,31 @@
 
 #include <unistd.h>
 
+#include "BanEntry.H"
+#include "Channel.H"
+#include "ChannelList.H"
 #include "Commands.H"
-#include "UserCommands.H"
 #include "DCCConnection.H"
 #include "DCCManager.H"
-#include "Parser.H"
+#include "DCCPerson.H"
 #include "Macros.H"
-#include "StringTokenizer.H"
-#include "Utils.H"
-#include "ServerList.H"
+#include "Message.H"
+#include "Parser.H"
+#include "Person.H"
+#include "ShitList.H"
 #include "Server.H"
+#include "ServerConnection.H"
+#include "ServerList.H"
+#include "ShitEntry.H"
+#include "StringTokenizer.H"
+#include "TodoList.H"
+#include "User.H"
+#include "UserList.H"
+#include "Utils.H"
+
+#ifdef USESCRIPTS
+#include "Interp.H"
+#endif
 
 #ifdef NOCRYPT
 char * crypt(const char *p, const char *s) { return p; }

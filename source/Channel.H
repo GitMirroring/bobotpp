@@ -24,15 +24,18 @@
 #include <map>
 #include <vector>
 
-#include "User.H"
-#include "Person.H"
-#include "ServerConnection.H"
-#include "BanEntry.H"
+#include "String.H"
 
+class BanEntry;
 class Bot;
-class Parser;
 class Commands;
+class Parser;
+class Person;
+class ServerConnection;
+class User;
 class UserCommands;
+class UserList;
+
 
 #define DEFAULT_KEEPMODES "iklmnpst"
 

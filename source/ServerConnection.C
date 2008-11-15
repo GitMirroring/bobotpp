@@ -16,11 +16,16 @@
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
+#include "ServerConnection.H"
+
 #include <ctime>
 
-#include "ServerConnection.H"
-#include "Parser.H"
 #include "Bot.H"
+#include "Channel.H"
+#include "Commands.H"
+#include "Parser.H"
+#include "Server.H"
+
 
 ServerConnection::ServerConnection(Bot *b, Server *s, String localIP)
   : Connection(s->getHostName(),

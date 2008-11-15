@@ -16,8 +16,10 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
 // 02110-1301, USA.
 
-#include "Utils.H"
 #include "User.H"
+
+#include "UserListItem.H"
+#include "Utils.H"
 
 User::User(String n, String uh, String channel, int mode, UserList *ul)
   : mode(mode), floodNum(0),

@@ -16,15 +16,11 @@
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
-#include <ctime>
-#include <string>
-
-#include "Socket.H"
-#include "DCCParser.H"
 #include "DCCConnection.H"
-#include "Person.H"
-#include "BotInterp.H"
-#include "Utils.H"
+
+#include <ctime>
+
+#include "String.H"
 
 DCCConnection::DCCConnection(unsigned long address, 
 			     int port)

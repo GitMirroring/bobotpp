@@ -21,6 +21,8 @@
 #endif
 
 #include "ChannelList.H"
+#include "ServerConnection.H"
+
 #ifdef USESCRIPTS
 #include "Interp.H"
 #endif

@@ -23,9 +23,9 @@
 #include <ctime>
 
 #include "String.H"
-#include "Message.H"
-#include "Bot.H"
-#include "ServerConnection.H"
+
+class Bot;
+class Message;
 
 class Commands {
 public:

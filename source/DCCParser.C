@@ -22,10 +22,15 @@
 #endif
 
 #include "DCCParser.H"
+
+#include "DCCConnection.H"
 #include "DCCPerson.H"
 #include "Parser.H"
-#include "BotInterp.H"
 #include "Utils.H"
+
+#ifdef USESCRIPTS
+#include "BotInterp.H"
+#endif
 
 void
 DCCParser::parseLine(DCCConnection *cnx, String line)

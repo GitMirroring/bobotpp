@@ -22,11 +22,11 @@
 
 #include <map>
 
-#include "String.H"
-#include "ServerConnection.H"
 #include "Channel.H"
+#include "String.H"
 
 class UserCommands;
+class ServerConnection;
 
 class ChannelList {
   std::map<String, Channel *, std::less<String> > channel_list;

@@ -16,15 +16,22 @@
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
+#include "DCCChatConnection.H"
+
 #include <ctime>
 #include <string>
 
-#include "Socket.H"
 #include "DCCParser.H"
-#include "DCCChatConnection.H"
+#include "DCCPerson.H"
 #include "Person.H"
-#include "BotInterp.H"
+#include "Socket.H"
+#include "User.H"
 #include "Utils.H"
+
+#ifdef USESCRIPTS
+#include "BotInterp.H"
+#endif
+
 
 DCCChatConnection::DCCChatConnection(Bot *b, String n, unsigned long address, 
 				     int port)

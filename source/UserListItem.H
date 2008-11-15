@@ -26,10 +26,10 @@
 
 #include "Mask.H"
 
-class User;
-class UserList;
 class Commands;
+class User;
 class UserCommands;
+class UserList;
 
 class UserListItem {
   // Mask on the user

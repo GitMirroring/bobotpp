@@ -21,10 +21,13 @@
 #include "config.h"
 #endif
 
-#include <cstdlib>
+#include "ShitList.H"
+
 #include <fstream>
 
-#include "ShitList.H"
+#include <cstdlib>
+
+#include "ShitEntry.H"
 #include "StringTokenizer.H"
 #include "Utils.H"
 

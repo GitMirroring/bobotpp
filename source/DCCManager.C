@@ -17,7 +17,15 @@
 // 02110-1301, USA.
 
 #include "DCCManager.H"
+
+#include "DCCConnection.H"
+#include "DCCPerson.H"
+#include "UserCommands.H"
 #include "Utils.H"
+
+#ifdef USESCRIPTS
+#include "BotInterp.H"
+#endif
 
 void
 DCCManager::addConnection (DCCConnection *cnx)

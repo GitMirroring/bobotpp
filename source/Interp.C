@@ -17,19 +17,23 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
 // 02110-1301, USA.
 
+#include "Interp.H"
+
+#ifdef USESCRIPTS
+
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
 
-#ifdef USESCRIPTS
-
-#include "Macros.H"
-#include "Commands.H"
-#include "Interp.H"
-#include "BotInterp.H"
-#include "ShitEntry.H"
-
 #include <libguile.h>
+
+#include "Bot.H"
+#include "BotInterp.H"
+#include "Commands.H"
+#include "Macros.H"
+#include "ScriptCommands.H"
+#include "ShitEntry.H"
+#include "User.H"
 
 // static class member initial definitions
 Bot * Interp::bot = 0;

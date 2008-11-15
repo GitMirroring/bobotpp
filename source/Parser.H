@@ -19,21 +19,21 @@
 #ifndef PARSER_H
 #define PARSER_H
 
+#include <map>
+#include <string>
+
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
 
-#include "String.H"
-#include "Person.H"
-#include "ServerConnection.H"
-
 #ifdef USESCRIPTS
-#include "Interp.H"
 #include <libguile.h>
 #endif
 
-#include <map>
-#include <string>
+#include "String.H"
+
+class Person;
+class ServerConnection;
 
 typedef void (*fptr)(ServerConnection *, Person *, String);
 

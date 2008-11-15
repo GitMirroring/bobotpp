@@ -20,11 +20,10 @@
 
 #include <ctime>
 
-#include "Connection.H"
-#include "Bot.H"
-#include "DCCPerson.H"
 #include "DCCConnection.H"
+#include "String.H"
 
+class Bot;
 class UserCommands;
 
 class DCCChatConnection : public DCCConnection {

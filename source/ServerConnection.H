@@ -25,18 +25,19 @@
 
 #include <ctime>
 
-#include "Server.H"
 #include "ServerQueue.H"
 #include "Connection.H"
 
 class Bot;
-class Parser;
 class Channel;
 class Commands;
+class Parser;
+class Server;
 class UserCommands;
+
 #ifdef USESCRIPTS
-class Interp;
 class BotInterp;
+class Interp;
 class ScriptCommands;
 #endif
 

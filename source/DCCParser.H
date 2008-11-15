@@ -19,7 +19,8 @@
 #define DCCPARSER_H
 
 #include "String.H"
-#include "DCCConnection.H"
+
+class DCCConnection;
 
 class DCCParser {
 public:

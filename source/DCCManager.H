@@ -18,16 +18,19 @@
 #ifndef DCC_MANAGER_H
 #define DCC_MANAGER_H
 
-#include <map>
 #include <list>
+#include <map>
 
 #include <sys/types.h>
 #include <unistd.h>
 
-#include "DCCPerson.H"
-#include "DCCConnection.H"
-#include "UserCommands.H"
 #include "String.H"
+#include "UserCommands.H"
+
+class DCCConnection;
+class DCCPerson;
+class Person;
+class ServerConnection;
 
 typedef std::map<String, DCCPerson*, std::less<String> > DCC_MAP;
 

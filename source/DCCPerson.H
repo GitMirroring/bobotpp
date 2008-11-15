@@ -18,10 +18,11 @@
 #ifndef DCCPERSON_H
 #define DCCPERSON_H
 
-#include "String.H"
 #include "Person.H"
-#include "DCCConnection.H"
+#include "String.H"
 #include "UserCommands.H"
+
+class DCCConnection;
 
 class DCCPerson : public Person {
   DCCConnection *dcc;

@@ -20,12 +20,9 @@
 #define USERCOMMANDS_H
 
 #include "String.H"
-#include "Person.H"
-#include "ServerConnection.H"
 
-#ifdef USESCRIPTS
-#include "Interp.H"
-#endif
+class Person;
+class ServerConnection;
 
 class UserCommands {
 public:

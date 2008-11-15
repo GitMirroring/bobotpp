@@ -19,6 +19,8 @@
 #ifndef SERVERQUEUEITEM_H
 #define SERVERQUEUEITEM_H
 
+#include "String.H"
+
 class ServerQueueItem {
 public:
   int priority, penalty, type;

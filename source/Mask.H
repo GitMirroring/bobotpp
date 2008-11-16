@@ -25,7 +25,6 @@ class Mask {
 
 public:
   Mask(String);
-  Mask(Mask &);
 
   String getMask() const;
   

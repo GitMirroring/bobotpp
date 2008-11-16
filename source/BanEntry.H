@@ -29,7 +29,7 @@ class BanEntry {
   
 public:
 
-  BanEntry(String, std::time_t);
+  BanEntry(const Mask&, std::time_t);
   
   std::time_t getExpirationDate() const;
   void setExpirationDate(std::time_t);

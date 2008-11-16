@@ -17,7 +17,7 @@
 
 #include "BanEntry.H"
 
-BanEntry::BanEntry(String m, time_t e)
+BanEntry::BanEntry(const Mask & m, time_t e)
   : banMask(m), expirationDate(e)
 { }
 

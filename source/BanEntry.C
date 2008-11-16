@@ -33,8 +33,8 @@ BanEntry::setExpirationDate(time_t exp)
   expirationDate = exp;
 }
 
-String
-BanEntry::getMask()
+const Mask&
+BanEntry::getMask() const
 {
-  return banMask.getMask();
+  return banMask;
 }

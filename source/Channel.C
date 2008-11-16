@@ -177,7 +177,7 @@ Channel::addBan(String mask, std::time_t expiration)
 {
   for (std::vector<BanEntry *>::iterator it = channelBanlist.begin();
        it != channelBanlist.end(); ++it)
-    if ((*it)->getMask() == mask) {
+    if ((*it)->getMask().getMask() == mask) {
       if (expiration > (*it)->getExpirationDate())
         (*it)->setExpirationDate(expiration);
       return;
@@ -190,7 +190,7 @@ Channel::delBan(String mask)
 {
   for (std::vector<BanEntry *>::iterator it = channelBanlist.begin();
        it != channelBanlist.end(); ++it)
-    if (mask == (*it)->getMask()) {
+    if (mask == (*it)->getMask().getMask()) {
       BanEntry *b = *it;
       channelBanlist.erase(it);
       delete b;

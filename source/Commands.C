@@ -177,8 +177,8 @@ Commands::Ban(Bot *bot, String channel, String who)
 
   for (std::vector<BanEntry *>::iterator it = c->channelBanlist.begin();
        it != c->channelBanlist.end(); ++it)
-    if (m.matches((*it)->banMask) && (*it)->banMask.getMask() != m.getMask())
-      QUEUE->sendChannelMode(channel, "-b", (*it)->banMask.getMask());
+    if (m.matches((*it)->getMask ()) && (*it)->getMask().getMask() != m.getMask())
+      QUEUE->sendChannelMode(channel, "-b", (*it)->getMask().getMask());
   
   QUEUE->sendChannelMode(channel, "+b", dest);
 
@@ -307,10 +307,10 @@ Commands::Deban(Bot *bot, String channel, String who)
        it != c->channelBanlist.end(); ++it)
     if (m.matches((*it)->getMask())) {
       // Let's see if the ban is in the shitlist
-      ShitEntry *se = bot->shitList->getShit((*it)->getMask(), channel);
+      ShitEntry *se = bot->shitList->getShit((*it)->getMask().getMask(), channel);
       if (!se || !se->isStillValid() ||
           se->getShitLevel() < ShitEntry::SHIT_NODEBAN)
-        QUEUE->sendChannelMode(channel, "-b", (*it)->getMask());
+        QUEUE->sendChannelMode(channel, "-b", (*it)->getMask().getMask());
     }
 
   return Ok;
@@ -828,9 +828,9 @@ Commands::TBan(Bot *bot, String channel, String who, int seconds)
   for (std::vector<BanEntry *>::iterator it = c->channelBanlist.begin();
        it != c->channelBanlist.end(); ++it)
     {
-      if (m.matches((*it)->banMask))
+      if (m.matches((*it)->getMask ()))
 	{
-	  QUEUE->sendChannelMode(channel, "-b", (*it)->banMask.getMask());
+	  QUEUE->sendChannelMode(channel, "-b", (*it)->getMask().getMask());
 	}
     }
 

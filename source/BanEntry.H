@@ -23,9 +23,6 @@
 
 #include "Mask.H"
 
-class Commands;
-class UserCommands;
-
 class BanEntry {
   Mask banMask;
   std::time_t expirationDate;
@@ -37,10 +34,7 @@ public:
   std::time_t getExpirationDate() const;
   void setExpirationDate(std::time_t);
 
-  String getMask();
-
-  friend class Commands;
-  friend class UserCommands;
+  const Mask& getMask() const;
 };
 
 #endif

@@ -29,7 +29,6 @@
 #include "Interp.H"
 #include "Utils.H"
 
-
 #ifdef USESCRIPTS
 
 #include <libguile.h>
@@ -176,11 +175,9 @@ BotInterp::RunHooks(int hooktype, std::string match, SCM args)
        it != hooks[hooktype].rend();
        ++it) 
     {
-      std::cerr << "Matching...\n";
       if (scm_regexp_exec((*it)->regex, Utils::str2scm (match),
 			  SCM_UNDEFINED, SCM_UNDEFINED) != SCM_BOOL_F)
 	{
-	  std::cerr << " Match " << (*it)->regex_str << std::endl;
 	  bool fallthru_p = (*it)->fallthru;
 	  wd.func = (*it)->function;
 	  result = scm_internal_catch(SCM_BOOL_T, 

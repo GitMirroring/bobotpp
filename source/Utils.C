@@ -68,6 +68,7 @@ std::string
 Utils::make_wildcard (std::string mask)
 {
   StringTokenizer st (mask);
+  std::cerr << "make_wildcard: \"" << mask << "\"\n";
 
   st.next_token('!', true);
   std::string nick = "*";
@@ -102,9 +103,7 @@ Utils::make_wildcard (std::string mask)
     {
       if (host == "") host = "*";
     }
-
-  std::cout << nick + "!" + user + "@" + host << std::endl;
-  
+ 
   return nick + "!" + user + "@" + host;
 }
 

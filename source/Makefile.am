@@ -1,6 +1,7 @@
 bin_PROGRAMS = bobotpp
 
 bobotpp_SOURCES = BanEntry.C \
+	BanList.C \
 	Bot.C \
 	BotConfig.C \
 	BotInterp.C \
@@ -32,12 +33,12 @@ bobotpp_SOURCES = BanEntry.C \
 	Socket.C \
 	String.C \
 	StringTokenizer.C \
-	TodoList.C \
 	User.C \
 	UserCommands.C \
 	UserList.C \
 	Utils.C \
 	BanEntry.H \
+	BanList.H \
 	Bot.H \
 	BotConfig.H \
 	BotInterp.H \
@@ -66,7 +67,6 @@ bobotpp_SOURCES = BanEntry.C \
 	Socket.H \
 	String.H \
 	StringTokenizer.H \
-	TodoList.H \
 	User.H \
 	UserCommands.H \
 	UserList.H \

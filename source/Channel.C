@@ -28,6 +28,7 @@
 #include "BanEntry.H"
 #include "Bot.H"
 #include "Macros.H"
+#include "Mask.H"
 #include "Person.H"
 #include "ServerConnection.H"
 #include "ShitEntry.H"
@@ -49,7 +50,6 @@ Channel::Channel(ServerConnection *c,
 {
 #ifdef HAVE_STL_CLEAR
   channelMemory.clear();
-  channelBanlist.clear();
 #endif
   if (c->bot->wantedChannels[channelName])
     {
@@ -74,16 +74,6 @@ Channel::~Channel()
     channelMemory.erase(it);
     delete u;
  }
-
-  BanEntry *b;
-  std::vector<BanEntry *>::iterator it2;
-
-  while (channelBanlist.size() != 0) {
-    it2 = channelBanlist.begin();
-    b = *it2;
-    channelBanlist.erase(it2);
-    delete b;
-  }
 }
 
 void
@@ -173,29 +163,34 @@ Channel::getUser(String n)
 }
 
 void
-Channel::addBan(String mask, std::time_t expiration)
+Channel::addBan(const Mask & mask, std::time_t expiration)
 {
-  for (std::vector<BanEntry *>::iterator it = channelBanlist.begin();
-       it != channelBanlist.end(); ++it)
-    if ((*it)->getMask().getMask() == mask) {
-      if (expiration > (*it)->getExpirationDate())
-        (*it)->setExpirationDate(expiration);
-      return;
-    }
-  channelBanlist.push_back(new BanEntry(mask, expiration));
+  if (channelBanlist.add (mask, expiration))
+    cnx->queue->sendChannelMode (channelName, "+b", mask.getMask ());
 }
 
 void
-Channel::delBan(String mask)
+Channel::delBan(const Mask & mask)
 {
-  for (std::vector<BanEntry *>::iterator it = channelBanlist.begin();
-       it != channelBanlist.end(); ++it)
-    if (mask == (*it)->getMask().getMask()) {
-      BanEntry *b = *it;
-      channelBanlist.erase(it);
-      delete b;
-      break;
+  BanList::MatchList matches = channelBanlist.find_matches (mask);
+
+  for (BanList::MatchList::const_iterator it = matches.begin ();
+       it != matches.end ();
+       ++it)
+    {
+      if (channelBanlist.del (*it))
+	cnx->queue->sendChannelMode (channelName, "-b", mask.getMask ());
     }
+}
+
+void Channel::purge_expired_bans ()
+{
+  BanList::MatchList expired = channelBanlist.delete_expired_x ();
+
+  for (BanList::MatchList::const_iterator it = expired.begin ();
+       it != expired.end ();
+       ++it)
+    cnx->queue->sendChannelMode (channelName, "-b", (*it).getMask ());
 }
 
 void
@@ -342,13 +337,18 @@ Channel::parseMode(Person *from, String mode)
       break;
     case  'b':
       String m = st.next_token();
-      sign == '+' ? addBan(m) : delBan(m);
-      if (sign == '-') {
-        ShitEntry * se =
-          cnx->bot->shitList->getShit(m, channelName);
-        if (se && se->isStillValid() &&
-            se->getShitLevel() >= ShitEntry::SHIT_NODEBAN)
+      if (sign == '+')
+	channelBanlist.add (m);
+      if (sign == '-') 
+	{
+        ShitEntry * se = cnx->bot->shitList->getShit(m, channelName);
+
+        if (se && se->isStillValid() && 
+	    se->getShitLevel() >= ShitEntry::SHIT_NODEBAN)
           cnx->queue->sendChannelMode(channelName, "+b", m);
-      }
+	else
+	  channelBanlist.del (m);
+	  
+	}
     }
 }

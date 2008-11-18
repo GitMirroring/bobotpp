@@ -24,6 +24,7 @@
 #include "UserCommands.H"
 
 #include <fstream>
+#include <functional>
 #include <map>
 #include <string>
 
@@ -66,7 +67,6 @@
 #include "ServerList.H"
 #include "ShitEntry.H"
 #include "StringTokenizer.H"
-#include "TodoList.H"
 #include "User.H"
 #include "UserList.H"
 #include "Utils.H"
@@ -318,22 +318,31 @@ UserCommands::Ban(ServerConnection *cnx, Person *from,
     from->sendNotice(m.getMessage());
 }
 
+namespace
+{
+  void print_ban_list (Person * from, const BanEntry * b)
+  {
+    if (b->getExpirationDate() == -1)
+      from->sendNotice(b->getMask().getMask().pad(30) + " -1");
+    else
+      from->sendNotice(b->getMask().getMask().pad(30) + " " + 
+		       String((long)(b->getExpirationDate() - std::time (0))));
+  }
+}
+
 void
 UserCommands::BanList(ServerConnection *cnx, Person *from,
                       String channel, String rest)
 {
-  time_t current = time(0);
   Channel *c = cnx->bot->channelList->getChannel(channel);
+
   from->sendNotice(String("\002Banlist for channel\002 ") +
                    channel + "\002:\002");
   from->sendNotice("\002Mask                           Expires (seconds)\002");
-  for (std::vector<BanEntry *>::iterator it = c->channelBanlist.begin();
-       it != c->channelBanlist.end(); ++it)
-    if ((*it)->getExpirationDate() == -1)
-      from->sendNotice((*it)->getMask().getMask().pad(30) + " -1");
-    else
-      from->sendNotice((*it)->getMask().getMask().pad(30) + " " + 
-                       String((long)((*it)->getExpirationDate()-current)));
+
+  c->for_each_ban_entry (std::bind1st (std::ptr_fun (print_ban_list),
+				       from));
+
   from->sendNotice("\002End of banlist.\002");
 }
 
@@ -1328,17 +1337,14 @@ UserCommands::Stats(ServerConnection *cnx, Person *from,
                     channel);
 }
 
-// FIXME: Convert
 void
 UserCommands::TBan(ServerConnection *cnx, Person *from,
                    String channel, String rest)
 {
   Channel * c = cnx->bot->channelList->getChannel(channel);
-
   StringTokenizer st(rest);
   String who = st.next_token();
   String t = st.next_token();
-  String dest;
 
   if (who == "" || t == "") {
     if (from)
@@ -1356,56 +1362,9 @@ UserCommands::TBan(ServerConnection *cnx, Person *from,
     }
   }
 
-  if (!cnx->bot->iAmOp(channel)) {
-    if (from)
-    from->sendNotice(String("\002I am not channel op on\002 ") +
-                     channel);
-    return;
-  }
-
-  if (!Utils::wildcard_p(who))
-    dest = cnx->bot->getUserhost(channel, who);
-  else
-    dest = who;
-
-  if (dest == "") {
-    if (from)
-      from->sendNotice(String("\002I can not find\002 ") + who);
-    return;
-  }
-
-  time_t w;
-
-  if ((w = Utils::str2time(t)) == 0) {
-    if (from)
-      from->sendNotice(t + " \002is an invalid time.\002");
-    return;
-  }
-
-  dest = Utils::make_wildcard(dest);
-  Mask m(dest);
-
-  for (std::list<UserListItem *>::iterator it = cnx->bot->userList->l.begin();
-       it != cnx->bot->userList->l.end();
-       it++)
-    if (m.matches((*it)->mask) &&
-        (*it)->channelMask.matches(channel) &&
-        (*it)->prot >= User::NO_BAN) {
-      if (from)
-        from->sendNotice(String("\002I can not ban\002 ") +
-                         who + " \002on channel\002 " +
-                         channel + " \002(protection).\002");
-      return;
-    }
-
-  for (std::vector<BanEntry *>::iterator it = c->channelBanlist.begin();
-       it != c->channelBanlist.end(); ++it)
-    if (m.matches((*it)->getMask()))
-      cnx->queue->sendChannelMode(channel, "-b", (*it)->getMask().getMask());
-
-  cnx->bot->channelList->getChannel(channel)->addBan(dest, w);
-  cnx->queue->sendChannelMode(channel, "+b", dest);
-  cnx->bot->todoList->addDeban(channel, dest, (time_t)w);
+  Message ret = Commands::TBan (cnx->bot, channel, who, Utils::str2time (t));
+  if (ret.getCode () && from)
+    from->sendNotice ("\002" + ret.getMessage () + "\002");
 }
 
 // FIXME: Convert

@@ -172,9 +172,7 @@ Parser::parse302 (ServerConnection * cnx, Person * from, String rest)
   if (st.rest ().length ())
     {
       st.next_token ('=');
-      String parameters = st.rest ();
-      parameters = parameters.substr (1);
-      cnx->bot->userhostMap[num] = parameters;
+      cnx->bot->userhostMap[num] = Utils::trim_str (st.rest().substr(1));
     }
   else
     cnx->bot->userhostMap[num] = "";
@@ -308,7 +306,7 @@ Parser::parse367 (ServerConnection * cnx, Person * from, String rest)
   st.next_token ();
   String ch = st.next_token ();
   if (Channel * c = cnx->bot->channelList->getChannel (ch))
-    c->addBan (st.next_token (), -1);
+      c->addBan (Mask(st.next_token ()), -1);
 }
 
 void

@@ -45,7 +45,6 @@ class Person;
 class ServerConnection;
 class ServerList;
 class ShitList;
-class TodoList;
 class UserList;
 class UserCommands;
 
@@ -83,7 +82,6 @@ public:
   UserList * userList;
   ShitList * shitList;
   ServerList * serverList;
-  TodoList * todoList;
 #ifdef USESCRIPTS
   BotInterp * botInterp;
 #endif

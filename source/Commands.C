@@ -31,7 +31,6 @@
 #include "ShitEntry.H"
 #include "ShitList.H"
 #include "StringTokenizer.H"
-#include "TodoList.H"
 #include "User.H"
 #include "UserList.H"
 #include "Utils.H"
@@ -174,14 +173,10 @@ Commands::Ban(Bot *bot, String channel, String who)
         (*it)->channelMask.matches(channel) &&
         (*it)->prot >= User::NO_BAN)
       return UserProtected(who, channel);
-
-  for (std::vector<BanEntry *>::iterator it = c->channelBanlist.begin();
-       it != c->channelBanlist.end(); ++it)
-    if (m.matches((*it)->getMask ()) && (*it)->getMask().getMask() != m.getMask())
-      QUEUE->sendChannelMode(channel, "-b", (*it)->getMask().getMask());
   
-  QUEUE->sendChannelMode(channel, "+b", dest);
-
+  c->delBan (m);
+  c->addBan (m, -1);
+ 
   return Ok;
 }
 
@@ -302,16 +297,20 @@ Commands::Deban(Bot *bot, String channel, String who)
 
   dest = Utils::make_wildcard(dest);
   Mask m(dest);
+
+  BanList::MatchList matches = c->channelBanlist.find_matches (m);
   
-  for (std::vector<BanEntry *>::iterator it = c->channelBanlist.begin();
-       it != c->channelBanlist.end(); ++it)
-    if (m.matches((*it)->getMask())) {
-      // Let's see if the ban is in the shitlist
-      ShitEntry *se = bot->shitList->getShit((*it)->getMask().getMask(), channel);
-      if (!se || !se->isStillValid() ||
-          se->getShitLevel() < ShitEntry::SHIT_NODEBAN)
-        QUEUE->sendChannelMode(channel, "-b", (*it)->getMask().getMask());
-    }
+  for (BanList::MatchList::iterator it = matches.begin ();
+       it != matches.end(); 
+       ++it)
+    if (m.matches(*it))
+      {
+	// Let's see if the ban is in the shitlist
+	ShitEntry *se = bot->shitList->getShit(it->getMask(), channel);
+	if (!se || !se->isStillValid() ||
+	    se->getShitLevel() < ShitEntry::SHIT_NODEBAN)
+	  c->delBan (m);
+      }
 
   return Ok;
 }
@@ -778,35 +777,20 @@ Commands::TBan(Bot *bot, String channel, String who, int seconds)
 
   // Make sure all of the inputs are valid
   if (!c)
-    {
-      return NotOnChannel(channel);
-    }
-
+    return NotOnChannel(channel);
   if (!bot->iAmOp(channel))
-    {
-      return NotChannelOp(channel);
-    }
-
+    return NotChannelOp(channel);
   if (seconds <= 0)
-    {
-      return InvalidTime(seconds);
-    }
-
+    return InvalidTime(seconds);
+  
   // Look for user
   if (!Utils::wildcard_p(who))
-    {
-      dest = bot->getUserhost(channel, who);
-    }
+    dest = bot->getUserhost(channel, who);
   else
-    {
-      dest = who;
-    }
-
+    dest = who;
+  
   if (dest.length() == 0)
-    {
-      return UserNotFound(who, channel);
-    }
-
+    return UserNotFound(who, channel);
 
   dest = Utils::make_wildcard(dest);
   Mask m(dest);
@@ -824,20 +808,9 @@ Commands::TBan(Bot *bot, String channel, String who, int seconds)
 	}
     }
 
-  // Clear existing bans on the user
-  for (std::vector<BanEntry *>::iterator it = c->channelBanlist.begin();
-       it != c->channelBanlist.end(); ++it)
-    {
-      if (m.matches((*it)->getMask ()))
-	{
-	  QUEUE->sendChannelMode(channel, "-b", (*it)->getMask().getMask());
-	}
-    }
 
-  // Ban them
-  CHANNEL(channel)->addBan(dest, seconds);
-  QUEUE->sendChannelMode(channel, "+b", dest);
-  bot->todoList->addDeban(channel, dest, seconds);
+  //  c->delBan (dest);
+  c->addBan(dest, seconds);
 
   return Ok;
 }

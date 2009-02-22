@@ -40,7 +40,7 @@ public:
 
 private:
   List storage;
-  BotMutex ban_mutex;
+  mutable BotMutex ban_mutex;
 
   iterator find (const Mask&);
 

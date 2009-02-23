@@ -150,8 +150,8 @@ interp_init_helper (void* unused)
   
   // sys-dir
   scm_c_define ("bot:sys-scripts-dir", 
-		scm_from_locale_string (String(PREFIX) + 
-				       "/share/bobotpp/scripts/"));
+		scm_from_locale_string ((String(PREFIX) + 
+					 "/share/bobotpp/scripts/").c_str ()));
   // Hooks
   scm_c_define ("hooks/action", scm_from_int(Hook::ACTION));
   scm_c_define ("hooks/nickname", scm_from_int(Hook::NICKNAME));
@@ -286,8 +286,8 @@ interp_post_startup_helper (void *bot_module)
 
   // load bobot-utils
   scm_primitive_load 
-    (scm_from_locale_string (String(PREFIX) + 
-			     "/share/bobotpp/scripts/bobot-utils.scm"));
+    (scm_from_locale_string ((String(PREFIX) + 
+			      "/share/bobotpp/scripts/bobot-utils.scm").c_str ()));
   return SCM_UNSPECIFIED;
 }
 
@@ -326,7 +326,7 @@ Interp::Execute(Bot *b, String command)
   
   bot = b;
   scm_internal_catch(SCM_BOOL_T,
-		     (scm_t_catch_body) lazy_eval_string, (void *) static_cast<const char *> (command),
+		     (scm_t_catch_body) lazy_eval_string, (void *) static_cast<const char *> (command.c_str ()),
 		     (scm_t_catch_handler) Interp::EmptyHandler, 0);
   
 #ifdef MULTITHREAD
@@ -346,7 +346,7 @@ Interp::LoadScript(Bot *b, String filename)
   bot = b;
   scm_internal_catch(SCM_BOOL_T,
 		     (scm_t_catch_body) lazy_eval_file, 
-		     (void *)static_cast<const char * >(filename),
+		     (void *)static_cast<const char * >(filename.c_str ()),
 		     (scm_t_catch_handler) Interp::EmptyHandler, 0);
 #ifdef MULTITHREAD
   // We release the lock

@@ -39,7 +39,7 @@ UserList::~UserList()
 void
 UserList::read()
 {
-  std::ifstream file(listFilename);
+  std::ifstream file(listFilename.c_str ());
   String temp, empty = "";
   int line = 1;
 
@@ -75,9 +75,9 @@ UserList::read()
 	  password = "";
 	}
       
-      l.push_back(new UserListItem(mask, maskChannel, std::atoi(level),
-				   std::atoi(prot), std::atoi(aop),
-				   std::atol(expiration), password));
+      l.push_back(new UserListItem(mask, maskChannel, std::atoi(level.c_str ()),
+				   std::atoi(prot.c_str ()), std::atoi(aop.c_str ()),
+				   std::atol(expiration.c_str ()), password));
       line++;
     }
 
@@ -88,7 +88,7 @@ void
 UserList::save()
 {
   std::list<UserListItem *>::iterator it = l.begin();
-  std::ofstream file(listFilename);
+  std::ofstream file(listFilename.c_str ());
   
   if (!file)
     return;

@@ -129,17 +129,17 @@ UserCommands::AddUser(ServerConnection *cnx, Person *from,
   bool a;
   time_t e;
   
-  l = atoi((const char *)level);
+  l = atoi(level.c_str ());
   if (l < 0 || l > User::FRIEND)
     return;
   if (l > Utils::get_level(cnx->bot, from->getAddress())) {
     from->sendNotice("\002You can not give a level greater than yours.\002");
     return;
   }
-  p = atoi((const char *)prot);
+  p = atoi(prot.c_str ());
   if (p < 0 || p > User::NO_DEOP)
     return;
-  a = (bool)atoi((const char *)aop);
+  a = (bool)atoi(aop.c_str ());
   if (a != 0 && a != 1)
     return;
 
@@ -184,7 +184,7 @@ UserCommands::AddServer(ServerConnection *cnx, Person *from,
 
   if (st.more_tokens_p()) {
     String temp = st.next_token();
-    port = atoi((const char *)temp);
+    port = atoi(temp.c_str ());
   }
 
   Message m = Commands::AddServer(cnx->bot, serverName, port);
@@ -240,7 +240,7 @@ UserCommands::AddShit(ServerConnection *cnx, Person *from,
   int l;
   time_t e;
 
-  l = atoi((const char *)level);
+  l = atoi(level.c_str ());
   if (l < 0 || l > ShitEntry::SHIT_NODEBAN)
     return;
 
@@ -417,7 +417,7 @@ UserCommands::Channels(ServerConnection *cnx, Person *from,
   if (result == "")
     from->sendNotice("\002I am not on any channel.\002");
   else
-    from->sendNotice(String("\002I am currently on channel(s):\002 ") +
+    from->sendNotice(String("\002I am currently on channel(s):\002 ")
                       + result);
 }
 
@@ -475,7 +475,7 @@ UserCommands::DelServer(ServerConnection *cnx, Person *from,
     return;
   }
 
-  int serverNumber = atoi(rest);
+  int serverNumber = atoi(rest.c_str ());
 
   Message m = Commands::DelServer(cnx->bot, serverNumber);
   if (m.getCode() != 0)
@@ -640,7 +640,7 @@ UserCommands::Help(ServerConnection *cnx, Person *from,
 
   StringTokenizer st(rest);
   String command = Utils::to_upper (st.next_token());
-  std::ifstream helpFile(cnx->bot->helpFileName);
+  std::ifstream helpFile(cnx->bot->helpFileName.c_str ());
 
   if (!helpFile) {
     from->sendNotice(String("\002Error: I can not find the "
@@ -1170,7 +1170,7 @@ UserCommands::Server(ServerConnection *cnx, Person *from,
     return;
   }
 
-  serverNumber = atoi(rest);
+  serverNumber = atoi(rest.c_str ());
 
   if (serverNumber < 0 || serverNumber >= cnx->bot->serverList->size()) {
     from->sendNotice(String((long)serverNumber) +
@@ -1214,11 +1214,11 @@ void
 UserCommands::SetFloodRate(ServerConnection *cnx, Person *from,
 			   String channel, String rest)
 {
-  Message m = Commands::SetFloodRate (cnx->bot, std::atoi (rest));
+  Message m = Commands::SetFloodRate (cnx->bot, std::atoi (rest.c_str ()));
   if (m.getCode ())
     from->sendNotice (m.getMessage ());
   else
-    from->sendNotice ("Flood Rate set to:" + String(std::atol(rest)));
+    from->sendNotice ("Flood Rate set to:" + String(std::atol(rest.c_str ())));
 }
 
 void

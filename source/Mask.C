@@ -32,13 +32,13 @@ Mask::getMask() const
 bool
 Mask::matches(String s) const
 {
-  return match((const char *)mask, (const char *)s);
+  return match(mask.c_str (), s.c_str ());
 }
 
 bool
 Mask::matches(const Mask & m) const
 {
-  return match((const char *)mask, (const char *)m.mask);
+  return match(mask.c_str (), m.mask.c_str ());
 }
 
 bool

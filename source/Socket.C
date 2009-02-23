@@ -94,7 +94,7 @@ Socket::setRemoteHostname(String hostname)
 {
   struct hostent *host;
 
-  if ((host = gethostbyname((const char *)hostname)) == 0)
+  if ((host = gethostbyname(hostname.c_str ())) == 0)
     return false;
 
   memcpy(&remoteAddress, host->h_addr, host->h_length);
@@ -123,7 +123,7 @@ Socket::setLocalHostname(String hostname)
 {
   struct hostent *host;
 
-  if ((host = gethostbyname((const char *)hostname)) == 0)
+  if ((host = gethostbyname(hostname.c_str ())) == 0)
     return false;
 
   memcpy(&localAddress, host->h_addr, host->h_length);
@@ -237,12 +237,12 @@ Socket::write(String s, bool m)
     return false;
   
   if (m) {
-    if (::write(fd->fd, (const char *)s, s.length()) +
+    if (::write(fd->fd, s.c_str (), s.length()) +
         ::write(fd->fd, "\n", 1) != s.length() + 1)
       return false;
   }
   else
-    if (::write(fd->fd, (const char *)s, s.length()) +
+    if (::write(fd->fd, s.c_str (), s.length()) +
         ::write(fd->fd, "\r\n", 2) != s.length() + 2)
       return false;
 

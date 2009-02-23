@@ -292,10 +292,11 @@ String::operator+(const std::string & s)
   return my_string + s;
 }
 
-String::operator const char *() const
-{
-  return my_string.c_str ();
-}
+const char*
+String::c_str () const
+ {
+   return my_string.c_str ();
+ }
 
 String::operator std::string () const
 {

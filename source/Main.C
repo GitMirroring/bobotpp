@@ -200,9 +200,9 @@ namespace
 
     DIR * temp;
     
-    if (! (temp = opendir (String(getenv ("HOME")) + "/.bobotpp/logs")))
+    if (! (temp = opendir ((String(getenv ("HOME")) + "/.bobotpp/logs").c_str ())))
       {
-	mkdir (String(getenv ("HOME")) + "/.bobotpp/logs",
+	mkdir ((String(getenv ("HOME")) + "/.bobotpp/logs").c_str (),
 	       S_IRWXU);
       }
     else

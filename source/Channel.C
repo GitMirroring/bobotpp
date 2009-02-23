@@ -1,6 +1,6 @@
 // Channel.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
-// Copyright (C) 2002,2005,2008 Clinton Ebadi
+// Copyright (C) 2002,2005,2008,2009 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -42,15 +42,13 @@
 #endif
 
 Channel::Channel(ServerConnection *c,
-                 String name, String wanted = "")
-  : channelName(name.toLower()), channelTopic(""),
+                 std::string name, std::string wanted = "")
+  : channelName(Utils::to_lower(name)), channelTopic(""),
     lockedTopic(false), channelMode(0), channelLimit(0),
-    channelKey(""), keepModes(DEFAULT_KEEPMODES), wantedModes(wanted), count(0),
-    countOp(0), joined(false), doMode(true), gotWho(false), cnx(c)
+    channelKey(""), keepModes(DEFAULT_KEEPMODES), wantedModes(wanted), 
+    channelUserlist (name),
+    joined(false), doMode(true), gotWho(false), cnx(c)
 {
-#ifdef HAVE_STL_CLEAR
-  channelMemory.clear();
-#endif
   if (c->bot->wantedChannels[channelName])
     {
       if (c->bot->wantedChannels[channelName]->keep != "")
@@ -62,104 +60,55 @@ Channel::Channel(ServerConnection *c,
 }
 
 Channel::~Channel()
-{
-  User *u;
-  std::map<String, User *, std::less<String> >::iterator it;
-
-  while (channelMemory.size() != 0) {
-    it = channelMemory.begin();
-    u = (*it).second;
-    if (u && u->userListItem && u->userListItem->identified > 0)
-      u->userListItem->identified--;
-    channelMemory.erase(it);
-    delete u;
- }
-}
+{ }
 
 void
-Channel::addNick(String n, String uh, int mode, UserList *ul,
+Channel::addNick(std::string n, std::string uh, int mode, UserList *ul,
                  bool names)
 {
-  if (User * u = getUser(n.toLower())) {
-    count--;
-    if (u->mode & User::OP_MODE)
-      countOp--;
-    channelMemory.erase(n.toLower());
-    delete u;
-  }
-
-  User *u;
-
-  if (names)
-    u = new User(n, mode);
-  else
-    u = new User(n, uh, channelName, mode, ul);
-
-  channelMemory[n.toLower()] = u;
-
-  if (u->userListItem) {
-    if (u->userListItem->identified)
-      u->userListItem->identified++;
-    else {
-      if (u->userListItem->passwd == "")
-        u->userListItem->identified = 1;
-    }
-  }
-
-  count++;
-  if (u->mode & User::OP_MODE)
-    countOp++;
+  channelUserlist.add (n, uh, mode, ul, names);
 }
 
 void
-Channel::delNick(String n)
+Channel::delNick(std::string n)
 {
-  n = n.toLower();
-  User *u = getUser(n);
-
-  if (!u)
-    return;
-
-  if (channelMemory[n]!=0) {
-    channelMemory.erase(n);
-  }
-
-  count--;
-  if (u->mode & User::OP_MODE)
-    countOp--;
-  if (u->userListItem && u->userListItem->identified > 0)
-    u->userListItem->identified--;
-  delete u;  
+  channelUserlist.del (n);
 }
 
 void
-Channel::changeNick(String on, String nn)
+Channel::changeNick(std::string on, std::string nn)
 {
-  on = on.toLower();
-  User *u = getUser(on);
-  channelMemory.erase(on);
-  channelMemory[nn.toLower()] = u;
+  channelUserlist.change_nickname (on, nn);
 }
 
 bool
-Channel::hasNick(String n)
+Channel::hasNick(const std::string &n) const
 {
-  return getUser(n.toLower()) != 0;
+  return channelUserlist.in_channel_p (n);
 }
 
-User *
-Channel::getUser(String n)
+const User
+Channel::getUser(const std::string &n) const
 {
-  User *u;
+  return channelUserlist.get (n);
+}
 
-  n = n.toLower();
+void 
+Channel::change_user_key (std::string name, std::string key)
+{
+  channelUserlist.change_user_key (name, key);
+}
 
-  if ((u = channelMemory[n]) == 0) {
-    channelMemory.erase(n);
-    return 0;
-  }
+unsigned int 
+Channel::user_count () const throw ()
+{
+  return channelUserlist.user_count ();
+}
 
-  return u;
+unsigned int 
+Channel::operator_count () const throw ()
+{
+  return channelUserlist.operator_count ();
 }
 
 void
@@ -196,21 +145,25 @@ void Channel::purge_expired_bans ()
 void
 Channel::resynchModes()
 {
-  cnx->queue->sendChannelMode(String("MODE ") + channelName +
+  cnx->queue->sendChannelMode(std::string("MODE ") + channelName +
                               " +" + cnx->bot->wantedChannels[channelName]->mode);
 }
 
 void
-Channel::parseMode(Person *from, String mode)
+Channel::parseMode(Person *from, std::string mode)
 {
   char sign = '-';
   StringTokenizer st(mode);
-  String m = st.next_token(), n;
-  User *u = 0;
+  std::string m = st.next_token(), n;
+  bool doNotObey = true; // disobey mode if server or target is protected
   if (from)
-    u = getUser(from->getNick());
-  // u == 0 if it's a server mode
-  bool doNotObey = !u || (u->getProt() <= User::NO_PROT);
+    try
+      {
+	doNotObey = getUser(from->getNick()).getProt () <= User::NO_PROT;
+      }
+    catch (ChannelUserList::user_not_found&)
+      { }
+
   if (!gotWho)
     doNotObey = false;
 
@@ -278,7 +231,7 @@ Channel::parseMode(Person *from, String mode)
       if (keepModes.find('l') != -1 && doNotObey) {
         if (sign == '-' && wantedModes.find('l') != -1)
           cnx->queue->sendChannelMode(channelName, "+l",
-                                 String((long)channelLimit));
+				      Utils::long2str(channelLimit));
         else
           cnx->queue->sendChannelMode(channelName, "-l", "");
       }
@@ -294,51 +247,60 @@ Channel::parseMode(Person *from, String mode)
           cnx->queue->sendChannelMode(channelName, "-k", channelKey);
       }
       cnx->bot->wantedChannels[channelName]->key = (sign == '+' ? channelKey :
-                                               String(""));
+                                               std::string(""));
       break;
     case 'o':
-      n = st.next_token();
-      u = getUser(n);
-      if (joined)
-        sign == '+' ? countOp++ : countOp--;
-      if (!u)
-        break;
-      sign == '+' ? (u->mode |= User::OP_MODE) :
-        (u->mode &= ~User::OP_MODE);
-      if (sign == '-' && u->getProt() >= User::NO_DEOP) {
-        String fromNick = from->getNick();
-        User * v = getUser(fromNick);
-	if (u == v)
-          return;
-        if (v->getProt() < User::NO_DEOP)
-          cnx->queue->sendChannelMode(channelName, "-o", fromNick);
-        cnx->queue->sendChannelMode(channelName, "+o", n);
-      }
-      if (sign == '+') {
-        if (doNotObey && !from &&
-            u->getProt() < User::NO_DEOP && !u->getAop())
-          cnx->queue->sendChannelMode(channelName, "-o", n);
-        ShitEntry * se =
-          cnx->bot->shitList->getShit(n+"!"+cnx->bot->getUserhost(channelName, n),
-                                      channelName);
-        if (se && se->isStillValid() &&
-            se->getShitLevel() >= ShitEntry::SHIT_NOOP)
-          cnx->queue->sendChannelMode(channelName, "-o", n);
-        if (n.toLower() == cnx->bot->nickName.toLower() && doMode) {
-          doMode = false;
-          resynchModes();
-        }
-      }
-      break;
+      try
+	{
+	  n = st.next_token();
+	  User u = getUser(n);
+	  // if (joined)
+	  //   sign == '+' ? countOp++ : countOp--;
+	  channelUserlist.change_user_mode (n, User::OP_MODE, sign != '+');
+
+	  if (sign == '-' && u.getProt() >= User::NO_DEOP) {
+	    std::string fromNick = from->getNick();
+	    User v = getUser(fromNick);
+
+	    if (n == fromNick)
+	      return;
+
+	    if (v.getProt() < User::NO_DEOP)
+	      cnx->queue->sendChannelMode(channelName, "-o", fromNick);
+
+	    cnx->queue->sendChannelMode(channelName, "+o", n);
+	  }
+
+	  if (sign == '+') {
+	    if (doNotObey && !from &&
+		u.getProt() < User::NO_DEOP && !u.getAop())
+	      cnx->queue->sendChannelMode(channelName, "-o", n);
+	    ShitEntry * se =
+	      cnx->bot->shitList->getShit(n+"!"+cnx->bot->getUserhost(channelName, n),
+					  channelName);
+	    if (se && se->isStillValid() &&
+		se->getShitLevel() >= ShitEntry::SHIT_NOOP)
+	      cnx->queue->sendChannelMode(channelName, "-o", n);
+	    if (Utils::to_lower (n) == cnx->bot->nickName.toLower() && doMode) {
+	      doMode = false;
+	      resynchModes();
+	    }
+	  }
+	  break;
+	}
+      catch (ChannelUserList::user_not_found &)
+	{
+	  break;
+	}
     case 'v':
-      u = getUser(st.next_token());
-      u->mode = (sign == '+' ? u->mode |= User::VOICE_MODE :
-                 u->mode &= ~User::VOICE_MODE);
+      channelUserlist.change_user_mode (st.next_token (),
+					User::VOICE_MODE,
+					sign != '+');
       break;
     case  'b':
-      String m = st.next_token();
+      std::string m = st.next_token();
       if (sign == '+')
-	channelBanlist.add (m);
+	channelBanlist.add (Mask(m));
       if (sign == '-') 
 	{
         ShitEntry * se = cnx->bot->shitList->getShit(m, channelName);
@@ -347,7 +309,7 @@ Channel::parseMode(Person *from, String mode)
 	    se->getShitLevel() >= ShitEntry::SHIT_NODEBAN)
           cnx->queue->sendChannelMode(channelName, "+b", m);
 	else
-	  channelBanlist.del (m);
+	  channelBanlist.del (Mask(m));
 	  
 	}
     }

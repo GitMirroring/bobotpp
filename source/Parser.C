@@ -444,13 +444,13 @@ Parser::parseJoin (ServerConnection * cnx, Person * from, String rest)
 	  return;
 	}
       ch->addNick (n, uh, 0, cnx->bot->userList);
-      if (ch->getUser (n)->getAop ()
-	  && !(ch->getUser (n)->mode & User::OP_MODE) && cnx->bot->iAmOp (c))
+      if (ch->getUser (n).getAop ()
+	  && !(ch->getUser (n).mode & User::OP_MODE) && cnx->bot->iAmOp (c))
 	{
 	  // This is a part of the antispoof code
-	  ch->getUser(n)->userkey = Utils::get_key ();
+	  ch->change_user_key (n, Utils::get_key ());
 	  Commands::CTCP (cnx->bot, n, "PING", 
-			  ch->getUser(n)->userkey + " " + c);
+			  ch->getUser(n).userkey + " " + c);
 	}
     }
 
@@ -498,20 +498,27 @@ Parser::parseKick (ServerConnection * cnx, Person * from, String rest)
     {
       if (!cnx->bot->channelList->getChannel (channel))
 	return;
-      User *u = cnx->bot->channelList->getChannel (channel)->getUser (target);
-      if (u && u->getProt () >= User::NO_KICK)
+      try
 	{
-	  String fromNick = from->getNick ();
-	  User *v =
-	    cnx->bot->channelList->getChannel (channel)->getUser (fromNick);
-	  if (v->getProt () < User::NO_KICK)
+	  User u = cnx->bot->channelList->getChannel (channel)->getUser (target);
+	  if (u.getProt () >= User::NO_KICK)
 	    {
-	      cnx->bot->logLine (from->getAddress () + " kicked " + target +
-				 " (protected) out of channel " + channel +
-				 " (" + reason + ").");
-	      cnx->queue->sendKick (channel, fromNick,
-				    target + " \002is protected !\002");
+	      String fromNick = from->getNick ();
+	      User v =
+		cnx->bot->channelList->getChannel (channel)->getUser (fromNick);
+	      if (v.getProt () < User::NO_KICK)
+		{
+		  cnx->bot->logLine (from->getAddress () + " kicked " + target +
+				     " (protected) out of channel " + channel +
+				     " (" + reason + ").");
+		  cnx->queue->sendKick (channel, fromNick,
+					target + " \002is protected !\002");
+		}
 	    }
+	}
+      catch (const ChannelUserList::user_not_found &e)
+	{
+
 	}
       cnx->bot->channelList->getChannel (channel)->delNick (target);
     }
@@ -647,15 +654,14 @@ Parser::parseNotice (ServerConnection * cnx, Person * from, String rest)
       StringTokenizer st3 (rest);
       rest = st3.next_token ();
       String c = st3.rest ();
-      if (cnx->bot->channelList->getChannel (c) &&
-	  cnx->bot->channelList->getChannel (c)->getUser (nick) &&
-	  cnx->bot->channelList->getChannel (c)->getUser (nick)->
-	  getAop ()
-	  && !(cnx->bot->channelList->getChannel (c)->
-	       getUser (nick)->mode & User::OP_MODE)
-	  && cnx->bot->channelList->getChannel (c)->getUser (nick)->
-	  userkey == rest)
-	cnx->queue->sendChannelMode (c, "+o", nick);
+      Channel *channel = cnx->bot->channelList->getChannel (c);
+
+      if (channel && channel->hasNick (nick))
+	{
+	  User u = cnx->bot->channelList->getChannel(c)->getUser(nick);
+	  if (u.getAop () && !(u.mode & User::OP_MODE) && u.userkey == rest)
+	    cnx->queue->sendChannelMode (c, "+o", nick);
+	}
     }
 }
 
@@ -751,7 +757,7 @@ Parser::parsePart (ServerConnection * cnx, Person * from, String rest)
       if (!c)
 	return;
       c->delNick (n);
-      if (c->countOp == 0 && c->count == 1)
+      if (c->operator_count () == 0 && c->user_count () == 1)
 	{
 	  cnx->queue->sendPart (channel);
 	  cnx->queue->sendJoin (channel,
@@ -988,14 +994,21 @@ Parser::parseMessage (ServerConnection * cnx,
 	      return;
 	    }
 	  level = Utils::get_level (cnx->bot, from->getAddress (), to);
-	  User *u = 0;
-	  if (Channel * c = cnx->bot->channelList->getChannel (to))
-	    u = c->getUser (from->getNick ());
-	  if (!u || !u->userListItem)
-	    identified = true;
+
+	  Channel * c = cnx->bot->channelList->getChannel (to);
+	  if (c && c->hasNick (from->getNick ()))
+	    {
+	      User u = c->getUser (from->getNick ());
+	      if (!u.userListItem)
+		identified = true;
+	      else
+		identified = u.userListItem->passwd == ""
+		  || u.userListItem->identified > 0;
+	    }
 	  else
-	    identified = u->userListItem->passwd == ""
-	      || u->userListItem->identified > 0;
+	    {
+	      identified = true;
+	    }
 	}
       else
 	    {

@@ -52,21 +52,21 @@ BotMutex::~BotMutex ()
 
 void BotMutex::lock ()
 {
-  pthread_t self = pthread_self ();
-  std::cerr << "< Mutex Lock..."
-	    << " Mutex: " << &mutex
-	    << " Thread: " << &self
-	    << std::endl;
+//   pthread_t self = pthread_self ();
+//   std::cerr << "< Mutex Lock..."
+// 	    << " Mutex: " << &mutex
+// 	    << " Thread: " << &self
+// 	    << std::endl;
   pthread_mutex_lock (&mutex);
 }
 
 void BotMutex::unlock ()
 {
-  pthread_t self = pthread_self ();
-  std::cerr << "> Mutex Unlock..."
-	    << " Mutex: " << &mutex
-	    << " Thread: " << &self
-	    << std::endl;
+//   pthread_t self = pthread_self ();
+//   std::cerr << "> Mutex Unlock..."
+// 	    << " Mutex: " << &mutex
+// 	    << " Thread: " << &self
+// 	    << std::endl;
   pthread_mutex_unlock (&mutex);
 }
 
@@ -89,22 +89,22 @@ void BotMutex::unlock ()
 BotLock::BotLock (BotMutex & m)
   : mutex(m)
 {
-  pthread_t self = pthread_self ();
-  std::cerr << "Lock Init..."
-	    << " Lock: " << this
-	    << " Mutex: " << &mutex
-	    << " Thread: " << &self
-	    << std::endl;
+//   pthread_t self = pthread_self ();
+//   std::cerr << "Lock Init..."
+// 	    << " Lock: " << this
+// 	    << " Mutex: " << &mutex
+// 	    << " Thread: " << &self
+// 	    << std::endl;
   mutex.lock ();
 }
 
 BotLock::~BotLock ()
 {
-  pthread_t self = pthread_self ();
-  std::cerr << "Lock Destroy..."
-	    << " Lock: " << this
-	    << " Mutex: " << &mutex
-	    << " Thread: " << &self
-	    << std::endl;
+//   pthread_t self = pthread_self ();
+//   std::cerr << "Lock Destroy..."
+// 	    << " Lock: " << this
+// 	    << " Mutex: " << &mutex
+// 	    << " Thread: " << &self
+// 	    << std::endl;
   mutex.unlock ();
 }

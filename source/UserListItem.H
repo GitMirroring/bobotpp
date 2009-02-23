@@ -71,7 +71,7 @@ public:
     { return expirationDate == -1 || std::time(NULL) <= expirationDate; }
 
   friend class Parser;
-  friend class Channel;
+  friend class ChannelUserList;
   friend class User;
   friend class UserList;
   friend class Commands;

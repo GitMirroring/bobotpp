@@ -8,6 +8,7 @@ bobotpp_SOURCES = BanEntry.C \
 	BotThreading.C \
 	Channel.C \
 	ChannelList.C \
+	ChannelUserList.C \
 	Commands.C \
 	Connection.C \
 	DCCChatConnection.C \
@@ -45,6 +46,7 @@ bobotpp_SOURCES = BanEntry.C \
 	BotThreading.H \
 	Channel.H \
 	ChannelList.H \
+	ChannelUserList.H \
 	Commands.H \
 	Connection.H \
 	DCCChatConnection.H \

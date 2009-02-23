@@ -19,6 +19,8 @@
 
 #include "Commands.H"
 
+#include <functional>
+
 #include "BanEntry.H"
 #include "Bot.H"
 #include "ChannelList.H"
@@ -373,6 +375,20 @@ Commands::DelShit(Bot *bot, String who, String maskChannel)
   return Ok;
 }
 
+Commands::deop_wildcard::deop_wildcard 
+(Bot *b, Mask &m, String &c)
+  : bot (b), mask (m), channel (c)
+{ }
+
+void
+Commands::deop_wildcard::operator() (const User &user)
+{
+  if (mask.matches(user.nick + "!" + user.userhost) 
+      && user.getProt() < User::NO_DEOP 
+      && (user.mode & User::OP_MODE))
+    QUEUE->sendChannelMode(channel, "-o", user.nick);
+} 
+
 Message
 Commands::Deop(Bot *bot, String channel, String who)
 {
@@ -387,27 +403,25 @@ Commands::Deop(Bot *bot, String channel, String who)
     return NotChannelOp(channel);
 
   if (!Utils::wildcard_p(who)) {
-    User *u = c->getUser(who);
-    if (!u)
-      return UserNotFound(who, channel);
-    if (!(u->mode & User::OP_MODE))
-      return UserNotOp(who, channel);
-    if (u->getProt() >= User::NO_DEOP)
-      return UserProtected(who, channel);
-    QUEUE->sendChannelMode(channel, "-o", who);
-  } else {
-    Mask m(who);
-    for (std::map<String, User *, std::less<String> >::iterator
-           it = c->channelMemory.begin();
-         it != c->channelMemory.end(); ++it) {
-      if (m.matches((*it).second->nick + "!" +
-                    (*it).second->userhost) &&
-          (*it).second->getProt() < User::NO_DEOP &&
-          ((*it).second->mode & User::OP_MODE))
-        QUEUE->sendChannelMode(channel, "-o", (*it).second->nick);
-    }
-  }
+    try
+      {
+	User u = c->getUser(who);
 
+	if (!(u.mode & User::OP_MODE))
+	  return UserNotOp(who, channel);
+	if (u.getProt() >= User::NO_DEOP)
+	  return UserProtected(who, channel);
+	QUEUE->sendChannelMode(channel, "-o", who);
+      }
+    catch (const ChannelUserList::user_not_found &e)
+      {
+	return UserNotFound(e.name, channel);
+      }
+  } else {
+    Mask m (who);
+    deop_wildcard f (bot, m, channel);
+    c->for_each_channel_users (f);
+  }
   return Ok;
 }
 
@@ -456,7 +470,7 @@ Commands::Join(Bot *bot, String channel, String key)
   // We don't trust the user...
   if (!CHANNEL(channel)) {
     if (bot->wantedChannels[channel])
-      bot->wantedChannels[channel]->key = key;
+      bot->wantedChannels[channel]->key = static_cast<std::string> (key);
     else {
       bot->wantedChannels[channel] = new wantedChannel("", "", key);
     }
@@ -481,6 +495,19 @@ Commands::Keep(Bot *bot, String channel, String modes)
   return Ok;  
 }
 
+Commands::kick_wildcard::kick_wildcard 
+(Bot *b, Mask &m, String &c, String &r)
+  : bot (b), mask (m), channel (c), reason (r)
+{ }
+
+void
+Commands::kick_wildcard::operator() (const User &user)
+{
+  if (mask.matches(user.nick + "!" + user.userhost) &&
+      user.getProt() < User::NO_KICK)
+    QUEUE->sendKick(channel, user.nick, reason);
+} 
+
 Message
 Commands::Kick(Bot *bot, String channel, String who, String reason)
 {
@@ -496,22 +523,22 @@ Commands::Kick(Bot *bot, String channel, String who, String reason)
 
   if (Utils::wildcard_p(who)) {
     Mask m(who);
-    for (std::map<String, User *, std::less<String> >::iterator it =
-           c->channelMemory.begin();
-         it != c->channelMemory.end();
-         ++it)
-      if (m.matches((*it).second->nick + "!" +
-                    (*it).second->userhost) &&
-          (*it).second->getProt() < User::NO_KICK)
-        QUEUE->sendKick(channel, (*it).second->nick, reason);
+    kick_wildcard f (bot, m, channel, reason);
+    c->for_each_channel_users (f);
   } else {
-    User * u = c->getUser(who);
-    if (!u)
-      return UserNotFound(who, channel);
-    if (u->getProt() < User::NO_KICK)
-      QUEUE->sendKick(channel, who, reason);
-    else
-      return UserProtected(who, channel);
+    try
+      {
+	User u = c->getUser(who);
+
+	if (u.getProt() < User::NO_KICK)
+	  QUEUE->sendKick(channel, who, reason);
+	else
+	  return UserProtected(who, channel);
+      }
+    catch (const ChannelUserList::user_not_found &e)
+      {
+	return UserNotFound(e.name, channel);
+      }
   }
 
   return Ok;
@@ -676,16 +703,21 @@ Commands::Op(Bot *bot, String channel, String who)
 
   if (Utils::wildcard_p(who))
     return MassOpNotAllowed;
+  
+  try
+    {
+      User u = c->getUser(who);
 
-  User *u = c->getUser(who);
-  if (!u)
-    return UserNotFound(who, channel);
-
-  ShitEntry *se = bot->shitList->getShit(who, channel);
-  if (se && se->isStillValid() && se->getShitLevel() >= ShitEntry::SHIT_NOOP)
-    return UserOnShitList(who);
-
-  QUEUE->sendChannelMode(channel, "+o", who);
+      ShitEntry *se = bot->shitList->getShit(who, channel);
+      if (se && se->isStillValid() && se->getShitLevel() >= ShitEntry::SHIT_NOOP)
+	return UserOnShitList(who);
+      
+      QUEUE->sendChannelMode(channel, "+o", who);
+    }
+  catch (const ChannelUserList::user_not_found &e)
+    {
+      return UserNotFound(e.name, channel);
+    }
 
   return Ok;
 }

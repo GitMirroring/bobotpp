@@ -21,8 +21,11 @@
 
 #include "String.H"
 
+#include <functional>
+
 class Person;
 class ServerConnection;
+class User;
 
 class UserCommands {
 public:
@@ -87,6 +90,17 @@ public:
   static void UserList(ServerConnection *, Person *, String, String);
   static void Who(ServerConnection *, Person *, String, String);
   static void Whois(ServerConnection *, Person *, String, String);
+
+private:
+  struct map_names : std::unary_function<User &, void>
+  {
+    Person *from;
+    std::string &result;
+    unsigned int length;
+
+    map_names (Person*, std::string&);
+    void operator() (const User &);
+  };
 };
 
 #endif

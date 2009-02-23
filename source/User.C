@@ -1,5 +1,6 @@
 // User.C  -*- C++ -*-
 // Copyright (c) 1997, 1998 Etienne BERNARD
+// Copyright (C) 2009 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -21,9 +22,9 @@
 #include "UserListItem.H"
 #include "Utils.H"
 
-User::User(String n, String uh, String channel, int mode, UserList *ul)
+User::User(String n, String uh, String channel, int mode, UserListItem *uli)
   : mode(mode), floodNum(0),
-    userListItem(ul->getUserListItem(n + "!" + uh, channel)),
+    userListItem(uli),
     nick(n), userhost(uh),
     userkey("")
 { }
@@ -34,7 +35,7 @@ User::User(String n, int mode)
 { }
 
 int
-User::getLevel()
+User::getLevel() const
 {
   if (userListItem && userListItem->identified &&
       (userListItem->expirationDate == -1 ||
@@ -44,7 +45,7 @@ User::getLevel()
 }
 
 int
-User::getProt()
+User::getProt() const
 {
   if (userListItem && userListItem->identified &&
       (userListItem->expirationDate == -1 ||
@@ -54,11 +55,23 @@ User::getProt()
 }
 
 bool
-User::getAop()
+User::getAop() const
 {
   if (userListItem && userListItem->identified &&
       (userListItem->expirationDate == -1 ||
        userListItem->expirationDate < time(0)))
     return userListItem->aop;
   return false;
+}
+
+bool
+User::operator< (const User &rh) const
+{
+  return Utils::to_lower (nick) < Utils::to_lower (rh.nick);
+}
+
+bool
+User::operator== (const User &rh) const
+{
+  return Utils::to_lower (nick) == Utils::to_lower (rh.nick);
 }

@@ -153,15 +153,11 @@ Utils::get_level (Bot * b, std::string nuh, std::string channel)
   if (!channel_p (channel))
     return get_level(b, nuh);
 
-  if (Channel * c =  b->channelList->getChannel(channel))
-    {
-      User * u = c->getUser(get_nick (nuh));
-      if (u)
-	return u->getLevel();
-    } 
-  else {
+  Channel * c =  b->channelList->getChannel(channel);
+  if (c && c->hasNick (get_nick (nuh)))
+    return  c->getUser(get_nick (nuh)).getLevel ();
+  else 
     return -1;
-  }
 
   return b->userList->getLevel(nuh, channel);
 }

@@ -1,6 +1,6 @@
 // ScriptCommands.C  -*- C++ -*-
 // Copyright (c) 1998 Etienne BERNARD
-// Copyright (C) 2002,2005,2008 Clinton Ebadi
+// Copyright (C) 2002,2005,2008,2009 Clinton Ebadi
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -29,6 +29,7 @@
 
 #include "Bot.H"
 #include "BotInterp.H"
+#include "ChannelList.H"
 #include "Commands.H"
 #include "DCCManager.H"
 #include "DCCPerson.H"
@@ -179,6 +180,39 @@ ScriptCommands::ChangeCommandLevel(SCM command, SCM level)
 
   f->minLevel = llevel;
   return SCM_BOOL_T;
+}
+
+
+void
+ScriptCommands::collect_channel_users::operator() (SCM *list, User user)
+  const
+{
+  *list = scm_cons (scm_list_n (Utils::str2scm (user.get_nick()),
+				Utils::str2scm (user.get_userhost ()),
+				scm_from_int (user.get_mode ()),
+				SCM_UNDEFINED),
+		    *list);
+}
+
+SCM
+ScriptCommands::ChannelUsers (SCM channel_name)
+{
+  VERIFY_STRING (channel_name);
+
+  Channel *channel = Interp::bot->channelList->getChannel (Utils::scm2str (channel_name));
+
+  if (!channel)
+    return SCM_BOOL_F;
+
+  SCM* list = (SCM*)scm_gc_malloc (sizeof (SCM), "ScriptCommands::ChannelUsers");
+  *list = SCM_EOL;
+
+  collect_channel_users c;
+  
+  channel->for_each_channel_users (std::bind1st (c, list));
+						 
+  scm_remember_upto_here_1 (list);
+  return scm_reverse_x (*list, SCM_UNDEFINED);
 }
 
 SCM

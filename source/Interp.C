@@ -131,6 +131,12 @@ interp_init_helper (void* unused)
   scm_c_define ("bot:user-friend", scm_from_int (User::FRIEND));
   scm_c_define ("bot:user-master", scm_from_int (User::MASTER));
 
+  // user channel modes
+  scm_c_define ("bot:mode/op", scm_from_int (User::OP_MODE));
+  scm_c_define ("bot:mode/voice", scm_from_int (User::VOICE_MODE));
+  scm_c_define ("bot:mode/away", scm_from_int (User::AWAY_MODE));
+  scm_c_define ("bot:mode/ircop", scm_from_int (User::IRCOP_MODE));
+
   // protection
   scm_c_define ("bot:protection/none", scm_from_int (User::NO_PROT));
   scm_c_define ("bot:protection/no-ban", scm_from_int (User::NO_BAN));
@@ -199,6 +205,8 @@ interp_init_helper (void* unused)
   bot_new_procedure ("bot:change-command-level", 
 		     (SCMFunc)ScriptCommands::ChangeCommandLevel,
 		     2, 0, 0);
+  scm_c_define_gsubr ("bot:channel-users", 1, 0, 0,
+		      (SCMFunc)ScriptCommands::ChannelUsers);
   scm_c_define_gsubr ("bot:ctcp", 3, 0, 0,
 		      (SCMFunc)ScriptCommands::CTCP);
   scm_c_define_gsubr ("bot:ctcp-reply", 3, 0, 0,

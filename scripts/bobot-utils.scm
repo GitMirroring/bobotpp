@@ -9,7 +9,8 @@
 (module-use! (resolve-module '(guile-user) #f)
 	     the-bot-module)
 
-(use-modules (srfi srfi-13))
+(use-modules (srfi srfi-1)
+	     (srfi srfi-13))
 
 (define-public %bot:loadpath (list
 			      (string-append (getenv "HOME")
@@ -125,8 +126,32 @@
 			((#\cr)     (string m-quote #\r))
 			(else       (string chr)))))
 		  ls)))))))
+
+;;; bot:channel-users user object accessors
+(define-public (bot:channel-user-nick cu)
+  (first cu))
+
+(define-public (bot:channel-user-user/host cu)
+  (second cu))
+
+(define-public (bot:channel-user-mode cu)
+  (third cu))
+
+(define-public (bot:channel-user-has-modes? cu . modes)
+  (let ((mode (apply logior modes)))
+    (= (logand (bot:channel-user-mode cu)) mode mode)))
+
+(define-public (bot:channel-user-op? cu)
+  (bot:channel-user-has-modes? cu bot:mode/op))
+
+(define-public (bot:channel-user-voice? cu)
+  (bot:channel-user-has-modes? cu bot:mode/voice))
+
+(define-public (bot:channel-user-away? cu)
+  (bot:channel-user-has-modes? cu bot:mode/away))
 	 
-  
+(define-public (bot:channel-user-ircop? cu)
+  (bot:channel-user-has-modes? cu bot:mode/op))
 
 ;;; DEPRECATED FUNCTION NAMES
 ;;; These are provided for backwards compatibility

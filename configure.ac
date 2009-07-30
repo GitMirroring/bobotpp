@@ -26,7 +26,7 @@ AC_ARG_ENABLE(scripting,
     GUILE_FLAGS
     GUILE_SITE_DIR
     AC_DEFINE(USESCRIPTS,1,[Do we have Guile script support?])
-    AC_DEFINE(MULTITHREAD,1,[Is the bot Multithreaded?])
+    ACX_PTHREAD([AC_DEFINE(MULTITHREAD,1,[Is the bot Multithreaded?])])
   fi
 ],
 [
@@ -35,12 +35,13 @@ AC_ARG_ENABLE(scripting,
   GUILE_FLAGS
   GUILE_SITE_DIR
   AC_DEFINE(USESCRIPTS,1)
-  AC_DEFINE(MULTITHREAD,1)
+  ACX_PTHREAD([AC_DEFINE(MULTITHREAD,1,[Is the bot Multithreaded?])])
 ])
 AM_CONDITIONAL([SCRIPTING], [test x$enable_scripting = xyes])
 
-AC_SUBST(CXXFLAGS, "$GUILE_CFLAGS $CXXFLAGS")
+AC_SUBST(CXXFLAGS, "$PTHREAD_CFLAGS $GUILE_CFLAGS $CXXFLAGS")
 AC_SUBST(LDFLAGS, "$GUILE_LDFLAGS $LDFLAGS")
+AC_SUBST(LIBS, "$PTHREAD_LIBS $LIBS")
 
 dnl Checks for programs.
 AC_PROG_CXX

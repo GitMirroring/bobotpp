@@ -12,9 +12,10 @@
 (use-modules (srfi srfi-1)
 	     (srfi srfi-13))
 
-(set! %load-path (cons* (string-append (getenv "HOME") "/.bobotpp/scripts/")
-			bot:sys-scripts-dir
-			%load-path))
+(eval-when (compile load eval)
+	   (set! %load-path (cons* (string-append (getenv "HOME") "/.bobotpp/scripts/")
+				   bot:sys-scripts-dir
+				   %load-path)))
 
 ;;; bot:log: Write as many messages as you want to the log.  If the
 ;;; arg is a thunk it will be executed and it's output will be

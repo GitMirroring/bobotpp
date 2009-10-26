@@ -295,8 +295,7 @@ interp_post_startup_helper (void *bot_module)
   // load bobot-utils
   return scm_primitive_load_path
     (scm_from_locale_string ((String(PREFIX) + 
-			      "/share/bobotpp/scripts/bobot-utils.scm").c_str ()),
-     SCM_BOOL_F);
+			      "/share/bobotpp/scripts/bobot-utils.scm").c_str ()));
 }
 
 void

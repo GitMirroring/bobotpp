@@ -257,8 +257,7 @@ namespace
     Interp::Startup();
     if (debug || script_debug)
       {
-	scm_c_eval_string("(debug-enable 'debug)" 
-                          "(debug-enable 'backtrace)"
+	scm_c_eval_string("(debug-enable 'backtrace)"
                           "(read-enable 'positions)");
       }
 #endif

@@ -26,10 +26,12 @@
 BotMutex::BotMutex (bool recursive)
 {
   pthread_t self = pthread_self ();
+#if 0
   std::cerr << "Mutex Init..."
 	    << " Mutex: " << &mutex
 	    << " Thread: " << &self
 	    << std::endl;
+#endif
   pthread_mutexattr_init (&attrs);
 
   if (recursive)
@@ -42,10 +44,12 @@ BotMutex::BotMutex (bool recursive)
 BotMutex::~BotMutex ()
 {
   pthread_t self = pthread_self ();
+#if 0
   std::cerr << "Mutex Destroy..."
 	    << " Mutex: " << &mutex
 	    << " Thread: " << &self
 	    << std::endl;
+#endif
   pthread_mutex_destroy (&mutex);
   pthread_mutexattr_destroy (&attrs);
 }

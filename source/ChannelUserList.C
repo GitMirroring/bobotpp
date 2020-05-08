@@ -105,7 +105,7 @@ ChannelUserList::del (const std::string &name) throw ()
 }
 
 User
-ChannelUserList::get (const std::string & name) const throw (user_not_found)
+ChannelUserList::get (const std::string & name) const
 {
   BotLock get_lock (users_mutex);
 
@@ -122,7 +122,6 @@ ChannelUserList::get (const std::string & name) const throw (user_not_found)
 void 
 ChannelUserList::change_nickname (const std::string & old_name, 
 				  std::string new_name) 
-  throw (user_not_found)
 {
   BotLock change_lock (users_mutex);
   

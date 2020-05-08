@@ -1,0 +1,17 @@
+*~
+*.o
+.deps/
+autom4te.cache/
+Makefile
+Makefile.in
+/compile
+/config.*
+/configure
+/depcomp
+documentation/texinfo.tex
+documentation/*.info
+INSTALL
+aclocal.m4
+install-sh
+missing
+stamp-h1

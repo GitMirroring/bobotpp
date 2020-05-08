@@ -107,7 +107,7 @@ namespace
       "[--config dir][-c]          Search your config path (defaults to\n"
       "                            "
 		<< getenv ("HOME")
-		<< "/.bobotpp/config/ and then\n" 
+		<< "/.bobotpp/default/ and then\n"
 		<<
       "                            /etc/bobotpp/) for dir and\n"
       "                            then loads your config data using dir\n"

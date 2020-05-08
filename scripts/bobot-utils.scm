@@ -12,10 +12,11 @@
 (use-modules (srfi srfi-1)
 	     (srfi srfi-13))
 
-(eval-when (compile load eval)
-	   (set! %load-path (cons* (string-append (getenv "HOME") "/.bobotpp/scripts/")
-				   bot:sys-scripts-dir
-				   %load-path)))
+(add-to-load-path bot:sys-scripts-dir)
+(add-to-load-path (string-append (getenv "HOME") "/.bobotpp/scripts/"))
+;; FIXME: effect is to add current config dir, should be explicit
+;; instead (and we don't want to change cwd to config dir necessarily)
+(add-to-load-path (getcwd))
 
 ;;; bot:log: Write as many messages as you want to the log.  If the
 ;;; arg is a thunk it will be executed and it's output will be

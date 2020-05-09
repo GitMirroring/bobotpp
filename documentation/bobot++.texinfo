@@ -974,7 +974,7 @@ The following sections document the different hooks Bobot++ exposes.
 
 The general format of each hook description is as if it were a
 function to be defined, but these describe the function to be passed
-to @code{bot:add-hook}.  Do @emph{not} name your functions these
+to @code{bot:addhook}.  Do @emph{not} name your functions these
 names.
 
 That said, here is the list of available hooks functions.

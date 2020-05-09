@@ -23,6 +23,10 @@ IMPORTANT NOTES:
 ====== The News =====================================================
 =====================================================================
 
+Version 2.3.1:
+ - Guile 3.0 support
+ - Minor doc and bug fixes
+
 Version 2.3.0:
 - Threadsafety enhancements
   + Hooks are now threadsafe and hook functions can safely add new

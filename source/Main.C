@@ -59,7 +59,8 @@ namespace
 #ifdef USESCRIPTS
       { "debug-scripts", no_argument, 0, 'S' },
 #endif
-      { "debug", no_argument, 0, 'D' }
+      { "debug", no_argument, 0, 'D' },
+      { 0, 0, 0, 0 }
     };
 
   void sig_hup(int) {

@@ -8,4 +8,4 @@
 
 (set-module-uses! (module-public-interface (current-module)
 		  (list (module-ref (resolve-module '(guile-user) #f)
-				    'the-bot-module)))
+				    'the-bot-module))))

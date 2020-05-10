@@ -1,0 +1,2 @@
+To bootstrap the build, you will need autotools and gnulib. Simply run
+`./bootstrap' in the root of the checkout to bootstrap.

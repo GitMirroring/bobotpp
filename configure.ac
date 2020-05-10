@@ -1,8 +1,9 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PRERQ(2.50)
-AC_INIT([Bobot++], [2.3.1], [clinton@unknownlamer.org], [bobotpp])
+AC_INIT([Bobot++], m4_esyscmd([build-aux/git-version-gen --prefix 'release-' .tarball-version]), [clinton@unknownlamer.org], [bobotpp])
 AC_LANG([C++])
+AC_CONFIG_AUX_DIR(build-aux)
 AM_INIT_AUTOMAKE
 AM_CONFIG_HEADER(config.h)
 
@@ -45,6 +46,9 @@ AC_SUBST(LIBS, "$PTHREAD_LIBS $LIBS")
 
 dnl Checks for programs.
 AC_PROG_CXX
+dnl GNULib needs gcc
+AC_PROG_CC
+gl_EARLY
 
 dnl Checks for STL compliance
 AC_CPP_STL
@@ -69,6 +73,8 @@ dnl Checks for library functions.
 AC_TYPE_SIGNAL
 AC_CHECK_FUNCS(select socket strtoul)
 
+dnl GNULib
+gl_INIT
 
 dnl PREFIX (I know, I know. Not very nice but...)
 if test "x$prefix" == "xNONE"
@@ -79,4 +85,4 @@ else
 fi
 
 dnl Generates the makefiles
-AC_OUTPUT(documentation/Makefile source/Makefile scripts/Makefile Makefile)
+AC_OUTPUT(documentation/Makefile source/Makefile scripts/Makefile Makefile lib/Makefile)

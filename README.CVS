@@ -1,6 +1,0 @@
-Run 
-
-  autoreconf --install --symlink
-
-to boostrap the source tree. Then make sure to run configure with
-`--enable-maintainer-mode'

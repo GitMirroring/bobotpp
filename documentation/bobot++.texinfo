@@ -1598,6 +1598,19 @@ These functions allow scripts to get various bits of information.
 @end defun
 
 @c (0, 0, 0)
+@defun bot:getversion
+Return the long bot version string (same as returned by a CTCP VERSION
+request, e.g. ``bobotpp version 2.3.1.1-8cd2-dirty by
+unknown_lamer@@FreeNode <clinton@@unknownlamer.org>\n1.97 and below by
+eb@@IRCNet <eb@@via.ecp.fr>'').
+@end defun
+
+@c (0, 0, 0)
+@defun bot:getreleasrevision
+Return the bot version only (e.g. ``2.3.1.1-8cd2'').
+@end defun
+
+@c (0, 0, 0)
 @defun bot:flush
 [ Flushes the socket to the server? ]
 @end defun

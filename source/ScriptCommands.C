@@ -604,6 +604,16 @@ ScriptCommands::getServerList(void)
   return res;
 }
 
+SCM ScriptCommands::getVersion(void)
+{
+  return Utils::str2scm (Interp::bot->get_version ());
+}
+
+SCM ScriptCommands::getReleaseRevision(void)
+{
+  return Utils::str2scm (Interp::bot->release_revision);
+}
+
 SCM
 ScriptCommands::flushQueue(void)
 {

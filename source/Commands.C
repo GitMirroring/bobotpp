@@ -795,7 +795,7 @@ Commands::SetVersion(Bot *bot, String str)
   if (str.length() == 0)
     return InvalidParameters;
 
-  bot->versionString = str;
+  bot->set_version (str);
   return Ok;
 }
 

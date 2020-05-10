@@ -78,8 +78,10 @@ public:
   static SCM Whois(SCM);
 
   static SCM getNickname(void);
+  static SCM getReleaseRevision(void);
   static SCM getServer(void);
   static SCM getServerList(void);
+  static SCM getVersion(void);
   static SCM flushQueue(void);
   static SCM flushPort(void);
   static SCM random(SCM);

@@ -29,6 +29,7 @@
 #include <string>
 #include <map>
 
+#include "BotThreading.H"
 #include "String.H"
 
 #define VERSION_STRING PACKAGE " version " VERSION " by unknown_lamer@FreeNode <clinton@unknownlamer.org>\n1.97 and below by eb@IRCNet <eb@via.ecp.fr>"
@@ -61,7 +62,6 @@ public:
   String wantedNickName;
   String userName;
   String ircName;
-  String versionString;
   String userHost;
   String localIP;
   char commandChar;
@@ -110,10 +110,18 @@ public:
   static const std::time_t PING_TIME = 90;
   static const std::time_t TIMEOUT = 120;
 
+  static const std::string release_revision;
+
 private:
   String logFileName;
   String logs_dir;
   String configFileName;
+  String versionString;
+
+  // mutexes (one per settable variable, although a global lock on bot
+  // state might not be unreasonable since setting is so rare)
+  mutable BotMutex version_mutex;
+
 #ifdef USESCRIPTS
   String scriptLogFileName;
   String autoexecFileName;
@@ -136,6 +144,9 @@ public:
   // getters and setters
   void set_log_dir (String);
   void set_log_file (String);
+
+  String get_version () const;
+  void set_version (String);
 
   friend class Parser;
   friend class DCCParser;

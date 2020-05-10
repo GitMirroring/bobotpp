@@ -62,6 +62,8 @@
 unsigned int Bot::MAX_MESSAGES = 2;
 unsigned int Bot::MAX_NICKLENGTH = 9;
 
+const std::string Bot::release_revision = VERSION;
+
 #define DEFAULT_NICKNAME "Bobot"
 #define DEFAULT_USERNAME "bobot"
 #define DEFAULT_IRCNAME "I'm a bobot++!"
@@ -103,7 +105,8 @@ Bot::Bot(String filename, bool debug_on)
     receivedUserhostID(0),
     logFileName(DEFAULT_LOGFILENAME),
     logs_dir (DEFAULT_LOGDIR),
-    configFileName (filename)
+    configFileName (filename),
+    version_mutex(true)
 #ifdef USESCRIPTS
     ,scriptLogFileName(DEFAULT_SCRIPTLOGFILENAME),
     autoexecFileName(DEFAULT_AUTOEXECFILENAME)
@@ -781,4 +784,20 @@ Bot::set_log_dir (String dir)
     {
       closedir (temp);
     }
+}
+
+void
+Bot::set_version (String new_version)
+{
+  BotLock setter_lock (version_mutex);
+
+  versionString = new_version;
+}
+
+String
+Bot::get_version () const
+{
+  BotLock getter_lock (version_mutex);
+
+  return versionString;
 }

@@ -264,10 +264,14 @@ interp_init_helper (void* unused)
 
   bot_new_procedure ("bot:getnickname", (SCMFunc)ScriptCommands::getNickname, 
 		     0, 0, 0);
+  bot_new_procedure ("bot:getreleaserevision",
+		     (SCMFunc)ScriptCommands::getReleaseRevision, 0, 0, 0);
   bot_new_procedure ("bot:getserver", (SCMFunc)ScriptCommands::getServer, 
 		     0, 0, 0);
-  bot_new_procedure ("bot:getserverlist", 
+  bot_new_procedure ("bot:getserverlist",
 		     (SCMFunc)ScriptCommands::getServerList, 0, 0, 0);
+  bot_new_procedure ("bot:getversion",
+		     (SCMFunc)ScriptCommands::getVersion, 0, 0, 0);
   bot_new_procedure ("bot:flush", (SCMFunc)ScriptCommands::flushQueue, 
 		     0, 0, 0);
   bot_new_procedure ("bot:flushport", (SCMFunc)ScriptCommands::flushPort, 

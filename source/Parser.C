@@ -863,7 +863,7 @@ Parser::parseCTCP (ServerConnection * cnx,
   else if (command == "VERSION")
     {
       Commands::CTCPReply (cnx->bot, nick, "VERSION", 
-			   cnx->bot->versionString);
+			   cnx->bot->get_version ());
     }
   else if (command == "CLOCK")
     {

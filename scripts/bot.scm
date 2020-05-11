@@ -6,6 +6,6 @@
 
 (define-module (bobotpp bot))
 
-(set-module-uses! (module-public-interface (current-module)
+(set-module-uses! (module-public-interface (current-module))
 		  (list (module-ref (resolve-module '(guile-user) #f)
-				    'the-bot-module))))
+				    'the-bot-module)))

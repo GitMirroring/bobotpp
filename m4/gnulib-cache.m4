@@ -37,11 +37,13 @@
 #  --no-conditional-dependencies \
 #  --no-libtool \
 #  --macro-prefix=gl \
+#  gettext \
 #  git-version-gen
 
 # Specification in the form of a few gnulib-tool.m4 macro invocations:
 gl_LOCAL_DIR([])
 gl_MODULES([
+  gettext
   git-version-gen
 ])
 gl_AVOID([])
